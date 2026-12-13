@@ -1,0 +1,137 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/ir"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum",
+}
+
+// Values
+
+// Errors
+#non_exhaustive
+#derive(@debug.Debug)
+pub(all) suberror SmtError {
+  InvalidSort(msg~ : String)
+  ParseError(msg~ : String)
+  ValidationFailed(msg~ : String)
+}
+pub impl Show for SmtError
+
+// Types and methods
+pub(all) struct Model {
+  values : Map[String, Value]
+}
+pub fn Model::get(Self, String) -> Value?
+pub fn Model::new() -> Self
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Op {
+  Not
+  And
+  Or
+  Xor
+  Implies
+  Eq
+  Add
+  Sub
+  Mul
+  Div
+  Mod
+  Neg
+  Lt
+  Le
+  Gt
+  Ge
+  BvAdd
+  BvSub
+  BvMul
+  BvAnd
+  BvOr
+  BvXor
+  BvNot
+  BvShl
+  BvLshr
+  BvAshr
+  BvUlt
+  BvUle
+  BvSlt
+  BvSle
+  BvConcat
+  BvExtract(hi~ : Int32, lo~ : Int32)
+  Uf(String)
+}
+
+#non_exhaustive
+pub(all) enum SolverResult {
+  Sat(Model)
+  Unsat
+  Unknown(reason~ : String)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Sort {
+  Bool
+  Int
+  Real
+  BitVec(Int32)
+  Uninterpreted(String)
+}
+pub impl Show for Sort
+
+#derive(Eq)
+pub(all) enum TermNode {
+  BoolLit(Bool)
+  IntLit(@bigint.BigInt)
+  RealLit(@moonnum.Fraction)
+  BvLit(width~ : Int32, val~ : UInt64)
+  Var(name~ : String, sort~ : Sort)
+  App(op~ : Op, args~ : Array[Int32], sort~ : Sort)
+  Ite(cond~ : Int32, then_br~ : Int32, else_br~ : Int32, sort~ : Sort)
+  Distinct(args~ : Array[Int32])
+}
+
+pub struct TermPool {
+  // private fields
+}
+pub fn TermPool::app(Self, Op, Array[Int32], Sort) -> Int32
+pub fn TermPool::bool_lit(Self, Bool) -> Int32
+pub fn TermPool::bv_lit(Self, Int32, UInt64) -> Int32
+pub fn TermPool::distinct(Self, Array[Int32]) -> Int32
+pub fn TermPool::int_lit(Self, @bigint.BigInt) -> Int32
+pub fn TermPool::ite(Self, Int32, Int32, Int32) -> Int32
+pub fn TermPool::new() -> Self
+pub fn TermPool::node(Self, Int32) -> TermNode
+pub fn TermPool::real_lit(Self, @moonnum.Fraction) -> Int32
+pub fn TermPool::sort_of(Self, Int32) -> Sort
+pub fn TermPool::var_(Self, String, Sort) -> Int32
+
+#derive(Eq)
+pub(all) enum Value {
+  VBool(Bool)
+  VInt(@bigint.BigInt)
+  VReal(@moonnum.Fraction)
+  VBitVec(width~ : Int32, val~ : UInt64)
+  VUninterpreted(String, Int32)
+}
+pub impl Show for Value
+
+pub(all) struct WorkBudget {
+  max_steps : Int32
+  mut used : Int32
+}
+pub fn WorkBudget::consume(Self, steps? : Int32) -> Bool
+pub fn WorkBudget::new(max_steps? : Int32) -> Self
+
+// Type aliases
+pub type TermId = Int32
+
+// Traits
+pub(open) trait TheoryPropagator {
+  fn name(Self) -> String
+  fn push(Self) -> Unit
+  fn pop(Self, Int32) -> Unit
+  fn on_assign(Self, Int32) -> Array[Array[Int32]]
+  fn check_final(Self) -> Array[Array[Int32]]?
+}

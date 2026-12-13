@@ -1,0 +1,263 @@
+///|
+fn bv_mask(width : Int32) -> UInt64 {
+  if width >= 64 {
+    0xFFFF_FFFF_FFFF_FFFFUL
+  } else {
+    (1UL << width) - 1UL
+  }
+}
+
+///|
+/// Evaluate an unsimplified term node against a candidate `Model`.
+/// Used by `ModelValidator` as the zero-false-answer gate before returning `Sat`.
+pub fn eval_term(
+  pool : @ir.TermPool,
+  model : @ir.Model,
+  tid : @ir.TermId,
+) -> @ir.Value raise @ir.SmtError {
+  match pool.node(tid) {
+    BoolLit(b) => VBool(b)
+    IntLit(i) => VInt(i)
+    RealLit(r) => VReal(r)
+    BvLit(width~, val~) => VBitVec(width~, val=val & bv_mask(width))
+    Var(name~, sort~) =>
+      match model.get(name) {
+        Some(v) => v
+        None =>
+          match sort {
+            Bool => VBool(false)
+            Int => VInt(@bigint.BigInt::from_int(0))
+            Real =>
+              VReal(@moonnum.Fraction::of_int(@bigint.BigInt::from_int(0)))
+            BitVec(w) => VBitVec(width=w, val=0UL)
+            Uninterpreted(s) => VUninterpreted(s, 0)
+          }
+      }
+    Ite(cond~, then_br~, else_br~, ..) =>
+      match eval_term(pool, model, cond) {
+        VBool(true) => eval_term(pool, model, then_br)
+        VBool(false) => eval_term(pool, model, else_br)
+        _ =>
+          raise ValidationFailed(msg="ITE condition did not evaluate to Bool")
+      }
+    Distinct(args~) => {
+      let vals : Array[@ir.Value] = []
+      for a in args {
+        let v = eval_term(pool, model, a)
+        for prev in vals {
+          if prev == v {
+            return VBool(false)
+          }
+        }
+        vals.push(v)
+      }
+      VBool(true)
+    }
+    App(op~, args~, ..) =>
+      match op {
+        Not =>
+          match eval_term(pool, model, args[0]) {
+            VBool(b) => VBool(!b)
+            _ => raise ValidationFailed(msg="Not expects Bool")
+          }
+        And => {
+          for a in args {
+            if eval_term(pool, model, a) is VBool(false) {
+              return VBool(false)
+            }
+          }
+          VBool(true)
+        }
+        Or => {
+          for a in args {
+            if eval_term(pool, model, a) is VBool(true) {
+              return VBool(true)
+            }
+          }
+          VBool(false)
+        }
+        Xor => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VBool(x), VBool(y)) => VBool(x != y)
+            _ => raise ValidationFailed(msg="Xor expects Bool")
+          }
+        }
+        Implies => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VBool(x), VBool(y)) => VBool(!x || y)
+            _ => raise ValidationFailed(msg="Implies expects Bool")
+          }
+        }
+        Eq =>
+          VBool(
+            eval_term(pool, model, args[0]) == eval_term(pool, model, args[1]),
+          )
+        Neg =>
+          match eval_term(pool, model, args[0]) {
+            VInt(x) => VInt(-x)
+            VReal(r) => VReal(-r)
+            _ => raise ValidationFailed(msg="Neg expects Int/Real")
+          }
+        Add => {
+          let mut is_real = false
+          for a in args {
+            if pool.sort_of(a) is Real {
+              is_real = true
+            }
+          }
+          if is_real {
+            let mut acc = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(0))
+            for a in args {
+              match eval_term(pool, model, a) {
+                VReal(r) => acc = acc.add(r)
+                VInt(i) => acc = acc.add(@moonnum.Fraction::of_int(i))
+                _ => raise ValidationFailed(msg="Add expects Real")
+              }
+            }
+            VReal(acc)
+          } else {
+            let mut acc = @bigint.BigInt::from_int(0)
+            for a in args {
+              match eval_term(pool, model, a) {
+                VInt(i) => acc = acc + i
+                _ => raise ValidationFailed(msg="Add expects Int")
+              }
+            }
+            VInt(acc)
+          }
+        }
+        Sub => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VInt(x), VInt(y)) => VInt(x - y)
+            (VReal(x), VReal(y)) => VReal(x.sub(y))
+            _ =>
+              raise ValidationFailed(msg="Sub expects matching numeric types")
+          }
+        }
+        Mul => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VInt(x), VInt(y)) => VInt(x * y)
+            (VReal(x), VReal(y)) => VReal(x.mul(y))
+            _ =>
+              raise ValidationFailed(msg="Mul expects matching numeric types")
+          }
+        }
+        Lt | Le | Gt | Ge => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          let ok = match (a, b) {
+            (VInt(x), VInt(y)) =>
+              match op {
+                Lt => x < y
+                Le => x <= y
+                Gt => x > y
+                _ => x >= y
+              }
+            (VReal(x), VReal(y)) =>
+              match op {
+                Lt => x < y
+                Le => x <= y
+                Gt => x > y
+                _ => x >= y
+              }
+            _ => raise ValidationFailed(msg="Comparison expects Int/Real")
+          }
+          VBool(ok)
+        }
+        BvAdd | BvSub | BvMul | BvAnd | BvOr | BvXor => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VBitVec(width=w, val=x), VBitVec(val=y, ..)) => {
+              let m = bv_mask(w)
+              let res = match op {
+                BvAdd => (x + y) & m
+                BvSub => (x - y) & m
+                BvMul => (x * y) & m
+                BvAnd => x & y & m
+                BvOr => (x | y) & m
+                _ => (x ^ y) & m
+              }
+              VBitVec(width=w, val=res)
+            }
+            _ => raise ValidationFailed(msg="BV binary op expects BitVec")
+          }
+        }
+        BvNot =>
+          match eval_term(pool, model, args[0]) {
+            VBitVec(width=w, val=x) =>
+              VBitVec(width=w, val=(x ^ bv_mask(w)) & bv_mask(w))
+            _ => raise ValidationFailed(msg="BvNot expects BitVec")
+          }
+        BvUlt | BvUle => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VBitVec(val=x, ..), VBitVec(val=y, ..)) =>
+              VBool(if op is BvUlt { x < y } else { x <= y })
+            _ => raise ValidationFailed(msg="BV cmp expects BitVec")
+          }
+        }
+        BvConcat => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VBitVec(width=w1, val=x), VBitVec(width=w2, val=y)) =>
+              VBitVec(width=w1 + w2, val=((x << w2) | y) & bv_mask(w1 + w2))
+            _ => raise ValidationFailed(msg="BvConcat expects BitVec")
+          }
+        }
+        BvExtract(hi~, lo~) =>
+          match eval_term(pool, model, args[0]) {
+            VBitVec(val=x, ..) => {
+              let w = hi - lo + 1
+              VBitVec(width=w, val=(x >> lo) & bv_mask(w))
+            }
+            _ => raise ValidationFailed(msg="BvExtract expects BitVec")
+          }
+        Uf(fname) => {
+          let arg_s = args.map(a => "\{eval_term(pool, model, a)}").join(",")
+          match model.get("__uf:\{fname}(\{arg_s})") {
+            Some(v) => v
+            None => VUninterpreted(fname, 0)
+          }
+        }
+        _ => raise ValidationFailed(msg="Unsupported op in ModelValidator")
+      }
+  }
+}
+
+///|
+/// Validate that every original unsimplified assertion evaluates to `true` under `model`.
+pub fn validate_model(
+  pool : @ir.TermPool,
+  assertions : Array[@ir.TermId],
+  model : @ir.Model,
+) -> Bool {
+  for a in assertions {
+    let v = eval_term(pool, model, a) catch { _ => return false }
+    if !(v is VBool(true)) {
+      return false
+    }
+  }
+  true
+}
+
+///|
+/// Verify that a DRAT proof trace ends with an empty conflict clause `[]`.
+pub fn verify_drat_empty_clause(drat : Array[Array[Int32]]) -> Bool {
+  for step in drat {
+    if step.length() == 0 {
+      return true
+    }
+  }
+  false
+}

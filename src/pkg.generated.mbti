@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt"
+
+import {
+  "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonsmt/smtlib",
+}
+
+// Values
+pub fn solve_smt2(StringView) -> Array[String] raise @ir.SmtError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @ir {type Model}
+
+pub using @ir {type Op}
+
+pub using @smtlib {type SmtContext}
+
+pub using @ir {type SmtError}
+
+pub using @ir {type SolverResult}
+
+pub using @ir {type Sort}
+
+pub type TermId = Int32
+
+pub using @ir {type TermNode}
+
+pub using @ir {type TermPool}
+
+pub using @ir {type Value}
+
+pub using @ir {type WorkBudget}
+
+pub using @ir {trait TheoryPropagator}
+
+// Traits

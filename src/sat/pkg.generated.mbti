@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/sat"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsmt/ir",
+}
+
+// Values
+pub fn lit_from_dimacs(Int32) -> Int32
+
+pub fn lit_neg(Int32) -> Int32
+
+pub fn lit_sign(Int32) -> Bool
+
+pub fn lit_to_dimacs(Int32) -> Int32
+
+pub fn lit_var(Int32) -> Int32
+
+pub fn neg_lit(Int32) -> Int32
+
+pub fn pos_lit(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+pub struct CdclSolver {
+  // private fields
+}
+pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -> Bool
+pub fn CdclSolver::drat_clauses(Self) -> Array[Array[Int32]]
+pub fn CdclSolver::ensure_vars(Self, Int32) -> Unit
+pub fn CdclSolver::new(record_drat? : Bool) -> Self
+pub fn CdclSolver::new_var(Self) -> Int32
+pub fn CdclSolver::pop(Self) -> Unit
+pub fn CdclSolver::push(Self) -> Unit
+pub fn CdclSolver::solve(Self, assumptions? : Array[Int32], budget? : @ir.WorkBudget, propagator? : &@ir.TheoryPropagator) -> SatResult
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SatResult {
+  Sat(Array[Bool])
+  Unsat
+  Unknown
+}
+
+// Type aliases
+pub type Lit = Int32
+
+// Traits

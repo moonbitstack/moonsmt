@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/smtlib"
+
+import {
+  "moonbitstack/moonsmt/ir",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SmtContext {
+  pool : @ir.TermPool
+  // private fields
+}
+pub fn SmtContext::assert_term(Self, Int32) -> Unit
+pub fn SmtContext::check_sat(Self, budget? : @ir.WorkBudget) -> @ir.SolverResult
+pub fn SmtContext::declare_const(Self, String, @ir.Sort) -> Int32
+pub fn SmtContext::eval_script(Self, StringView) -> Array[String] raise @ir.SmtError
+pub fn SmtContext::logic(Self) -> String
+pub fn SmtContext::new() -> Self
+pub fn SmtContext::pop(Self, levels? : Int32) -> Unit
+pub fn SmtContext::push(Self) -> Unit
+pub fn SmtContext::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits

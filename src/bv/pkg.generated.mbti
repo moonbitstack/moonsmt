@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/bv"
+
+import {
+  "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonsmt/sat",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BvEncoder {
+  sat : @sat.CdclSolver
+  // private fields
+}
+pub fn BvEncoder::decode_bv(Self, Int32, Array[Bool]) -> (Int32, UInt64)?
+pub fn BvEncoder::encode_bool(Self, @ir.TermPool, Int32) -> Int32
+pub fn BvEncoder::encode_bv(Self, @ir.TermPool, Int32) -> Array[Int32]
+pub fn BvEncoder::new(@sat.CdclSolver) -> Self
+
+// Type aliases
+
+// Traits

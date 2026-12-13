@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/lia"
+
+import {
+  "moonbitlang/core/bigint",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct IntConstraint {
+  terms : Array[(String, @bigint.BigInt)]
+  rhs : @bigint.BigInt
+}
+
+pub struct LiaSolver {
+  // private fields
+}
+pub fn LiaSolver::add_eq(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
+pub fn LiaSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
+pub fn LiaSolver::add_lt(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
+pub fn LiaSolver::check(Self) -> Map[String, @bigint.BigInt]?
+pub fn LiaSolver::new() -> Self
+
+// Type aliases
+
+// Traits

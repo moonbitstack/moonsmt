@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/euf"
+
+import {
+  "moonbitstack/moonsmt/ir",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct EufSolver {
+  // private fields
+}
+pub fn EufSolver::assert_eq(Self, Int32, Int32) -> Unit
+pub fn EufSolver::assert_neq(Self, Int32, Int32) -> Unit
+pub fn EufSolver::check(Self) -> Bool
+pub fn EufSolver::conflict_reason(Self) -> String?
+pub fn EufSolver::new() -> Self
+pub fn EufSolver::register_term(Self, @ir.TermPool, Int32) -> Unit
+pub fn EufSolver::rep(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits

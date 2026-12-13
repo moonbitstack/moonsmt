@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/lra"
+
+import {
+  "moonbitstack/moonnum",
+}
+
+// Values
+pub fn verify_farkas(Array[LinearConstraint], Array[@moonnum.Fraction]) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct LinearConstraint {
+  terms : Array[(String, @moonnum.Fraction)]
+  rhs : @moonnum.Fraction
+  strict : Bool
+}
+
+pub struct LraSolver {
+  // private fields
+}
+pub fn LraSolver::add_eq(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -> Unit
+pub fn LraSolver::add_le(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction, strict? : Bool) -> Unit
+pub fn LraSolver::check(Self, max_iters? : Int32) -> Map[String, @moonnum.Fraction]?
+pub fn LraSolver::new() -> Self
+
+// Type aliases
+
+// Traits

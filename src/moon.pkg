@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonsmt/smtlib",
+}
+
+import {
+  "moonbitstack/moonnum",
+  "moonbitstack/moonsmt/sat",
+  "moonbitstack/moonsmt/lra",
+  "moonbitstack/moonsmt/proof",
+} for "test"
