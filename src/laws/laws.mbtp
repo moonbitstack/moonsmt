@@ -1,0 +1,3 @@
+predicate valid_status_code(c : Int) {
+  c >= 0 && c <= 2
+}

@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/laws"
+
+// Values
+pub fn budget_remaining(Int32, Int32) -> Int32
+
+pub fn push_pop_depth(Int32, Int32, Int32) -> Int32
+
+pub fn status_code(Bool, Bool) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
