@@ -1,6 +1,6 @@
 ---
 name: moonsmt
-description: "Solve SAT, SMT-LIB v2.6 (QF_UF, QF_LRA, QF_LIA, QF_BV), and incremental push/pop constraints deterministically in MoonBit with moonbitstack/moonsmt."
+description: "Solve SAT/SMT constraints (QF_UF, QF_LRA, QF_LIA, QF_BV), plug in custom TheoryPropagators, and validate models/DRAT/Farkas proofs in MoonBit with moonbitstack/moonsmt."
 ---
 
 # moonsmt
@@ -9,30 +9,36 @@ description: "Solve SAT, SMT-LIB v2.6 (QF_UF, QF_LRA, QF_LIA, QF_BV), and increm
 moon add moonbitstack/moonsmt
 ```
 
-Pure deterministic CDCL SAT and DPLL(T) SMT solver (`QF_UF`, `QF_LRA`, `QF_LIA`, `QF_BV`) with IPASIR-UP `TheoryPropagator`, independent `ModelValidator`, and formal solver invariants (`moon prove src/laws`).
+Pure deterministic CDCL SAT (`@sat`), DPLL(T) SMT (`@euf`, `@lra`, `@lia`, `@bv`, `@smtlib`), IPASIR-UP `@ir.TheoryPropagator`, independent `@proof.validate_model` / DRAT / Farkas verification, and formal solver laws (`moon prove src/laws`).
 
-## Solving SMT-LIB v2.6 scripts
+## SMT-LIB v2.6 quick start
 
 ```moonbit
-test "moonsmt smt2" {
-  let res = @moonsmt.solve_smt2(
-    "(set-logic QF_BV)(declare-const x (_ BitVec 8))(assert (= (bvadd x #x01) #x05))(check-sat)",
+test "moonsmt smtlib" {
+  let out = @moonsmt.solve_smt2(
+    "(set-logic QF_LIA)(declare-const x Int)(assert (>= x 3))(assert (<= x 5))(check-sat)",
   )
-  assert_eq(res, ["sat"])
+  assert_eq(out, ["sat"])
 }
 ```
 
-## Linear integer arithmetic & congruence closure
+## Incremental solving
 
 ```moonbit
-test "moonsmt qf_uf unsat" {
-  let res = @moonsmt.solve_smt2(
-    "(set-logic QF_UF)(declare-sort U 0)(declare-fun f (U) U)(declare-const a U)(declare-const b U)(assert (= a b))(assert (not (= (f a) (f b))))(check-sat)",
-  )
-  assert_eq(res, ["unsat"])
+test "moonsmt incremental" {
+  let ctx = @moonsmt.SmtContext::new()
+  let x = ctx.declare_const("x", @ir.Sort::Int)
+  let five = ctx.pool.int_lit(5N)
+  ctx.assert_term(ctx.pool.app(@ir.Op::Ge, [x, five], @ir.Sort::Bool))
+  ctx.push()
+  let three = ctx.pool.int_lit(3N)
+  ctx.assert_term(ctx.pool.app(@ir.Op::Le, [x, three], @ir.Sort::Bool))
+  assert_true(ctx.check_sat() is @ir.SolverResult::Unsat)
+  ctx.pop()
+  assert_true(ctx.check_sat() is @ir.SolverResult::Sat(_))
 }
 ```
 
-## Formal solver invariants
+## Conformance
 
-`moonbitstack/moonsmt/laws` verifies incremental `push_pop_depth` non-negativity and `budget_remaining` bounds with `moon prove src/laws`.
+`scripts/check_z3_conformance.py` cross-checks `moonsmt` against Z3 on `QF_UF`, `QF_LRA`, `QF_LIA`, and `QF_BV` in CI, and `moon prove src/laws` formally verifies `push_pop_depth` and `budget_remaining`.

@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonsmt",
+  "moonbitstack/moonsmt/ir",
+}
+
+pkgtype(kind: "executable")

@@ -98,3 +98,6 @@ jobs:
           sudo apt-get update && sudo apt-get install -y z3
           python3 scripts/check_z3_conformance.py
           moon prove src/laws
+          for ex in 01_bv 02_lia 03_euf 04_lra_farkas 05_incremental_push_pop 06_propagator_and_proof; do
+            moon run "src/examples/$ex" --target native
+          done
