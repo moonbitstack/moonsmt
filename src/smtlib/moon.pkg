@@ -2,6 +2,7 @@ import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/string",
   "moonbitstack/moonnum",
+  "moonbitstack/moonpsec",
   "moonbitstack/moonsmt/bv",
   "moonbitstack/moonsmt/euf",
   "moonbitstack/moonsmt/ir",
@@ -9,4 +10,5 @@ import {
   "moonbitstack/moonsmt/lra",
   "moonbitstack/moonsmt/proof",
   "moonbitstack/moonsmt/sat",
+  "moonbitstack/moonsmt/str",
 }

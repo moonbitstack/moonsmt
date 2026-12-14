@@ -78,10 +78,19 @@ pub struct CdclSolver {
   priv drat_log : Array[Array[Int32]]
   priv record_drat : Bool
   priv scope_marks : Array[Int32] // clause count per push
+  priv saved_phase : Array[Bool]
+  priv phase_saving : Bool
+  priv rng : @splitmix.SplitMix64
+  priv random_branch_prob : Double
 }
 
 ///|
-pub fn CdclSolver::new(record_drat~ : Bool = false) -> CdclSolver {
+pub fn CdclSolver::new(
+  record_drat~ : Bool = false,
+  seed~ : UInt64 = 0UL,
+  random_branch_prob~ : Double = 0.0,
+  phase_saving~ : Bool = true,
+) -> CdclSolver {
   {
     num_vars: 0,
     clauses: [],
@@ -97,7 +106,24 @@ pub fn CdclSolver::new(record_drat~ : Bool = false) -> CdclSolver {
     drat_log: [],
     record_drat,
     scope_marks: [],
+    saved_phase: [true],
+    phase_saving,
+    rng: @splitmix.SplitMix64::from_state(seed),
+    random_branch_prob,
   }
+}
+
+///|
+pub fn CdclSolver::from_config(
+  config : @ir.SolverConfig,
+  record_drat~ : Bool = false,
+) -> CdclSolver {
+  CdclSolver::new(
+    record_drat~,
+    seed=config.seed,
+    random_branch_prob=config.random_branch_prob,
+    phase_saving=config.phase_saving,
+  )
 }
 
 ///|
@@ -110,6 +136,7 @@ pub fn CdclSolver::new_var(self : CdclSolver) -> Int32 {
   self.level.push(0)
   self.reason.push(-1)
   self.activity.push(0.0)
+  self.saved_phase.push(true)
   v
 }
 
@@ -189,6 +216,9 @@ fn CdclSolver::cancel_until(self : CdclSolver, lvl : Int32) -> Unit {
   while self.trail.length() > target_lim {
     let l = self.trail.pop().unwrap()
     let v = lit_var(l)
+    if self.phase_saving && self.assigns[v] != 0 {
+      self.saved_phase[v] = self.assigns[v] == 1
+    }
     self.assigns[v] = 0
     self.reason[v] = -1
   }
@@ -407,6 +437,23 @@ fn CdclSolver::analyze(
 
 ///|
 fn CdclSolver::pick_branch_var(self : CdclSolver) -> Int32 {
+  if self.random_branch_prob > 0.0 &&
+    @moonrand.random(self.rng) < self.random_branch_prob {
+    let unassigned : Array[Int32] = []
+    for v = 1; v <= self.num_vars; v = v + 1 {
+      if self.assigns[v] == 0 {
+        unassigned.push(v)
+      }
+    }
+    if unassigned.length() > 0 {
+      let idx = @moonrand.randint(
+        self.rng,
+        0L,
+        (unassigned.length() - 1).to_int64(),
+      ).to_int()
+      return unassigned[idx]
+    }
+  }
   let mut best_v = 0
   let mut best_act = -1.0
   for v = 1; v <= self.num_vars; v = v + 1 {
@@ -517,7 +564,16 @@ pub fn CdclSolver::solve(
     if propagator is Some(prop) {
       prop.push()
     }
-    let _ = self.enqueue(pos_lit(v), -1)
+    let polarity = if self.random_branch_prob > 0.0 &&
+      @moonrand.random(self.rng) < self.random_branch_prob {
+      @moonrand.bernoulli(self.rng)
+    } else if self.phase_saving {
+      self.saved_phase[v]
+    } else {
+      true
+    }
+    let dec_lit = if polarity { pos_lit(v) } else { neg_lit(v) }
+    let _ = self.enqueue(dec_lit, -1)
   }
 }
 

@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonregex",
+  "moonbitstack/moonucd",
+  "moonbitstack/moonstl/tree" @stltree,
+  "moonbitlang/core/debug",
+}

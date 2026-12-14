@@ -2,4 +2,5 @@ import {
   "moonbitlang/core/bigint",
   "moonbitstack/moonnum",
   "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonsmt/str",
 }

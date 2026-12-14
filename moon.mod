@@ -3,7 +3,14 @@ name = "moonbitstack/moonsmt"
 version = "0.0.4"
 
 import {
+  "moonbitstack/moongraph@0.3.1",
+  "moonbitstack/moonknob@0.2.2",
   "moonbitstack/moonnum@0.4.1",
+  "moonbitstack/moonpsec@0.1.0",
+  "moonbitstack/moonrand@0.2.2",
+  "moonbitstack/moonregex@0.2.2",
+  "moonbitstack/moonstl@0.3.1",
+  "moonbitstack/moonucd@0.2.2",
 }
 
 readme = "README.md"

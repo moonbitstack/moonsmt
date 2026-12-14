@@ -2,117 +2,140 @@
 priv enum SExpr {
   Sym(String)
   Num(String)
+  StrLit(String)
   List(Array[SExpr])
 }
 
 ///|
-fn tokenize(input : StringView) -> Array[String] {
-  let tokens : Array[String] = []
-  let chars = input.to_array()
-  let n = chars.length()
-  let mut i = 0
-  while i < n {
-    let c = chars[i]
-    if c == ' ' || c == '\t' || c == '\r' || c == '\n' {
-      i = i + 1
-      continue
-    }
-    if c == ';' {
-      while i < n && chars[i] != '\n' {
-        i = i + 1
-      }
-      continue
-    }
-    if c == '(' || c == ')' {
-      tokens.push(c.to_string())
-      i = i + 1
-      continue
-    }
-    if c == '"' {
-      let sb = StringBuilder()
-      sb.write_char(c)
-      i = i + 1
-      while i < n {
-        let ch = chars[i]
-        sb.write_char(ch)
-        i = i + 1
-        if ch == '"' {
-          break
-        }
-      }
-      tokens.push(sb.to_string())
-      continue
-    }
-    if c == '|' {
-      let sb = StringBuilder()
-      i = i + 1
-      while i < n && chars[i] != '|' {
-        sb.write_char(chars[i])
-        i = i + 1
-      }
-      if i < n && chars[i] == '|' {
-        i = i + 1
-      }
-      tokens.push(sb.to_string())
-      continue
-    }
-    let sb = StringBuilder()
-    while i < n {
-      let ch = chars[i]
-      if ch == ' ' ||
-        ch == '\t' ||
-        ch == '\r' ||
-        ch == '\n' ||
-        ch == '(' ||
-        ch == ')' ||
-        ch == ';' {
-        break
-      }
-      sb.write_char(ch)
-      i = i + 1
-    }
-    tokens.push(sb.to_string())
-  }
-  tokens
+fn is_ws_char(c : Char) -> Bool {
+  c == ' ' || c == '\t' || c == '\r' || c == '\n'
 }
 
 ///|
-fn parse_sexprs(tokens : Array[String]) -> Array[SExpr] raise @ir.SmtError {
-  let mut pos = 0
-  fn parse_one() -> SExpr raise @ir.SmtError {
-    if pos >= tokens.length() {
-      raise @ir.ParseError(msg="Unexpected EOF in SMT-LIB")
-    }
-    let tok = tokens[pos]
-    pos = pos + 1
-    if tok == "(" {
-      let items : Array[SExpr] = []
-      while pos < tokens.length() && tokens[pos] != ")" {
-        items.push(parse_one())
-      }
-      if pos >= tokens.length() {
-        raise @ir.ParseError(msg="Unclosed '(' in SMT-LIB")
-      }
-      pos = pos + 1
-      return List(items)
-    }
-    if tok == ")" {
-      raise @ir.ParseError(msg="Unexpected ')' in SMT-LIB")
-    }
-    let ch0 = tok[0]
-    let is_num = (ch0 >= '0' && ch0 <= '9') ||
-      (tok.length() >= 2 && ch0 == '-' && tok[1] >= '0' && tok[1] <= '9')
-    if is_num {
+fn is_atom_char(c : Char) -> Bool {
+  !is_ws_char(c) && c != '(' && c != ')' && c != ';' && c != '"' && c != '|'
+}
+
+///|
+fn smt_ws() -> @moonpsec.Parser[Unit] {
+  let space_unit = @moonpsec.take_while1(is_ws_char).map(_ => ())
+  let comment_unit = @moonpsec.char(';')
+    .then(@moonpsec.take_while(c => c != '\n'))
+    .map(_ => ())
+  space_unit.or(comment_unit).skip_many()
+}
+
+///|
+fn is_num_token(tok : String) -> Bool {
+  if tok.length() == 0 {
+    return false
+  }
+  let ch0 = tok[0]
+  (ch0 >= '0' && ch0 <= '9') ||
+  (tok.length() >= 2 && ch0 == '-' && tok[1] >= '0' && tok[1] <= '9')
+}
+
+///|
+fn smt_sexpr() -> @moonpsec.Parser[SExpr] {
+  let ws = smt_ws()
+  let quoted = @moonpsec.char('"')
+    .then(
+      @moonpsec.string("\"\"")
+      .attempt()
+      .map(_ => '"')
+      .or(@moonpsec.satisfy(c => c != '"'))
+      .many(),
+    )
+    .skip(@moonpsec.char('"'))
+    .map(cs => StrLit(String::from_array(cs)))
+  let pipe_sym = @moonpsec.char('|')
+    .then(@moonpsec.take_while(c => c != '|'))
+    .skip(@moonpsec.char('|'))
+    .map(s => Sym(s))
+  let atom = @moonpsec.take_while1(is_atom_char).map(tok => {
+    if is_num_token(tok) {
       Num(tok)
     } else {
       Sym(tok)
     }
+  })
+  @moonpsec.pure(()).and_then(_ => {
+    let rec_sexpr = smt_sexpr()
+    let list_p = @moonpsec.char('(')
+      .then(ws)
+      .then(rec_sexpr.skip(ws).many())
+      .skip(@moonpsec.char(')'))
+      .map(items => List(items))
+    list_p.or(quoted).or(pipe_sym).or(atom)
+  })
+}
+
+///|
+fn parse_sexprs(input : StringView) -> Array[SExpr] raise @ir.SmtError {
+  let ws = smt_ws()
+  let script_p = ws.then(smt_sexpr().skip(ws).many()).eof()
+  match @moonpsec.run(script_p, input) {
+    Ok(exprs) => exprs
+    Err(e) => raise @ir.ParseError(msg=e.to_string())
   }
-  let out : Array[SExpr] = []
-  while pos < tokens.length() {
-    out.push(parse_one())
+}
+
+///|
+/// Parse a DIMACS CNF problem (`p cnf <nvars> <nclauses>`) using `@moonpsec`.
+pub fn parse_dimacs(
+  input : StringView,
+) -> (Int32, Array[Array[Int32]]) raise @ir.SmtError {
+  let space_unit = @moonpsec.take_while1(is_ws_char).map(_ => ())
+  let ws_only = space_unit.skip_many()
+  let comment_line = @moonpsec.char('c')
+    .then(@moonpsec.take_while(c => c != '\n'))
+    .map(_ => ())
+  let skip_ws = space_unit.or(comment_line).skip_many()
+  let int_p = @moonpsec.char('-')
+    .optional()
+    .and_then(sign => {
+      @moonpsec.take_while1(c => c >= '0' && c <= '9').map(digits => {
+        let s = match sign {
+          Some(_) => "-" + digits
+          None => digits
+        }
+        parse_int_dec(s) catch {
+          _ => 0
+        }
+      })
+    })
+  let header = skip_ws
+    .then(@moonpsec.char('p'))
+    .then(ws_only)
+    .then(@moonpsec.string("cnf"))
+    .then(ws_only)
+    .then(int_p)
+    .and_then(nvars => ws_only.then(int_p).map(nclauses => (nvars, nclauses)))
+  let cnf_p = header.and_then(hdr => {
+    skip_ws
+    .then(int_p.skip(skip_ws).many())
+    .eof()
+    .map(nums => (hdr.0, hdr.1, nums))
+  })
+  match @moonpsec.run(cnf_p, input) {
+    Err(e) => raise @ir.ParseError(msg=e.to_string())
+    Ok((nvars, _nclauses, nums)) => {
+      let clauses : Array[Array[Int32]] = []
+      let mut cur : Array[Int32] = []
+      for n in nums {
+        if n == 0 {
+          clauses.push(cur)
+          cur = []
+        } else {
+          cur.push(n)
+        }
+      }
+      if cur.length() > 0 {
+        clauses.push(cur)
+      }
+      (nvars, clauses)
+    }
   }
-  out
 }
 
 ///|
@@ -121,6 +144,7 @@ fn parse_sort(sexpr : SExpr) -> @ir.Sort raise @ir.SmtError {
     Sym("Bool") => Bool
     Sym("Int") => Int
     Sym("Real") => Real
+    Sym("String") => Str
     Sym(name) => Uninterpreted(name)
     List([Sym("_"), Sym("BitVec"), Num(w)]) => {
       let width = parse_int_dec(w)
@@ -271,6 +295,7 @@ pub struct SmtContext {
   priv vars : Map[String, @ir.Sort]
   priv funs : Map[String, (Array[@ir.Sort], @ir.Sort)]
   priv defined_funs : Map[String, (Array[(String, @ir.Sort)], @ir.Sort, SExpr)]
+  priv reg_lans : Map[String, @str.RegLan]
   priv assertions : Array[@ir.TermId]
   priv scopes : Array[Frame]
   priv mut logic : String
@@ -284,6 +309,7 @@ pub fn SmtContext::new() -> SmtContext {
     vars: Map([]),
     funs: Map([]),
     defined_funs: Map([]),
+    reg_lans: Map([]),
     assertions: [],
     scopes: [],
     logic: "ALL",
@@ -358,6 +384,46 @@ pub fn SmtContext::assert_term(self : SmtContext, tid : @ir.TermId) -> Unit {
 }
 
 ///|
+fn compile_reglan(sexpr : SExpr) -> @str.RegLan raise @ir.SmtError {
+  match sexpr {
+    Sym("re.none") => ReNone
+    Sym("re.allchar") => ReAllChar
+    Sym("re.all") => ReAll
+    List([Sym("str.to_re"), StrLit(s)]) => ReStr(s)
+    List([Sym("re.range"), StrLit(lo), StrLit(hi)]) => {
+      let cs_lo = lo.to_array()
+      let cs_hi = hi.to_array()
+      if cs_lo.length() != 1 || cs_hi.length() != 1 {
+        raise @ir.ParseError(msg="re.range expects single-char bounds")
+      }
+      ReRange(cs_lo[0], cs_hi[0])
+    }
+    List([Sym("re.*"), sub]) => ReStar(compile_reglan(sub))
+    List([Sym("re.+"), sub]) => RePlus(compile_reglan(sub))
+    List([Sym("re.opt"), sub]) => ReOpt(compile_reglan(sub))
+    List(items) if items.length() >= 2 =>
+      match items[0] {
+        Sym("re.++") => {
+          let parts : Array[@str.RegLan] = []
+          for i = 1; i < items.length(); i = i + 1 {
+            parts.push(compile_reglan(items[i]))
+          }
+          ReConcat(parts)
+        }
+        Sym("re.union") => {
+          let parts : Array[@str.RegLan] = []
+          for i = 1; i < items.length(); i = i + 1 {
+            parts.push(compile_reglan(items[i]))
+          }
+          ReUnion(parts)
+        }
+        _ => raise @ir.ParseError(msg="Unsupported regex form")
+      }
+    _ => raise @ir.ParseError(msg="Unsupported regex form")
+  }
+}
+
+///|
 fn SmtContext::compile_sexpr(
   self : SmtContext,
   sexpr : SExpr,
@@ -383,6 +449,7 @@ fn SmtContext::compile_sexpr(
       }
       raise @ir.ParseError(msg="Unknown symbol: \{s}")
     }
+    StrLit(s) => self.pool.str_lit(s)
     Num(n) =>
       if n.contains(".") {
         self.pool.real_lit(parse_frac_str(n))
@@ -446,6 +513,16 @@ fn SmtContext::compile_sexpr(
             args.push(self.compile_sexpr(items[i], env))
           }
           return self.pool.distinct(args)
+        }
+        Sym("str.in_re") => {
+          guard items.length() == 3 else {
+            raise @ir.ParseError(msg="str.in_re expects 2 arguments")
+          }
+          let s_term = self.compile_sexpr(items[1], env)
+          let re = compile_reglan(items[2])
+          let pat = re.to_regex_pattern()
+          self.reg_lans[pat] = re
+          return self.pool.app(StrInRe(pat), [s_term], Bool)
         }
         Sym(head) => {
           if self.defined_funs.get(head) is Some((params, _ret, body)) {
@@ -529,6 +606,14 @@ fn SmtContext::compile_sexpr(
                 _ => raise @ir.InvalidSort(msg="concat requires BitVec")
               }
             }
+            "str.len" => return self.pool.app(StrLen, args, Int)
+            "str.++" => return self.pool.app(StrConcat, args, Str)
+            "str.contains" => return self.pool.app(StrContains, args, Bool)
+            "str.prefixof" => return self.pool.app(StrPrefixOf, args, Bool)
+            "str.suffixof" => return self.pool.app(StrSuffixOf, args, Bool)
+            "str.to_code" => return self.pool.app(StrToCode, args, Int)
+            "str.from_code" => return self.pool.app(StrFromCode, args, Str)
+            "str.is_digit" => return self.pool.app(StrIsDigit, args, Bool)
             _ =>
               if self.funs.get(head) is Some((_, ret_sort)) {
                 return self.pool.app(Uf(head), args, ret_sort)
@@ -682,6 +767,24 @@ pub fn SmtContext::check_sat(
   self : SmtContext,
   budget~ : @ir.WorkBudget = @ir.WorkBudget::new(),
 ) -> @ir.SolverResult {
+  self.check_sat_with_budget(@ir.SolverConfig::default(), budget)
+}
+
+///|
+/// Check satisfiability using a `@moonknob`-merged `SolverConfig`.
+pub fn SmtContext::check_sat_with(
+  self : SmtContext,
+  config : @ir.SolverConfig,
+) -> @ir.SolverResult {
+  self.check_sat_with_budget(config, config.budget())
+}
+
+///|
+fn SmtContext::check_sat_with_budget(
+  self : SmtContext,
+  config : @ir.SolverConfig,
+  budget : @ir.WorkBudget,
+) -> @ir.SolverResult {
   // Fast path: pure Bool + BitVec goes straight to bit-blasting CDCL.
   let mut all_bv = true
   for a in self.assertions {
@@ -691,7 +794,7 @@ pub fn SmtContext::check_sat(
     }
   }
   if all_bv {
-    let cdcl = @sat.CdclSolver::new()
+    let cdcl = @sat.CdclSolver::from_config(config)
     let bv_enc = @bv.BvEncoder::new(cdcl)
     let bv_vars : Array[(String, Int32, @ir.TermId)] = []
     let bool_vars : Array[(String, Int32)] = []
@@ -739,8 +842,8 @@ pub fn SmtContext::check_sat(
     }
   }
 
-  // General DPLL(T) over Bool skeleton + EUF + LRA + LIA atoms.
-  let cdcl = @sat.CdclSolver::new()
+  // General DPLL(T) over Bool skeleton + EUF + LRA + LIA + Str atoms.
+  let cdcl = @sat.CdclSolver::from_config(config)
   let atom_of_lit : Map[Int32, (@ir.TermId, Bool)] = Map([])
   let lit_of_term : Map[@ir.TermId, Int32] = Map([])
   let tseitin_true = cdcl.new_var()
@@ -828,12 +931,18 @@ pub fn SmtContext::check_sat(
         }
         let lra = @lra.LraSolver::new()
         let lia = @lia.LiaSolver::new()
+        let str_solver = @str.StrSolver::new()
         let mut has_int = false
         let mut has_real = false
-        for _, sort in self.vars {
+        let mut has_str = false
+        for name, sort in self.vars {
           match sort {
             Int => has_int = true
             Real => has_real = true
+            Str => {
+              has_str = true
+              str_solver.add_var(name)
+            }
             _ => ()
           }
         }
@@ -897,10 +1006,66 @@ pub fn SmtContext::check_sat(
                       }
                     }
                   }
+                } else if self.pool.sort_of(args[0]) is Str {
+                  match (self.pool.node(args[0]), self.pool.node(args[1])) {
+                    (Var(name=v, ..), StrLit(lit))
+                    | (StrLit(lit), Var(name=v, ..)) =>
+                      if truth {
+                        str_solver.assert_eq_lit(v, lit)
+                      } else {
+                        let k = "__lit:\{lit}"
+                        str_solver.assert_eq_lit(k, lit)
+                        str_solver.assert_neq(v, k)
+                      }
+                    (Var(name=v1, ..), Var(name=v2, ..)) =>
+                      if truth {
+                        str_solver.assert_eq_var(v1, v2)
+                      } else {
+                        str_solver.assert_neq(v1, v2)
+                      }
+                    (Var(name=target, ..), App(op=StrConcat, args=cargs, ..))
+                    | (App(op=StrConcat, args=cargs, ..), Var(name=target, ..)) if truth => {
+                      let parts : Array[String] = []
+                      for ca in cargs {
+                        match self.pool.node(ca) {
+                          Var(name=pn, ..) => parts.push(pn)
+                          StrLit(lit) => {
+                            let k = "__lit:\{lit}"
+                            str_solver.assert_eq_lit(k, lit)
+                            parts.push(k)
+                          }
+                          _ => ()
+                        }
+                      }
+                      str_solver.assert_concat(target, parts)
+                    }
+                    _ => ()
+                  }
                 } else if truth {
                   euf.assert_eq(args[0], args[1])
                 } else {
                   euf.assert_neq(args[0], args[1])
+                }
+              App(op=StrInRe(pat), args~, ..) =>
+                if self.pool.node(args[0]) is Var(name=v, ..) {
+                  if self.reg_lans.get(pat) is Some(re) {
+                    str_solver.assert_in_re(v, re, polarity=truth)
+                  }
+                }
+              App(op=StrPrefixOf, args~, ..) =>
+                if self.pool.node(args[0]) is StrLit(p) &&
+                  self.pool.node(args[1]) is Var(name=v, ..) {
+                  str_solver.assert_prefixof(p, v, polarity=truth)
+                }
+              App(op=StrSuffixOf, args~, ..) =>
+                if self.pool.node(args[0]) is StrLit(suf) &&
+                  self.pool.node(args[1]) is Var(name=v, ..) {
+                  str_solver.assert_suffixof(suf, v, polarity=truth)
+                }
+              App(op=StrContains, args~, ..) =>
+                if self.pool.node(args[0]) is Var(name=v, ..) &&
+                  self.pool.node(args[1]) is StrLit(sub) {
+                  str_solver.assert_contains(v, sub, polarity=truth)
                 }
               App(op=Lt | Le | Gt | Ge as op, args~, ..) => {
                 let coeffs : Map[String, @moonnum.Fraction] = Map([])
@@ -976,6 +1141,17 @@ pub fn SmtContext::check_sat(
             None => atom_conflict = true
           }
         }
+        if !atom_conflict && has_str {
+          match str_solver.check() {
+            Some(sol) =>
+              for k, sv in sol {
+                if !k.has_prefix("__lit:") {
+                  model.values[k] = VString(sv)
+                }
+              }
+            None => atom_conflict = true
+          }
+        }
         if atom_conflict {
           let block = active_lits.map(l => -l)
           if block.length() == 0 || !cdcl.add_clause_dimacs(block) {
@@ -1010,7 +1186,7 @@ pub fn SmtContext::eval_script(
   self : SmtContext,
   script : StringView,
 ) -> Array[String] raise @ir.SmtError {
-  let exprs = parse_sexprs(tokenize(script))
+  let exprs = parse_sexprs(script)
   let outputs : Array[String] = []
   for cmd in exprs {
     guard cmd is List(items) && items.length() > 0 && items[0] is Sym(op) else {

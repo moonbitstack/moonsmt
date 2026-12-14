@@ -20,6 +20,7 @@ pub fn eval_term(
     IntLit(i) => VInt(i)
     RealLit(r) => VReal(r)
     BvLit(width~, val~) => VBitVec(width~, val=val & bv_mask(width))
+    StrLit(s) => VString(s)
     Var(name~, sort~) =>
       match model.get(name) {
         Some(v) => v
@@ -30,6 +31,7 @@ pub fn eval_term(
             Real =>
               VReal(@moonnum.Fraction::of_int(@bigint.BigInt::from_int(0)))
             BitVec(w) => VBitVec(width=w, val=0UL)
+            Str => VString("")
             Uninterpreted(s) => VUninterpreted(s, 0)
           }
       }
@@ -230,6 +232,56 @@ pub fn eval_term(
             None => VUninterpreted(fname, 0)
           }
         }
+        StrLen =>
+          match eval_term(pool, model, args[0]) {
+            VString(s) => VInt(@bigint.BigInt::from_int(s.length()))
+            _ => raise ValidationFailed(msg="StrLen expects String")
+          }
+        StrConcat => {
+          let sb = StringBuilder()
+          for a in args {
+            match eval_term(pool, model, a) {
+              VString(s) => sb.write_string(s)
+              _ => raise ValidationFailed(msg="StrConcat expects String")
+            }
+          }
+          VString(sb.to_string())
+        }
+        StrContains | StrPrefixOf | StrSuffixOf => {
+          let a = eval_term(pool, model, args[0])
+          let b = eval_term(pool, model, args[1])
+          match (a, b) {
+            (VString(s0), VString(s1)) => {
+              let ok = match op {
+                StrContains => s0.contains(s1)
+                StrPrefixOf => s1.has_prefix(s0)
+                _ => s1.has_suffix(s0)
+              }
+              VBool(ok)
+            }
+            _ => raise ValidationFailed(msg="String predicate expects String")
+          }
+        }
+        StrInRe(pat) =>
+          match eval_term(pool, model, args[0]) {
+            VString(s) => VBool(@str.pattern_matches(pat, s))
+            _ => raise ValidationFailed(msg="StrInRe expects String")
+          }
+        StrToCode =>
+          match eval_term(pool, model, args[0]) {
+            VString(s) => VInt(@bigint.BigInt::from_int(@str.str_to_code(s)))
+            _ => raise ValidationFailed(msg="StrToCode expects String")
+          }
+        StrFromCode =>
+          match eval_term(pool, model, args[0]) {
+            VInt(i) => VString(@str.str_from_code(i.to_int()))
+            _ => raise ValidationFailed(msg="StrFromCode expects Int")
+          }
+        StrIsDigit =>
+          match eval_term(pool, model, args[0]) {
+            VString(s) => VBool(@str.is_smt_digit(s))
+            _ => raise ValidationFailed(msg="StrIsDigit expects String")
+          }
         _ => raise ValidationFailed(msg="Unsupported op in ModelValidator")
       }
   }

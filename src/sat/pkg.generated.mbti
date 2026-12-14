@@ -30,7 +30,8 @@ pub struct CdclSolver {
 pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -> Bool
 pub fn CdclSolver::drat_clauses(Self) -> Array[Array[Int32]]
 pub fn CdclSolver::ensure_vars(Self, Int32) -> Unit
-pub fn CdclSolver::new(record_drat? : Bool) -> Self
+pub fn CdclSolver::from_config(@ir.SolverConfig, record_drat? : Bool) -> Self
+pub fn CdclSolver::new(record_drat? : Bool, seed? : UInt64, random_branch_prob? : Double, phase_saving? : Bool) -> Self
 pub fn CdclSolver::new_var(Self) -> Int32
 pub fn CdclSolver::pop(Self) -> Unit
 pub fn CdclSolver::push(Self) -> Unit

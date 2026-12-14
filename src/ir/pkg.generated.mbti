@@ -4,6 +4,7 @@ package "moonbitstack/moonsmt/ir"
 import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
   "moonbitstack/moonnum",
 }
 
@@ -60,8 +61,36 @@ pub(all) enum Op {
   BvSle
   BvConcat
   BvExtract(hi~ : Int32, lo~ : Int32)
+  StrLen
+  StrConcat
+  StrContains
+  StrPrefixOf
+  StrSuffixOf
+  StrInRe(String)
+  StrToCode
+  StrFromCode
+  StrIsDigit
   Uf(String)
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SolverConfig {
+  max_steps : Int32
+  seed : UInt64
+  random_branch_prob : Double
+  phase_saving : Bool
+}
+pub fn SolverConfig::budget(Self) -> WorkBudget
+pub fn SolverConfig::default() -> Self
+pub fn SolverConfig::merge(Self, SolverConfigPatch, wins? : @moonknob.Wins, on_clash? : @moonknob.OnClash[Self]) -> Self
+
+pub(all) struct SolverConfigPatch {
+  max_steps : Int32?
+  seed : UInt64?
+  random_branch_prob : Double?
+  phase_saving : Bool?
+}
+pub fn SolverConfigPatch::empty() -> Self
 
 #non_exhaustive
 pub(all) enum SolverResult {
@@ -76,6 +105,7 @@ pub(all) enum Sort {
   Int
   Real
   BitVec(Int32)
+  Str
   Uninterpreted(String)
 }
 pub impl Show for Sort
@@ -86,6 +116,7 @@ pub(all) enum TermNode {
   IntLit(@bigint.BigInt)
   RealLit(@moonnum.Fraction)
   BvLit(width~ : Int32, val~ : UInt64)
+  StrLit(String)
   Var(name~ : String, sort~ : Sort)
   App(op~ : Op, args~ : Array[Int32], sort~ : Sort)
   Ite(cond~ : Int32, then_br~ : Int32, else_br~ : Int32, sort~ : Sort)
@@ -101,10 +132,12 @@ pub fn TermPool::bv_lit(Self, Int32, UInt64) -> Int32
 pub fn TermPool::distinct(Self, Array[Int32]) -> Int32
 pub fn TermPool::int_lit(Self, @bigint.BigInt) -> Int32
 pub fn TermPool::ite(Self, Int32, Int32, Int32) -> Int32
+pub fn TermPool::length(Self) -> Int32
 pub fn TermPool::new() -> Self
 pub fn TermPool::node(Self, Int32) -> TermNode
 pub fn TermPool::real_lit(Self, @moonnum.Fraction) -> Int32
 pub fn TermPool::sort_of(Self, Int32) -> Sort
+pub fn TermPool::str_lit(Self, String) -> Int32
 pub fn TermPool::var_(Self, String, Sort) -> Int32
 
 #derive(Eq)
@@ -113,6 +146,7 @@ pub(all) enum Value {
   VInt(@bigint.BigInt)
   VReal(@moonnum.Fraction)
   VBitVec(width~ : Int32, val~ : UInt64)
+  VString(String)
   VUninterpreted(String, Int32)
 }
 pub impl Show for Value

@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/dl"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DiffConstraint {
+  lhs : String
+  rhs : String
+  bound : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DlResult {
+  Sat(Map[String, Double])
+  NegativeCycle(Array[String])
+}
+
+pub struct DlSolver {
+  // private fields
+}
+pub fn DlSolver::add_diff(Self, String, String, Double) -> Unit
+pub fn DlSolver::add_lower(Self, String, Double) -> Unit
+pub fn DlSolver::add_upper(Self, String, Double) -> Unit
+pub fn DlSolver::check(Self) -> DlResult
+pub fn DlSolver::dependency_sccs(Self) -> Array[Array[String]]
+pub fn DlSolver::new() -> Self
+
+// Type aliases
+
+// Traits

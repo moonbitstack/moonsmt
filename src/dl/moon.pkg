@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moongraph",
+  "moonbitstack/moongraph/path" @gpath,
+  "moonbitstack/moongraph/component" @gcomp,
+}

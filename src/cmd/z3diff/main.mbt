@@ -25,6 +25,18 @@ fn main {
     (
       "qf_bv_unsat", "(set-logic QF_BV)(declare-const x (_ BitVec 8))(assert (= (bvadd x #x01) x))(check-sat)",
     ),
+    (
+      "qf_idl_sat", "(set-logic QF_IDL)(declare-const x Int)(declare-const y Int)(assert (<= (- x y) 3))(assert (<= (- y x) -1))(check-sat)",
+    ),
+    (
+      "qf_idl_unsat", "(set-logic QF_IDL)(declare-const x Int)(declare-const y Int)(assert (<= (- x y) 1))(assert (<= (- y x) -2))(check-sat)",
+    ),
+    (
+      "qf_s_sat", "(set-logic QF_S)(declare-const x String)(declare-const y String)(declare-const z String)(assert (= x \"ab\"))(assert (= y \"cd\"))(assert (= z (str.++ x y)))(assert (str.in_re z (re.+ (re.range \"a\" \"z\"))))(check-sat)",
+    ),
+    (
+      "qf_s_unsat", "(set-logic QF_S)(declare-const x String)(assert (= x \"ab1\"))(assert (str.in_re x (re.+ (re.range \"a\" \"z\"))))(check-sat)",
+    ),
   ]
   for item in cases {
     let (name, script) = item

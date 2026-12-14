@@ -162,3 +162,85 @@ test "ModelValidator rejects corrupted model" {
   bad.values["x"] = VInt(4N)
   assert_false(@proof.validate_model(pool, [eq], bad))
 }
+
+///|
+test "SolverConfig::merge with moonknob Wins and OnClash" {
+  let base = @moonsmt.SolverConfig::default()
+  let patch : @moonsmt.SolverConfigPatch = {
+    ..@moonsmt.SolverConfigPatch::empty(),
+    max_steps: Some(420),
+    seed: Some(99UL),
+  }
+  let extra = base.merge(patch, wins=Extra)
+  assert_eq(extra.max_steps, 420)
+  assert_eq(extra.seed, 99UL)
+  let kept = base.merge(patch, wins=Base)
+  assert_eq(kept.max_steps, 100_000)
+  let handled = base.merge(
+    patch,
+    on_clash=Handle(c => { ..c.merged, max_steps: 777, }),
+  )
+  assert_eq(handled.max_steps, 777)
+}
+
+///|
+test "CdclSolver seeded solving and parse_dimacs round-trip" {
+  let cnf =
+    #|c sample DIMACS
+    #|p cnf 3 3
+    #|1 2 0
+    #|-1 3 0
+    #|-2 -3 0
+  let (nvars, clauses) = @moonsmt.parse_dimacs(cnf)
+  assert_eq(nvars, 3)
+  assert_eq(clauses.length(), 3)
+  let cfg : @moonsmt.SolverConfig = {
+    ..@moonsmt.SolverConfig::default(),
+    seed: 42UL,
+    random_branch_prob: 0.2,
+  }
+  let s1 = @sat.CdclSolver::from_config(cfg)
+  let s2 = @sat.CdclSolver::from_config(cfg)
+  s1.ensure_vars(nvars)
+  s2.ensure_vars(nvars)
+  for c in clauses {
+    assert_true(s1.add_clause_dimacs(c))
+    assert_true(s2.add_clause_dimacs(c))
+  }
+  assert_eq(s1.solve(), s2.solve())
+}
+
+///|
+test "solve_smt2 QF_S concat, regex, and ModelValidator" {
+  let sat_script =
+    #|(set-logic QF_S)
+    #|(declare-const x String)
+    #|(declare-const y String)
+    #|(declare-const z String)
+    #|(assert (= x "ab"))
+    #|(assert (= y "cd"))
+    #|(assert (= z (str.++ x y)))
+    #|(assert (str.in_re z (re.+ (re.range "a" "z"))))
+    #|(check-sat)
+  assert_eq(@moonsmt.solve_smt2(sat_script), ["sat"])
+  let unsat_script =
+    #|(set-logic QF_S)
+    #|(declare-const x String)
+    #|(assert (= x "ab1"))
+    #|(assert (str.in_re x (re.+ (re.range "a" "z"))))
+    #|(check-sat)
+  assert_eq(@moonsmt.solve_smt2(unsat_script), ["unsat"])
+}
+
+///|
+test "moonpsec rejects unclosed S-expression" {
+  let mut failed = false
+  let _ = @moonsmt.solve_smt2("(set-logic QF_LIA") catch {
+    @ir.ParseError(_) => {
+      failed = true
+      []
+    }
+    _ => []
+  }
+  assert_true(failed)
+}

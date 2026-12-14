@@ -9,7 +9,7 @@ description: "Solve SAT/SMT constraints (QF_UF, QF_LRA, QF_LIA, QF_BV), plug in 
 moon add moonbitstack/moonsmt
 ```
 
-Pure deterministic CDCL SAT (`@sat`), DPLL(T) SMT (`@euf`, `@lra`, `@lia`, `@bv`, `@smtlib`), IPASIR-UP `@ir.TheoryPropagator`, independent `@proof.validate_model` / DRAT / Farkas verification, and formal solver laws (`moon prove src/laws`).
+Pure deterministic CDCL SAT (`@sat`), DPLL(T) SMT (`@euf`, `@dl`, `@lra`, `@lia`, `@bv`, `@str`, `@smtlib`), IPASIR-UP `@ir.TheoryPropagator`, independent `@proof.validate_model` / DRAT / Farkas verification, and formal solver laws (`moon prove src/laws`).
 
 ## SMT-LIB v2.6 quick start
 

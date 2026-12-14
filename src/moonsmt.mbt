@@ -7,6 +7,8 @@ pub using @ir {
   type TermNode,
   type TermPool,
   type WorkBudget,
+  type SolverConfig,
+  type SolverConfigPatch,
   type Model,
   type SolverResult,
   type SmtError,
@@ -14,7 +16,7 @@ pub using @ir {
 }
 
 ///|
-pub using @smtlib {type SmtContext}
+pub using @smtlib {type SmtContext, parse_dimacs}
 
 ///|
 /// Execute an SMT-LIB v2.6 script and return command results (`sat`/`unsat`/`unknown`).

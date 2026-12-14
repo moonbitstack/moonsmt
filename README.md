@@ -9,12 +9,14 @@ Pure deterministic CDCL SAT, DPLL(T) SMT (`QF_UF`, `QF_LRA`, `QF_LIA`, `QF_BV`),
 | `moonbitstack/moonsmt` | Top-level `solve_smt2` entry and re-exports (`SmtContext`, `TermPool`, `TheoryPropagator`, `WorkBudget`) |
 | `moonbitstack/moonsmt/ir` | Hash-consed `TermPool`, `Sort`, `Op`, `Model`, `WorkBudget`, and `TheoryPropagator` trait |
 | `moonbitstack/moonsmt/sat` | Deterministic CDCL SAT solver with `push`/`pop`, assumptions, `WorkBudget`, and DRAT recording |
-| `moonbitstack/moonsmt/euf` | Congruence closure (`QF_UF`) |
+| `moonbitstack/moonsmt/euf` | Congruence closure (`QF_UF`) backed by `moonstl/tree.DisjointSet` |
+| `moonbitstack/moonsmt/dl` | Difference logic (`QF_IDL` / `QF_RDL`) & SCC clustering via `moongraph` |
 | `moonbitstack/moonsmt/lra` | Exact rational simplex (`QF_LRA`) and `verify_farkas` certificate checker |
 | `moonbitstack/moonsmt/lia` | Branch-and-bound / Gomory-cut integer arithmetic (`QF_LIA`) |
 | `moonbitstack/moonsmt/bv` | Bit-blasting bit-vector encoder (`QF_BV`) |
+| `moonbitstack/moonsmt/str` | String & regular-language solver (`QF_S`) via `moonregex` + `moonucd` |
 | `moonbitstack/moonsmt/proof` | Independent `validate_model` evaluator and `verify_drat_empty_clause` checker |
-| `moonbitstack/moonsmt/smtlib` | SMT-LIB v2.6 incremental `SmtContext` (`push`/`pop`/`reset`/`check_sat`) |
+| `moonbitstack/moonsmt/smtlib` | SMT-LIB v2.6 & DIMACS `@moonpsec` frontends + incremental `SmtContext` |
 
 ## Quick start
 

@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/str"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonucd",
+}
+
+// Values
+pub fn is_smt_digit(String) -> Bool
+
+pub fn is_unicode_digit(Char) -> Bool
+
+pub fn pattern_matches(String, String) -> Bool
+
+pub fn re_matches(RegLan, String) -> Bool
+
+pub fn str_from_code(Int32) -> String
+
+pub fn str_to_code(String) -> Int32
+
+pub fn unicode_case_fold(StringView) -> String
+
+pub fn unicode_category(Char) -> @moonucd.Category
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum RegLan {
+  ReNone
+  ReAllChar
+  ReAll
+  ReStr(String)
+  ReRange(Char, Char)
+  ReConcat(Array[RegLan])
+  ReUnion(Array[RegLan])
+  ReStar(RegLan)
+  RePlus(RegLan)
+  ReOpt(RegLan)
+  ReCategory(@moonucd.Category)
+}
+pub fn RegLan::to_regex_pattern(Self) -> String
+
+pub struct StrSolver {
+  // private fields
+}
+pub fn StrSolver::add_var(Self, String) -> Unit
+pub fn StrSolver::assert_concat(Self, String, Array[String]) -> Unit
+pub fn StrSolver::assert_contains(Self, String, String, polarity? : Bool) -> Unit
+pub fn StrSolver::assert_eq_lit(Self, String, String) -> Unit
+pub fn StrSolver::assert_eq_var(Self, String, String) -> Unit
+pub fn StrSolver::assert_in_re(Self, String, RegLan, polarity? : Bool) -> Unit
+pub fn StrSolver::assert_len_eq(Self, String, Int32) -> Unit
+pub fn StrSolver::assert_len_max(Self, String, Int32) -> Unit
+pub fn StrSolver::assert_len_min(Self, String, Int32) -> Unit
+pub fn StrSolver::assert_neq(Self, String, String) -> Unit
+pub fn StrSolver::assert_prefixof(Self, String, String, polarity? : Bool) -> Unit
+pub fn StrSolver::assert_suffixof(Self, String, String, polarity? : Bool) -> Unit
+pub fn StrSolver::check(Self) -> Map[String, String]?
+pub fn StrSolver::new() -> Self
+
+// Type aliases
+
+// Traits

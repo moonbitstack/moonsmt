@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn parse_dimacs(StringView) -> (Int32, Array[Array[Int32]]) raise @ir.SmtError
 
 // Errors
 
@@ -16,6 +17,7 @@ pub struct SmtContext {
 }
 pub fn SmtContext::assert_term(Self, Int32) -> Unit
 pub fn SmtContext::check_sat(Self, budget? : @ir.WorkBudget) -> @ir.SolverResult
+pub fn SmtContext::check_sat_with(Self, @ir.SolverConfig) -> @ir.SolverResult
 pub fn SmtContext::declare_const(Self, String, @ir.Sort) -> Int32
 pub fn SmtContext::eval_script(Self, StringView) -> Array[String] raise @ir.SmtError
 pub fn SmtContext::logic(Self) -> String

@@ -1,4 +1,6 @@
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonrand",
+  "moonbitstack/moonrand/splitmix",
   "moonbitstack/moonsmt/ir",
 }

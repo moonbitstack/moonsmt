@@ -1,7 +1,7 @@
 ///|
 /// Congruence closure engine for quantifier-free uninterpreted functions (`QF_UF`).
 pub struct EufSolver {
-  priv parent : Array[Int32]
+  priv dsu : @stltree.DisjointSet
   priv uf_apps : Array[(Int32, String, Array[Int32])]
   priv disequalities : Array[(Int32, Int32)]
   priv mut conflict : String?
@@ -9,46 +9,19 @@ pub struct EufSolver {
 
 ///|
 pub fn EufSolver::new() -> EufSolver {
-  { parent: [], uf_apps: [], disequalities: [], conflict: None, }
+  {
+    dsu: @stltree.DisjointSet::new(),
+    uf_apps: [],
+    disequalities: [],
+    conflict: None,
+  }
 }
 
 ///|
 fn EufSolver::ensure(self : EufSolver, n : Int32) -> Unit {
-  while self.parent.length() <= n {
-    self.parent.push(self.parent.length())
+  while self.dsu.length() <= n {
+    let _ = self.dsu.add()
   }
-}
-
-///|
-fn EufSolver::find(self : EufSolver, x : Int32) -> Int32 {
-  self.ensure(x)
-  let mut cur = x
-  while self.parent[cur] != cur {
-    cur = self.parent[cur]
-  }
-  let root = cur
-  let mut p = x
-  while self.parent[p] != root {
-    let nxt = self.parent[p]
-    self.parent[p] = root
-    p = nxt
-  }
-  root
-}
-
-///|
-fn EufSolver::union(self : EufSolver, a : Int32, b : Int32) -> Bool {
-  let ra = self.find(a)
-  let rb = self.find(b)
-  if ra == rb {
-    return false
-  }
-  if ra < rb {
-    self.parent[rb] = ra
-  } else {
-    self.parent[ra] = rb
-  }
-  true
 }
 
 ///|
@@ -89,7 +62,9 @@ pub fn EufSolver::assert_eq(
   a : @ir.TermId,
   b : @ir.TermId,
 ) -> Unit {
-  let _ = self.union(a, b)
+  self.ensure(a)
+  self.ensure(b)
+  let _ = self.dsu.union(a, b)
 }
 
 ///|
@@ -98,6 +73,8 @@ pub fn EufSolver::assert_neq(
   a : @ir.TermId,
   b : @ir.TermId,
 ) -> Unit {
+  self.ensure(a)
+  self.ensure(b)
   self.disequalities.push((a, b))
 }
 
@@ -114,16 +91,16 @@ pub fn EufSolver::check(self : EufSolver) -> Bool {
         let (id2, fn2, args2) = self.uf_apps[j]
         if fn1 == fn2 &&
           args1.length() == args2.length() &&
-          self.find(id1) != self.find(id2) {
+          !self.dsu.connected(id1, id2) {
           let mut all_eq = true
           for k = 0; k < args1.length(); k = k + 1 {
-            if self.find(args1[k]) != self.find(args2[k]) {
+            if !self.dsu.connected(args1[k], args2[k]) {
               all_eq = false
               break
             }
           }
           if all_eq {
-            if self.union(id1, id2) {
+            if self.dsu.union(id1, id2) {
               changed = true
             }
           }
@@ -132,7 +109,7 @@ pub fn EufSolver::check(self : EufSolver) -> Bool {
     }
   }
   for pair in self.disequalities {
-    if self.find(pair.0) == self.find(pair.1) {
+    if self.dsu.connected(pair.0, pair.1) {
       self.conflict = Some(
         "EUF congruence conflict on terms \{pair.0} and \{pair.1}",
       )
@@ -145,7 +122,8 @@ pub fn EufSolver::check(self : EufSolver) -> Bool {
 ///|
 /// Return equivalence class representative id for a term (used to build Uninterpreted model values).
 pub fn EufSolver::rep(self : EufSolver, tid : @ir.TermId) -> Int32 {
-  self.find(tid)
+  self.ensure(tid)
+  self.dsu.find(tid)
 }
 
 ///|

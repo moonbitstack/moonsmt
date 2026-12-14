@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn parse_dimacs(StringView) -> (Int32, Array[Array[Int32]]) raise @ir.SmtError
+
 pub fn solve_smt2(StringView) -> Array[String] raise @ir.SmtError
 
 // Errors
@@ -21,6 +23,10 @@ pub using @ir {type Op}
 pub using @smtlib {type SmtContext}
 
 pub using @ir {type SmtError}
+
+pub using @ir {type SolverConfig}
+
+pub using @ir {type SolverConfigPatch}
 
 pub using @ir {type SolverResult}
 
