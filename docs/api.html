@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference · moonsmt</title>
+<meta name="description" content="Complete API reference for moonsmt: every public type, function, method, trait and re-export across all packages, generated from the interface files and source documentation.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M80 31C74 14 52 8 35 16 16 25 10 45 24 56c15 12 43 1 54 16 11 15-2 32-23 33-20 1-38-9-41-27' fill='none' stroke='%23b62b20' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 52l17 19 30-35' fill='none' stroke='%23c99755' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="./" aria-label="moonsmt home">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="35" height="35">
+      <span class="brand-text">
+        <span class="brand-name">moonsmt<span class="brand-dot">.</span></span>
+        <span class="brand-sub" data-zh="MoonBit 形式化推理">Formal reasoning for MoonBit</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Primary">
+      <a href="./" data-zh="首页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" aria-current="page" data-zh="API">API</a>
+      <a href="demo.html" data-zh="演示">Demo</a>
+    </nav>
+    <div class="tools">
+      <button class="lang-key" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+      <details class="lamp">
+        <summary class="lamp-trigger" aria-label="Theme and time zone">
+          <svg class="lamp-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 17h13M6.3 17l1.8-6.3m5.6 0L15.7 17M7.8 10.7l2.5-7.2 5.5 2.9-4.3 4.3H7.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="lamp-label">Auto</span>
+        </summary>
+        <div class="lamp-panel">
+          <div class="lamp-head">
+            <span class="stamp-label" data-zh="阅读灯">Reading lamp</span>
+            <span class="lamp-status mono" data-lamp-status>Now 01:00</span>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Theme mode">
+            <button type="button" class="mode-btn" data-theme-choice="system"><span class="mode-dot"></span><span data-zh="跟随系统">System</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="light"><span class="mode-dot"></span><span data-zh="亮灯">Light</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="dark"><span class="mode-dot"></span><span data-zh="夜读">Dark</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="scheduled"><span class="mode-dot"></span><span data-zh="定时">Scheduled</span></button>
+          </div>
+          <label class="tz-label" for="tz-search"><span class="stamp-label" data-zh="时区">Time zone</span><span class="mono tz-current" data-tz-current>UTC</span></label>
+          <input id="tz-search" class="tz-search" type="search" data-tz-search autocomplete="off" spellcheck="false" aria-label="Search IANA time zones">
+          <ul class="tz-list" data-tz-list role="listbox" aria-label="IANA time zones"></ul>
+          <p class="lamp-note" data-zh="定时模式在所选 IANA 时区的 07:00–19:00 亮灯，其余时间夜读。">Scheduled keeps the lamp on from 07:00 to 19:00 in the selected IANA zone and shaded otherwise.</p>
+        </div>
+      </details>
+      <a class="repo-link" href="https://github.com/moonbitstack/moonsmt" aria-label="moonsmt on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="api-layout">
+    <aside class="api-nav" aria-label="API index">
+      <p class="stamp-label" data-zh="API 索引">API index</p>
+      <details open><summary>moonsmt</summary><ul>
+<li><a href="#moonsmt-parse_dimacs">parse_dimacs</a></li>
+<li><a href="#moonsmt-solve_smt2">solve_smt2</a></li>
+<li><a href="#moonsmt-termid">TermId</a></li>
+</ul></details>
+<details open><summary>ir</summary><ul>
+<li><a href="#ir-smterror">SmtError</a></li>
+<li><a href="#ir-model">Model</a></li>
+<li><a href="#ir-op">Op</a></li>
+<li><a href="#ir-solverconfig">SolverConfig</a></li>
+<li><a href="#ir-solverconfigpatch">SolverConfigPatch</a></li>
+<li><a href="#ir-solverresult">SolverResult</a></li>
+<li><a href="#ir-sort">Sort</a></li>
+<li><a href="#ir-termnode">TermNode</a></li>
+<li><a href="#ir-termpool">TermPool</a></li>
+<li><a href="#ir-value">Value</a></li>
+<li><a href="#ir-workbudget">WorkBudget</a></li>
+<li><a href="#ir-termid">TermId</a></li>
+<li><a href="#ir-theorypropagator">TheoryPropagator</a></li>
+</ul></details>
+<details open><summary>smtlib</summary><ul>
+<li><a href="#smtlib-parse_dimacs">parse_dimacs</a></li>
+<li><a href="#smtlib-smtcontext">SmtContext</a></li>
+</ul></details>
+<details open><summary>sat</summary><ul>
+<li><a href="#sat-lit_from_dimacs">lit_from_dimacs</a></li>
+<li><a href="#sat-lit_neg">lit_neg</a></li>
+<li><a href="#sat-lit_sign">lit_sign</a></li>
+<li><a href="#sat-lit_to_dimacs">lit_to_dimacs</a></li>
+<li><a href="#sat-lit_var">lit_var</a></li>
+<li><a href="#sat-neg_lit">neg_lit</a></li>
+<li><a href="#sat-pos_lit">pos_lit</a></li>
+<li><a href="#sat-cdclsolver">CdclSolver</a></li>
+<li><a href="#sat-satresult">SatResult</a></li>
+<li><a href="#sat-lit">Lit</a></li>
+</ul></details>
+<details open><summary>euf</summary><ul>
+<li><a href="#euf-eufsolver">EufSolver</a></li>
+</ul></details>
+<details open><summary>dl</summary><ul>
+<li><a href="#dl-diffconstraint">DiffConstraint</a></li>
+<li><a href="#dl-dlresult">DlResult</a></li>
+<li><a href="#dl-dlsolver">DlSolver</a></li>
+</ul></details>
+<details open><summary>lra</summary><ul>
+<li><a href="#lra-verify_farkas">verify_farkas</a></li>
+<li><a href="#lra-linearconstraint">LinearConstraint</a></li>
+<li><a href="#lra-lrasolver">LraSolver</a></li>
+</ul></details>
+<details open><summary>lia</summary><ul>
+<li><a href="#lia-intconstraint">IntConstraint</a></li>
+<li><a href="#lia-liasolver">LiaSolver</a></li>
+</ul></details>
+<details open><summary>bv</summary><ul>
+<li><a href="#bv-bvencoder">BvEncoder</a></li>
+</ul></details>
+<details open><summary>str</summary><ul>
+<li><a href="#str-is_smt_digit">is_smt_digit</a></li>
+<li><a href="#str-is_unicode_digit">is_unicode_digit</a></li>
+<li><a href="#str-pattern_matches">pattern_matches</a></li>
+<li><a href="#str-re_matches">re_matches</a></li>
+<li><a href="#str-str_from_code">str_from_code</a></li>
+<li><a href="#str-str_to_code">str_to_code</a></li>
+<li><a href="#str-unicode_case_fold">unicode_case_fold</a></li>
+<li><a href="#str-unicode_category">unicode_category</a></li>
+<li><a href="#str-reglan">RegLan</a></li>
+<li><a href="#str-strsolver">StrSolver</a></li>
+</ul></details>
+<details open><summary>proof</summary><ul>
+<li><a href="#proof-eval_term">eval_term</a></li>
+<li><a href="#proof-validate_model">validate_model</a></li>
+<li><a href="#proof-verify_drat_empty_clause">verify_drat_empty_clause</a></li>
+</ul></details>
+<details open><summary>laws</summary><ul>
+<li><a href="#laws-budget_remaining">budget_remaining</a></li>
+<li><a href="#laws-push_pop_depth">push_pop_depth</a></li>
+<li><a href="#laws-status_code">status_code</a></li>
+</ul></details>
+      <div class="toc-foot">
+        <a href="guide.html" data-zh="阅读指南">Read the guide</a>
+        <a href="demo.html" data-zh="浏览器演示">Live proof desk</a>
+        <a href="https://github.com/moonbitstack/moonsmt" data-zh="GitHub 仓库">GitHub repository</a>
+      </div>
+    </aside>
+    <article class="api-main">
+      <header class="api-intro">
+        <p class="kicker">Reference · all packages</p>
+        <h1 class="lang-en">API <em>reference</em>.</h1>
+        <h1 class="lang-zh" lang="zh-CN">API <em>参考</em>。</h1>
+        <p class="lede lang-en">Every public type, function, method, trait and re-export, generated from each package's <code>pkg.generated.mbti</code> interface and the <code>///</code> documentation comments in its sources.</p>
+        <p class="lede lang-zh" lang="zh-CN">完整列出每个公开类型、函数、方法、trait 与重导出，由各包的 <code>pkg.generated.mbti</code> 接口与源码中的 <code>///</code> 文档注释生成。</p>
+        <div class="note">
+          <span class="lang-en">The page is produced by <code>scripts/gen_api.py</code>; regenerate it after any interface or documentation change so the reference stays in step with the code.</span>
+          <span class="lang-zh" lang="zh-CN">本页由 <code>scripts/gen_api.py</code> 生成；接口或文档注释变化后请重新生成，使参考与代码保持一致。</span>
+        </div>
+      </header>
+      <section class="pkg-section" id="pkg-moonsmt">
+<div class="pkg-head"><h2>moonsmt</h2><span class="route">moonbitstack/moonsmt</span></div>
+<p class="pkg-intro lang-en">Root entry: run SMT-LIB scripts, parse DIMACS and reach the re-exported IR types.</p><p class="pkg-intro lang-zh" lang="zh-CN">根入口：执行 SMT-LIB 脚本、解析 DIMACS，并访问重导出的 IR 类型。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="moonsmt-solve_smt2">
+<div class="api-entry-head"><span class="kind">fn</span><h3>solve_smt2</h3></div>
+<pre class="sig">pub fn solve_smt2(StringView) -&gt; Array[String] raise @ir.SmtError</pre>
+<div class="doc"><p>Execute an SMT-LIB v2.6 script and return command results (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="moonsmt-termid">
+<div class="api-entry-head"><span class="kind">type</span><h3>TermId</h3></div>
+<pre class="sig">pub type TermId = Int32</pre>
+<div class="doc"><p>Identifier of a term inside a <code>@ir.TermPool</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Re-exports</div>
+<article class="api-entry" id="moonsmt-parse_dimacs">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_dimacs</h3></div>
+<pre class="sig">pub fn parse_dimacs(StringView) -&gt; (Int32, Array[Array[Int32]]) raise @ir.SmtError</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-parse_dimacs">@smtlib</a>.</p>
+<div class="doc"><p>Parse a DIMACS CNF problem (<code>p cnf &lt;nvars&gt; &lt;nclauses&gt;</code>) using <code>@moonpsec</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-model">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>Model</h3></div>
+<pre class="sig">pub using @ir {type Model}</pre>
+<p class="reexport">Re-exported from <a href="#ir-model">@ir</a>.</p>
+<div class="doc"><p>Satisfying assignment mapping variable names to concrete values.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-op">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>Op</h3></div>
+<pre class="sig">pub using @ir {type Op}</pre>
+<p class="reexport">Re-exported from <a href="#ir-op">@ir</a>.</p>
+<div class="doc"><p>Operator of an application term node.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-smtcontext">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SmtContext</h3></div>
+<pre class="sig">pub using @smtlib {type SmtContext}</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-smtcontext">@smtlib</a>.</p>
+<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-smterror">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SmtError</h3></div>
+<pre class="sig">pub using @ir {type SmtError}</pre>
+<p class="reexport">Re-exported from <a href="#ir-smterror">@ir</a>.</p>
+<div class="doc"><p>Error raised while parsing, sorting, or validating SMT formulas.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solverconfig">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SolverConfig</h3></div>
+<pre class="sig">pub using @ir {type SolverConfig}</pre>
+<p class="reexport">Re-exported from <a href="#ir-solverconfig">@ir</a>.</p>
+<div class="doc"><p>Deterministic solver configuration merged via <code>@moonknob</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solverconfigpatch">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SolverConfigPatch</h3></div>
+<pre class="sig">pub using @ir {type SolverConfigPatch}</pre>
+<p class="reexport">Re-exported from <a href="#ir-solverconfigpatch">@ir</a>.</p>
+<div class="doc"><p>Optional overrides for <code>SolverConfig</code>, merged with <code>@moonknob</code> conflict rules.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solverresult">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SolverResult</h3></div>
+<pre class="sig">pub using @ir {type SolverResult}</pre>
+<p class="reexport">Re-exported from <a href="#ir-solverresult">@ir</a>.</p>
+<div class="doc"><p>Result of a satisfiability check.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-sort">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>Sort</h3></div>
+<pre class="sig">pub using @ir {type Sort}</pre>
+<p class="reexport">Re-exported from <a href="#ir-sort">@ir</a>.</p>
+<div class="doc"><p>Sort of a first-order term.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-termnode">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>TermNode</h3></div>
+<pre class="sig">pub using @ir {type TermNode}</pre>
+<p class="reexport">Re-exported from <a href="#ir-termnode">@ir</a>.</p>
+<div class="doc"><p>Hash-consed term node stored in a <code>TermPool</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-termpool">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>TermPool</h3></div>
+<pre class="sig">pub using @ir {type TermPool}</pre>
+<p class="reexport">Re-exported from <a href="#ir-termpool">@ir</a>.</p>
+<div class="doc"><p>Hash-consed term DAG pool backed by <code>@stlseq.Arena</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-value">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>Value</h3></div>
+<pre class="sig">pub using @ir {type Value}</pre>
+<p class="reexport">Re-exported from <a href="#ir-value">@ir</a>.</p>
+<div class="doc"><p>Concrete value assigned to a variable by a <code>Model</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-workbudget">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>WorkBudget</h3></div>
+<pre class="sig">pub using @ir {type WorkBudget}</pre>
+<p class="reexport">Re-exported from <a href="#ir-workbudget">@ir</a>.</p>
+<div class="doc"><p>Deterministic step budget for solver execution.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-theorypropagator">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>TheoryPropagator</h3></div>
+<pre class="sig">pub using @ir {trait TheoryPropagator}</pre>
+<p class="reexport">Re-exported from <a href="#ir-theorypropagator">@ir</a>.</p>
+<div class="doc"><p>IPASIR-UP style external theory propagator hook for CDCL SAT and CP-SAT integration.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-ir">
+<div class="pkg-head"><h2>ir</h2><span class="route">moonbitstack/moonsmt/ir</span></div>
+<p class="pkg-intro lang-en">Hash-consed term DAG, sorts, values, deterministic budgets and the theory propagation contract.</p><p class="pkg-intro lang-zh" lang="zh-CN">哈希驻留项 DAG、排序、值、确定性预算与理论传播契约。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="ir-smterror">
+<div class="api-entry-head"><span class="kind">suberror</span><h3>SmtError</h3></div>
+<pre class="sig">pub(all) suberror SmtError {</pre>
+<ul class="variants"><li><code>InvalidSort(msg~ : String)</code></li><li><code>ParseError(msg~ : String)</code></li><li><code>ValidationFailed(msg~ : String)</code></li></ul>
+<p class="traits">The type derives <code>Debug</code>; implements <code>Show</code>.</p>
+<div class="doc"><p>Error raised while parsing, sorting, or validating SMT formulas.</p></div>
+</article>
+<article class="api-entry" id="ir-model">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Model</h3></div>
+<pre class="sig">pub(all) struct Model {
+  values : Map[String, Value]
+}</pre>
+<div class="doc"><p>Satisfying assignment mapping variable names to concrete values.</p></div>
+<div class="member" id="ir-model-get">
+<pre class="sig">pub fn Model::get(Self, String) -&gt; Value?</pre>
+<div class="doc"><p>Look up the value assigned to <code>name</code>.</p></div></div>
+<div class="member" id="ir-model-new">
+<pre class="sig">pub fn Model::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty model.</p></div></div>
+</article>
+<article class="api-entry" id="ir-op">
+<div class="api-entry-head"><span class="kind">enum</span><h3>Op</h3></div>
+<pre class="sig">pub(all) enum Op {</pre>
+<ul class="variants"><li><code>Not</code></li><li><code>And</code></li><li><code>Or</code></li><li><code>Xor</code></li><li><code>Implies</code></li><li><code>Eq</code></li><li><code>Add</code></li><li><code>Sub</code></li><li><code>Mul</code></li><li><code>Div</code></li><li><code>Mod</code></li><li><code>Neg</code></li><li><code>Lt</code></li><li><code>Le</code></li><li><code>Gt</code></li><li><code>Ge</code></li><li><code>BvAdd</code></li><li><code>BvSub</code></li><li><code>BvMul</code></li><li><code>BvAnd</code></li><li><code>BvOr</code></li><li><code>BvXor</code></li><li><code>BvNot</code></li><li><code>BvShl</code></li><li><code>BvLshr</code></li><li><code>BvAshr</code></li><li><code>BvUlt</code></li><li><code>BvUle</code></li><li><code>BvSlt</code></li><li><code>BvSle</code></li><li><code>BvConcat</code></li><li><code>BvExtract(hi~ : Int32, lo~ : Int32)</code></li><li><code>StrLen</code></li><li><code>StrConcat</code></li><li><code>StrContains</code></li><li><code>StrPrefixOf</code></li><li><code>StrSuffixOf</code></li><li><code>StrInRe(String)</code></li><li><code>StrToCode</code></li><li><code>StrFromCode</code></li><li><code>StrIsDigit</code></li><li><code>Uf(String)</code></li></ul>
+<p class="traits">The type derives <code>Compare</code>, <code>Eq</code>, <code>Hash</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Operator of an application term node.</p></div>
+</article>
+<article class="api-entry" id="ir-solverconfig">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SolverConfig</h3></div>
+<pre class="sig">pub(all) struct SolverConfig {
+  max_steps : Int32
+  seed : UInt64
+  random_branch_prob : Double
+  phase_saving : Bool
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Deterministic solver configuration merged via <code>@moonknob</code>.</p></div>
+<div class="member" id="ir-solverconfig-budget">
+<pre class="sig">pub fn SolverConfig::budget(Self) -&gt; WorkBudget</pre>
+<div class="doc"><p>Create a fresh <code>WorkBudget</code> sized to <code>max_steps</code>.</p></div></div>
+<div class="member" id="ir-solverconfig-default">
+<pre class="sig">pub fn SolverConfig::default() -&gt; Self</pre>
+<div class="doc"><p>Default configuration: 100000 steps, seed 0, no random branching, phase saving enabled.</p></div></div>
+<div class="member" id="ir-solverconfig-merge">
+<pre class="sig">pub fn SolverConfig::merge(Self, SolverConfigPatch, wins? : @moonknob.Wins, on_clash? : @moonknob.OnClash[Self]) -&gt; Self</pre>
+<div class="doc"><p>Combine this configuration with a patch using <code>@moonknob</code> conflict rules.</p></div></div>
+</article>
+<article class="api-entry" id="ir-solverconfigpatch">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SolverConfigPatch</h3></div>
+<pre class="sig">pub(all) struct SolverConfigPatch {
+  max_steps : Int32?
+  seed : UInt64?
+  random_branch_prob : Double?
+  phase_saving : Bool?
+}</pre>
+<div class="doc"><p>Optional overrides for <code>SolverConfig</code>, merged with <code>@moonknob</code> conflict rules.</p></div>
+<div class="member" id="ir-solverconfigpatch-empty">
+<pre class="sig">pub fn SolverConfigPatch::empty() -&gt; Self</pre>
+<div class="doc"><p>Create a patch that overrides no field.</p></div></div>
+</article>
+<article class="api-entry" id="ir-solverresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>SolverResult</h3></div>
+<pre class="sig">pub(all) enum SolverResult {</pre>
+<ul class="variants"><li><code>Sat(Model)</code></li><li><code>Unsat</code></li><li><code>Unknown(reason~ : String)</code></li></ul>
+<div class="doc"><p>Result of a satisfiability check.</p></div>
+</article>
+<article class="api-entry" id="ir-sort">
+<div class="api-entry-head"><span class="kind">enum</span><h3>Sort</h3></div>
+<pre class="sig">pub(all) enum Sort {</pre>
+<ul class="variants"><li><code>Bool</code></li><li><code>Int</code></li><li><code>Real</code></li><li><code>BitVec(Int32)</code></li><li><code>Str</code></li><li><code>Uninterpreted(String)</code></li></ul>
+<p class="traits">The type derives <code>Compare</code>, <code>Eq</code>, <code>Hash</code>, <code>Debug</code>; implements <code>Show</code>.</p>
+<div class="doc"><p>Sort of a first-order term.</p></div>
+</article>
+<article class="api-entry" id="ir-termnode">
+<div class="api-entry-head"><span class="kind">enum</span><h3>TermNode</h3></div>
+<pre class="sig">pub(all) enum TermNode {</pre>
+<ul class="variants"><li><code>BoolLit(Bool)</code></li><li><code>IntLit(@bigint.BigInt)</code></li><li><code>RealLit(@moonnum.Fraction)</code></li><li><code>BvLit(width~ : Int32, val~ : UInt64)</code></li><li><code>StrLit(String)</code></li><li><code>Var(name~ : String, sort~ : Sort)</code></li><li><code>App(op~ : Op, args~ : Array[Int32], sort~ : Sort)</code></li><li><code>Ite(cond~ : Int32, then_br~ : Int32, else_br~ : Int32, sort~ : Sort)</code></li><li><code>Distinct(args~ : Array[Int32])</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>.</p>
+<div class="doc"><p>Hash-consed term node stored in a <code>TermPool</code>.</p></div>
+</article>
+<article class="api-entry" id="ir-termpool">
+<div class="api-entry-head"><span class="kind">struct</span><h3>TermPool</h3></div>
+<pre class="sig">pub struct TermPool</pre>
+<div class="doc"><p>Hash-consed term DAG pool backed by <code>@stlseq.Arena</code>.</p></div>
+<div class="member" id="ir-termpool-app">
+<pre class="sig">pub fn TermPool::app(Self, Op, Array[Int32], Sort) -&gt; Int32</pre>
+<div class="doc"><p>Intern an application of <code>op</code> to <code>args</code> with result sort <code>sort</code>.</p></div></div>
+<div class="member" id="ir-termpool-bool_lit">
+<pre class="sig">pub fn TermPool::bool_lit(Self, Bool) -&gt; Int32</pre>
+<div class="doc"><p>Intern a boolean literal.</p></div></div>
+<div class="member" id="ir-termpool-bv_lit">
+<pre class="sig">pub fn TermPool::bv_lit(Self, Int32, UInt64) -&gt; Int32</pre>
+<div class="doc"><p>Intern a bit-vector literal masked to <code>width</code> bits.</p></div></div>
+<div class="member" id="ir-termpool-distinct">
+<pre class="sig">pub fn TermPool::distinct(Self, Array[Int32]) -&gt; Int32</pre>
+<div class="doc"><p>Intern a predicate asserting that all <code>args</code> are pairwise distinct.</p></div></div>
+<div class="member" id="ir-termpool-int_lit">
+<pre class="sig">pub fn TermPool::int_lit(Self, @bigint.BigInt) -&gt; Int32</pre>
+<div class="doc"><p>Intern an arbitrary-precision integer literal.</p></div></div>
+<div class="member" id="ir-termpool-ite">
+<pre class="sig">pub fn TermPool::ite(Self, Int32, Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Intern a conditional term, taking its sort from <code>then_br</code>.</p></div></div>
+<div class="member" id="ir-termpool-length">
+<pre class="sig">pub fn TermPool::length(Self) -&gt; Int32</pre>
+<div class="doc"><p>Return the number of distinct terms in the pool.</p></div></div>
+<div class="member" id="ir-termpool-new">
+<pre class="sig">pub fn TermPool::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty hash-consed term pool.</p></div></div>
+<div class="member" id="ir-termpool-node">
+<pre class="sig">pub fn TermPool::node(Self, Int32) -&gt; TermNode</pre>
+<div class="doc"><p>Return the node interned at <code>id</code>.</p></div></div>
+<div class="member" id="ir-termpool-real_lit">
+<pre class="sig">pub fn TermPool::real_lit(Self, @moonnum.Fraction) -&gt; Int32</pre>
+<div class="doc"><p>Intern an exact rational literal.</p></div></div>
+<div class="member" id="ir-termpool-sort_of">
+<pre class="sig">pub fn TermPool::sort_of(Self, Int32) -&gt; Sort</pre>
+<div class="doc"><p>Return the sort of the term interned at <code>id</code>.</p></div></div>
+<div class="member" id="ir-termpool-str_lit">
+<pre class="sig">pub fn TermPool::str_lit(Self, String) -&gt; Int32</pre>
+<div class="doc"><p>Intern a string literal.</p></div></div>
+<div class="member" id="ir-termpool-var_">
+<pre class="sig">pub fn TermPool::var_(Self, String, Sort) -&gt; Int32</pre>
+<div class="doc"><p>Intern a named variable of the given sort.</p></div></div>
+</article>
+<article class="api-entry" id="ir-value">
+<div class="api-entry-head"><span class="kind">enum</span><h3>Value</h3></div>
+<pre class="sig">pub(all) enum Value {</pre>
+<ul class="variants"><li><code>VBool(Bool)</code></li><li><code>VInt(@bigint.BigInt)</code></li><li><code>VReal(@moonnum.Fraction)</code></li><li><code>VBitVec(width~ : Int32, val~ : UInt64)</code></li><li><code>VString(String)</code></li><li><code>VUninterpreted(String, Int32)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>; implements <code>Show</code>.</p>
+<div class="doc"><p>Concrete value assigned to a variable by a <code>Model</code>.</p></div>
+</article>
+<article class="api-entry" id="ir-workbudget">
+<div class="api-entry-head"><span class="kind">struct</span><h3>WorkBudget</h3></div>
+<pre class="sig">pub(all) struct WorkBudget {
+  max_steps : Int32
+  mut used : Int32
+}</pre>
+<div class="doc"><p>Deterministic step budget for solver execution.</p></div>
+<div class="member" id="ir-workbudget-consume">
+<pre class="sig">pub fn WorkBudget::consume(Self, steps? : Int32) -&gt; Bool</pre>
+<div class="doc"><p>Charge <code>steps</code> units and return whether the budget stays within its limit.</p></div></div>
+<div class="member" id="ir-workbudget-new">
+<pre class="sig">pub fn WorkBudget::new(max_steps? : Int32) -&gt; Self</pre>
+<div class="doc"><p>Create a fresh step budget with <code>max_steps</code> units.</p></div></div>
+</article>
+<article class="api-entry" id="ir-termid">
+<div class="api-entry-head"><span class="kind">type</span><h3>TermId</h3></div>
+<pre class="sig">pub type TermId = Int32</pre>
+<div class="doc"><p>Identifier of a term inside a <code>@ir.TermPool</code>.</p></div>
+</article>
+<article class="api-entry" id="ir-theorypropagator">
+<div class="api-entry-head"><span class="kind">trait</span><h3>TheoryPropagator</h3></div>
+<pre class="sig">pub(open) trait TheoryPropagator {</pre>
+<div class="doc"><p>IPASIR-UP style external theory propagator hook for CDCL SAT and CP-SAT integration.</p></div>
+<div class="member" id="ir-theorypropagator-name">
+<pre class="sig">fn name(Self) -&gt; String</pre>
+<div class="doc"><p>Short identifier of the propagator.</p></div></div>
+<div class="member" id="ir-theorypropagator-push">
+<pre class="sig">fn push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Save propagator state for a new incremental scope.</p></div></div>
+<div class="member" id="ir-theorypropagator-pop">
+<pre class="sig">fn pop(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Restore propagator state <code>count</code> scopes back.</p></div></div>
+<div class="member" id="ir-theorypropagator-on_assign">
+<pre class="sig">fn on_assign(Self, Int32) -&gt; Array[Array[Int32]]</pre>
+<div class="doc"><p>Return conflict clauses triggered by assigning literal <code>lit</code>, or <code>[]</code>.</p></div></div>
+<div class="member" id="ir-theorypropagator-check_final">
+<pre class="sig">fn check_final(Self) -&gt; Array[Array[Int32]]?</pre>
+<div class="doc"><p>Return a final conflict clause when the assignment is inconsistent, or <code>None</code>.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-smtlib">
+<div class="pkg-head"><h2>smtlib</h2><span class="route">moonbitstack/moonsmt/smtlib</span></div>
+<p class="pkg-intro lang-en">SMT-LIB v2.6 and DIMACS front ends, the incremental SmtContext and DPLL(T) dispatch.</p><p class="pkg-intro lang-zh" lang="zh-CN">SMT-LIB v2.6 与 DIMACS 前端、增量 SmtContext 与 DPLL(T) 分派。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="smtlib-parse_dimacs">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_dimacs</h3></div>
+<pre class="sig">pub fn parse_dimacs(StringView) -&gt; (Int32, Array[Array[Int32]]) raise @ir.SmtError</pre>
+<div class="doc"><p>Parse a DIMACS CNF problem (<code>p cnf &lt;nvars&gt; &lt;nclauses&gt;</code>) using <code>@moonpsec</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="smtlib-smtcontext">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SmtContext</h3></div>
+<pre class="sig">pub struct SmtContext {
+  pool : @ir.TermPool
+}</pre>
+<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>.</p></div>
+<div class="member" id="smtlib-smtcontext-assert_term">
+<pre class="sig">pub fn SmtContext::assert_term(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Assert a pooled term in the current scope.</p></div></div>
+<div class="member" id="smtlib-smtcontext-check_sat">
+<pre class="sig">pub fn SmtContext::check_sat(Self, budget? : @ir.WorkBudget) -&gt; @ir.SolverResult</pre>
+<div class="doc"><p>Check satisfiability of all currently asserted formulas using DPLL(T) + mandatory <code>ModelValidator</code>.</p></div></div>
+<div class="member" id="smtlib-smtcontext-check_sat_with">
+<pre class="sig">pub fn SmtContext::check_sat_with(Self, @ir.SolverConfig) -&gt; @ir.SolverResult</pre>
+<div class="doc"><p>Check satisfiability using a <code>@moonknob</code>-merged <code>SolverConfig</code>.</p></div></div>
+<div class="member" id="smtlib-smtcontext-declare_const">
+<pre class="sig">pub fn SmtContext::declare_const(Self, String, @ir.Sort) -&gt; Int32</pre>
+<div class="doc"><p>Declare a constant of the given sort and return its pooled term.</p></div></div>
+<div class="member" id="smtlib-smtcontext-eval_script">
+<pre class="sig">pub fn SmtContext::eval_script(Self, StringView) -&gt; Array[String] raise @ir.SmtError</pre>
+<div class="doc"><p>Execute an SMT-LIB v2.6 script and return the list of command outputs (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div></div>
+<div class="member" id="smtlib-smtcontext-logic">
+<pre class="sig">pub fn SmtContext::logic(Self) -&gt; String</pre>
+<div class="doc"><p>Return the active SMT-LIB logic name.</p></div></div>
+<div class="member" id="smtlib-smtcontext-new">
+<pre class="sig">pub fn SmtContext::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty context with logic <code>ALL</code> and no assertions.</p></div></div>
+<div class="member" id="smtlib-smtcontext-pop">
+<pre class="sig">pub fn SmtContext::pop(Self, levels? : Int32) -&gt; Unit</pre>
+<div class="doc"><p>Close <code>levels</code> incremental scopes, dropping scoped declarations and assertions.</p></div></div>
+<div class="member" id="smtlib-smtcontext-push">
+<pre class="sig">pub fn SmtContext::push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Open an incremental scope that can be restored with <code>pop</code>.</p></div></div>
+<div class="member" id="smtlib-smtcontext-reset">
+<pre class="sig">pub fn SmtContext::reset(Self) -&gt; Unit</pre>
+<div class="doc"><p>Clear declarations, assertions, scopes, and the cached model.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-sat">
+<div class="pkg-head"><h2>sat</h2><span class="route">moonbitstack/moonsmt/sat</span></div>
+<p class="pkg-intro lang-en">Deterministic CDCL SAT with assumptions, scopes, DRAT tracing and IPASIR-UP theory propagation.</p><p class="pkg-intro lang-zh" lang="zh-CN">确定性 CDCL SAT：假设、作用域、DRAT 痕迹与 IPASIR-UP 理论传播。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="sat-lit_from_dimacs">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_from_dimacs</h3></div>
+<pre class="sig">pub fn lit_from_dimacs(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Convert signed DIMACS-style literal (<code>+v</code> / <code>-v</code>, <code>v &gt;= 1</code>) to internal <code>Lit</code>.</p></div>
+</article>
+<article class="api-entry" id="sat-lit_neg">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_neg</h3></div>
+<pre class="sig">pub fn lit_neg(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Return the complement of literal <code>l</code>.</p></div>
+</article>
+<article class="api-entry" id="sat-lit_sign">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_sign</h3></div>
+<pre class="sig">pub fn lit_sign(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when <code>l</code> is a negative literal.</p></div>
+</article>
+<article class="api-entry" id="sat-lit_to_dimacs">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_to_dimacs</h3></div>
+<pre class="sig">pub fn lit_to_dimacs(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Convert an internal literal back to signed DIMACS form.</p></div>
+</article>
+<article class="api-entry" id="sat-lit_var">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_var</h3></div>
+<pre class="sig">pub fn lit_var(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Return the variable index encoded by <code>l</code>.</p></div>
+</article>
+<article class="api-entry" id="sat-neg_lit">
+<div class="api-entry-head"><span class="kind">fn</span><h3>neg_lit</h3></div>
+<pre class="sig">pub fn neg_lit(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Encode variable <code>v</code> as a negative internal literal.</p></div>
+</article>
+<article class="api-entry" id="sat-pos_lit">
+<div class="api-entry-head"><span class="kind">fn</span><h3>pos_lit</h3></div>
+<pre class="sig">pub fn pos_lit(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Encode variable <code>v</code> as a positive internal literal.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="sat-cdclsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>CdclSolver</h3></div>
+<pre class="sig">pub struct CdclSolver</pre>
+<div class="doc"><p>Modern CDCL SAT solver with two-watched literals, 1-UIP conflict learning,
+incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator hook.</p></div>
+<div class="member" id="sat-cdclsolver-add_clause_dimacs">
+<pre class="sig">pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -&gt; Bool</pre>
+<div class="doc"><p>Add a DIMACS clause (<code>[+1, -2]</code> means <code>x1 \/ ~x2</code>). Returns false if trivially unsat at level 0.</p></div></div>
+<div class="member" id="sat-cdclsolver-drat_clauses">
+<pre class="sig">pub fn CdclSolver::drat_clauses(Self) -&gt; Array[Array[Int32]]</pre>
+<div class="doc"><p>Return the recorded DRAT trace, one clause per step.</p></div></div>
+<div class="member" id="sat-cdclsolver-ensure_vars">
+<pre class="sig">pub fn CdclSolver::ensure_vars(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Grow the solver until variables <code>1..=n</code> exist.</p></div></div>
+<div class="member" id="sat-cdclsolver-from_config">
+<pre class="sig">pub fn CdclSolver::from_config(@ir.SolverConfig, record_drat? : Bool) -&gt; Self</pre>
+<div class="doc"><p>Create a solver from a <code>SolverConfig</code>, optionally recording DRAT clauses.</p></div></div>
+<div class="member" id="sat-cdclsolver-new">
+<pre class="sig">pub fn CdclSolver::new(record_drat? : Bool, seed? : UInt64, random_branch_prob? : Double, phase_saving? : Bool) -&gt; Self</pre>
+<div class="doc"><p>Create a solver; optional flags select DRAT recording, deterministic seed, random branching probability, and phase saving.</p></div></div>
+<div class="member" id="sat-cdclsolver-new_var">
+<pre class="sig">pub fn CdclSolver::new_var(Self) -&gt; Int32</pre>
+<div class="doc"><p>Allocate a fresh variable and return its DIMACS index.</p></div></div>
+<div class="member" id="sat-cdclsolver-pop">
+<pre class="sig">pub fn CdclSolver::pop(Self) -&gt; Unit</pre>
+<div class="doc"><p>Leave the most recent incremental scope and drop its clauses and variables.</p></div></div>
+<div class="member" id="sat-cdclsolver-push">
+<pre class="sig">pub fn CdclSolver::push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Enter an incremental scope.</p></div></div>
+<div class="member" id="sat-cdclsolver-solve">
+<pre class="sig">pub fn CdclSolver::solve(Self, assumptions? : Array[Int32], budget? : @ir.WorkBudget, propagator? : &amp;@ir.TheoryPropagator) -&gt; SatResult</pre>
+<div class="doc"><p>Solve with optional assumptions, deterministic step budget, and optional IPASIR-UP propagator.</p></div></div>
+</article>
+<article class="api-entry" id="sat-satresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>SatResult</h3></div>
+<pre class="sig">pub(all) enum SatResult {</pre>
+<ul class="variants"><li><code>Sat(Array[Bool])</code></li><li><code>Unsat</code></li><li><code>Unknown</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Outcome of <code>CdclSolver::solve</code>.</p></div>
+</article>
+<article class="api-entry" id="sat-lit">
+<div class="api-entry-head"><span class="kind">type</span><h3>Lit</h3></div>
+<pre class="sig">pub type Lit = Int32</pre>
+<div class="doc"><p>Literal encoding: positive literal <code>2 * var</code>, negative literal <code>2 * var + 1</code> (var &gt;= 1).</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-euf">
+<div class="pkg-head"><h2>euf</h2><span class="route">moonbitstack/moonsmt/euf</span></div>
+<p class="pkg-intro lang-en">Congruence closure for quantifier-free uninterpreted functions and sorts.</p><p class="pkg-intro lang-zh" lang="zh-CN">面向无量词未解释函数与排序的同余闭包。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="euf-eufsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>EufSolver</h3></div>
+<pre class="sig">pub struct EufSolver</pre>
+<div class="doc"><p>Congruence closure engine for quantifier-free uninterpreted functions (<code>QF_UF</code>).</p></div>
+<div class="member" id="euf-eufsolver-assert_eq">
+<pre class="sig">pub fn EufSolver::assert_eq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Record equality between two pooled terms.</p></div></div>
+<div class="member" id="euf-eufsolver-assert_neq">
+<pre class="sig">pub fn EufSolver::assert_neq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Record disequality between two pooled terms.</p></div></div>
+<div class="member" id="euf-eufsolver-check">
+<pre class="sig">pub fn EufSolver::check(Self) -&gt; Bool</pre>
+<div class="doc"><p>Run congruence closure fixpoint and check all asserted disequalities.</p></div></div>
+<div class="member" id="euf-eufsolver-conflict_reason">
+<pre class="sig">pub fn EufSolver::conflict_reason(Self) -&gt; String?</pre>
+<div class="doc"><p>Return the congruence conflict message from the last failed check.</p></div></div>
+<div class="member" id="euf-eufsolver-new">
+<pre class="sig">pub fn EufSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty congruence-closure engine.</p></div></div>
+<div class="member" id="euf-eufsolver-register_term">
+<pre class="sig">pub fn EufSolver::register_term(Self, @ir.TermPool, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Register all UF application terms from the pool so congruence closure can propagate.</p></div></div>
+<div class="member" id="euf-eufsolver-rep">
+<pre class="sig">pub fn EufSolver::rep(Self, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Return equivalence class representative id for a term (used to build Uninterpreted model values).</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-dl">
+<div class="pkg-head"><h2>dl</h2><span class="route">moonbitstack/moonsmt/dl</span></div>
+<p class="pkg-intro lang-en">Difference logic with Bellman-Ford shortest paths, negative-cycle witnesses and SCC clusters.</p><p class="pkg-intro lang-zh" lang="zh-CN">差分逻辑：Bellman-Ford 最短路、负环见证与强连通分量聚类。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="dl-diffconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>DiffConstraint</h3></div>
+<pre class="sig">pub(all) struct DiffConstraint {
+  lhs : String
+  rhs : String
+  bound : Double
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Difference logic constraint <code>lhs - rhs &lt;= bound</code>.</p></div>
+</article>
+<article class="api-entry" id="dl-dlresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>DlResult</h3></div>
+<pre class="sig">pub(all) enum DlResult {</pre>
+<ul class="variants"><li><code>Sat(Map[String, Double])</code></li><li><code>NegativeCycle(Array[String])</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Result of checking a difference logic system via <code>@moongraph/path.bellman_ford</code>.</p></div>
+</article>
+<article class="api-entry" id="dl-dlsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>DlSolver</h3></div>
+<pre class="sig">pub struct DlSolver</pre>
+<div class="doc"><p>Difference logic solver (<code>QF_IDL</code> / <code>QF_RDL</code>) backed by <code>@moongraph</code>.</p></div>
+<div class="member" id="dl-dlsolver-add_diff">
+<pre class="sig">pub fn DlSolver::add_diff(Self, String, String, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>lhs - rhs &lt;= bound</code>.</p></div></div>
+<div class="member" id="dl-dlsolver-add_lower">
+<pre class="sig">pub fn DlSolver::add_lower(Self, String, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>v &gt;= bound</code> (encoded as <code>__zero - v &lt;= -bound</code>).</p></div></div>
+<div class="member" id="dl-dlsolver-add_upper">
+<pre class="sig">pub fn DlSolver::add_upper(Self, String, Double) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>v &lt;= bound</code> (encoded as <code>v - __zero &lt;= bound</code>).</p></div></div>
+<div class="member" id="dl-dlsolver-check">
+<pre class="sig">pub fn DlSolver::check(Self) -&gt; DlResult</pre>
+<div class="doc"><p>Check feasibility using Bellman-Ford shortest paths and negative cycle detection.</p></div></div>
+<div class="member" id="dl-dlsolver-dependency_sccs">
+<pre class="sig">pub fn DlSolver::dependency_sccs(Self) -&gt; Array[Array[String]]</pre>
+<div class="doc"><p>Compute strongly connected components of the difference constraint dependency graph.</p></div></div>
+<div class="member" id="dl-dlsolver-new">
+<pre class="sig">pub fn DlSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty difference-logic solver.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-lra">
+<div class="pkg-head"><h2>lra</h2><span class="route">moonbitstack/moonsmt/lra</span></div>
+<p class="pkg-intro lang-en">Exact rational simplex over DeltaRational and the Farkas certificate verifier.</p><p class="pkg-intro lang-zh" lang="zh-CN">基于 DeltaRational 的精确有理数单纯形与 Farkas 证书核验器。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="lra-verify_farkas">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_farkas</h3></div>
+<pre class="sig">pub fn verify_farkas(Array[LinearConstraint], Array[@moonnum.Fraction]) -&gt; Bool</pre>
+<div class="doc"><p>Verify a Farkas infeasibility certificate <code>y &gt;= 0</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="lra-linearconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>LinearConstraint</h3></div>
+<pre class="sig">pub(all) struct LinearConstraint {
+  terms : Array[(String, @moonnum.Fraction)]
+  rhs : @moonnum.Fraction
+  strict : Bool
+}</pre>
+<div class="doc"><p>Linear constraint <code>sum(coeffs[i] * x[vars[i]]) &lt;= rhs</code> (or <code>&lt;</code> when <code>strict = true</code>).</p></div>
+</article>
+<article class="api-entry" id="lra-lrasolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>LraSolver</h3></div>
+<pre class="sig">pub struct LraSolver</pre>
+<div class="doc"><p>Exact Simplex solver over <code>@moonnum.DeltaRational</code> for <code>QF_LRA</code>.</p></div>
+<div class="member" id="lra-lrasolver-add_eq">
+<pre class="sig">pub fn LraSolver::add_eq(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -&gt; Unit</pre>
+<div class="doc"><p>Add equality <code>sum(a_i * x_i) == rhs</code>.</p></div></div>
+<div class="member" id="lra-lrasolver-add_le">
+<pre class="sig">pub fn LraSolver::add_le(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction, strict? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>sum(a_i * x_i) &lt;= rhs</code> (or <code>&lt; rhs</code> when <code>strict = true</code>).</p></div></div>
+<div class="member" id="lra-lrasolver-check">
+<pre class="sig">pub fn LraSolver::check(Self, max_iters? : Int32) -&gt; Map[String, @moonnum.Fraction]?</pre>
+<div class="doc"><p>Check linear feasibility and return concrete rational assignment on <code>Sat</code>.</p></div></div>
+<div class="member" id="lra-lrasolver-new">
+<pre class="sig">pub fn LraSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty rational linear-arithmetic solver.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-lia">
+<div class="pkg-head"><h2>lia</h2><span class="route">moonbitstack/moonsmt/lia</span></div>
+<p class="pkg-intro lang-en">Branch-and-bound integer linear arithmetic built on the rational core.</p><p class="pkg-intro lang-zh" lang="zh-CN">构建于有理数核之上的分支定界整数线性算术。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="lia-intconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>IntConstraint</h3></div>
+<pre class="sig">pub(all) struct IntConstraint {
+  terms : Array[(String, @bigint.BigInt)]
+  rhs : @bigint.BigInt
+}</pre>
+<div class="doc"><p>Linear integer constraint <code>sum(a_i * x_i) &lt;= rhs</code> (with integer coefficients and rhs).</p></div>
+</article>
+<article class="api-entry" id="lia-liasolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>LiaSolver</h3></div>
+<pre class="sig">pub struct LiaSolver</pre>
+<div class="doc"><p>Branch-and-bound solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>.</p></div>
+<div class="member" id="lia-liasolver-add_eq">
+<pre class="sig">pub fn LiaSolver::add_eq(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
+<div class="doc"><p>Add equality <code>sum(a_i * x_i) == rhs</code>.</p></div></div>
+<div class="member" id="lia-liasolver-add_le">
+<pre class="sig">pub fn LiaSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>sum(a_i * x_i) &lt;= rhs</code>.</p></div></div>
+<div class="member" id="lia-liasolver-add_lt">
+<pre class="sig">pub fn LiaSolver::add_lt(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
+<div class="doc"><p>Add <code>sum(a_i * x_i) &lt; rhs</code> by tightening the integer right-hand side.</p></div></div>
+<div class="member" id="lia-liasolver-check">
+<pre class="sig">pub fn LiaSolver::check(Self) -&gt; Map[String, @bigint.BigInt]?</pre>
+<div class="doc"><p>Search for an integer solution, returning assignments or <code>None</code> when infeasible or bounds are exceeded.</p></div></div>
+<div class="member" id="lia-liasolver-new">
+<pre class="sig">pub fn LiaSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty integer linear-arithmetic solver.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-bv">
+<div class="pkg-head"><h2>bv</h2><span class="route">moonbitstack/moonsmt/bv</span></div>
+<p class="pkg-intro lang-en">Bit-blasting encoder and decoder from fixed-width bit-vectors into CDCL clauses.</p><p class="pkg-intro lang-zh" lang="zh-CN">定宽位向量到 CDCL 子句的位爆破编码与解码。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="bv-bvencoder">
+<div class="api-entry-head"><span class="kind">struct</span><h3>BvEncoder</h3></div>
+<pre class="sig">pub struct BvEncoder {
+  sat : @sat.CdclSolver
+}</pre>
+<div class="doc"><p>Bit-blasting encoder lowering <code>QF_BV</code> expressions into a <code>@sat.CdclSolver</code>.</p></div>
+<div class="member" id="bv-bvencoder-decode_bv">
+<pre class="sig">pub fn BvEncoder::decode_bv(Self, Int32, Array[Bool]) -&gt; (Int32, UInt64)?</pre>
+<div class="doc"><p>Decode bitvector variable value from a SAT model.</p></div></div>
+<div class="member" id="bv-bvencoder-encode_bool">
+<pre class="sig">pub fn BvEncoder::encode_bool(Self, @ir.TermPool, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Encode a boolean formula (with embedded bitvector atoms) into a DIMACS literal.</p></div></div>
+<div class="member" id="bv-bvencoder-encode_bv">
+<pre class="sig">pub fn BvEncoder::encode_bv(Self, @ir.TermPool, Int32) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Encode a bitvector term into LSB-first DIMACS literals.</p></div></div>
+<div class="member" id="bv-bvencoder-new">
+<pre class="sig">pub fn BvEncoder::new(@sat.CdclSolver) -&gt; Self</pre>
+<div class="doc"><p>Create an encoder bound to a CDCL solver, initializing its constant literals.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-str">
+<div class="pkg-head"><h2>str</h2><span class="route">moonbitstack/moonsmt/str</span></div>
+<p class="pkg-intro lang-en">String and regular-language constraints plus SMT-LIB and Unicode helpers.</p><p class="pkg-intro lang-zh" lang="zh-CN">字符串与正则语言约束，附 SMT-LIB 与 Unicode 辅助函数。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="str-is_smt_digit">
+<div class="api-entry-head"><span class="kind">fn</span><h3>is_smt_digit</h3></div>
+<pre class="sig">pub fn is_smt_digit(String) -&gt; Bool</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.is_digit</code> semantics: single ASCII digit <code>'0'..'9'</code>.</p></div>
+</article>
+<article class="api-entry" id="str-is_unicode_digit">
+<div class="api-entry-head"><span class="kind">fn</span><h3>is_unicode_digit</h3></div>
+<pre class="sig">pub fn is_unicode_digit(Char) -&gt; Bool</pre>
+<div class="doc"><p>Return whether <code>c</code> is a Unicode decimal digit.</p></div>
+</article>
+<article class="api-entry" id="str-pattern_matches">
+<div class="api-entry-head"><span class="kind">fn</span><h3>pattern_matches</h3></div>
+<pre class="sig">pub fn pattern_matches(String, String) -&gt; Bool</pre>
+<div class="doc"><p>Match an entire string against a pre-compiled <code>@moonregex</code> pattern string.</p></div>
+</article>
+<article class="api-entry" id="str-re_matches">
+<div class="api-entry-head"><span class="kind">fn</span><h3>re_matches</h3></div>
+<pre class="sig">pub fn re_matches(RegLan, String) -&gt; Bool</pre>
+<div class="doc"><p>Match an entire string against a <code>RegLan</code> using <code>@moonregex</code> (dotall + unicode).</p></div>
+</article>
+<article class="api-entry" id="str-str_from_code">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_from_code</h3></div>
+<pre class="sig">pub fn str_from_code(Int32) -&gt; String</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.from_code</code>: single-char string for valid scalar in <code>0..=0x2FFFF</code> (non-surrogate), else <code>""</code>.</p></div>
+</article>
+<article class="api-entry" id="str-str_to_code">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_to_code</h3></div>
+<pre class="sig">pub fn str_to_code(String) -&gt; Int32</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.to_code</code>: code point of single-char string, or <code>-1</code>.</p></div>
+</article>
+<article class="api-entry" id="str-unicode_case_fold">
+<div class="api-entry-head"><span class="kind">fn</span><h3>unicode_case_fold</h3></div>
+<pre class="sig">pub fn unicode_case_fold(StringView) -&gt; String</pre>
+<div class="doc"><p>Return the Unicode full case fold of a string.</p></div>
+</article>
+<article class="api-entry" id="str-unicode_category">
+<div class="api-entry-head"><span class="kind">fn</span><h3>unicode_category</h3></div>
+<pre class="sig">pub fn unicode_category(Char) -&gt; @moonucd.Category</pre>
+<div class="doc"><p>Return the Unicode general category of <code>c</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="str-reglan">
+<div class="api-entry-head"><span class="kind">enum</span><h3>RegLan</h3></div>
+<pre class="sig">pub(all) enum RegLan {</pre>
+<ul class="variants"><li><code>ReNone</code></li><li><code>ReAllChar</code></li><li><code>ReAll</code></li><li><code>ReStr(String)</code></li><li><code>ReRange(Char, Char)</code></li><li><code>ReConcat(Array[RegLan])</code></li><li><code>ReUnion(Array[RegLan])</code></li><li><code>ReStar(RegLan)</code></li><li><code>RePlus(RegLan)</code></li><li><code>ReOpt(RegLan)</code></li><li><code>ReCategory(@moonucd.Category)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Regular language AST (<code>QF_S</code> / <code>QF_SLIA</code> regex terms).</p></div>
+<div class="member" id="str-reglan-to_regex_pattern">
+<pre class="sig">pub fn RegLan::to_regex_pattern(Self) -&gt; String</pre>
+<div class="doc"><p>Compile a <code>RegLan</code> expression into a <code>@moonregex</code> pattern string.</p></div></div>
+</article>
+<article class="api-entry" id="str-strsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>StrSolver</h3></div>
+<pre class="sig">pub struct StrSolver</pre>
+<div class="doc"><p>String &amp; regular-language theory solver (<code>QF_S</code> / <code>QF_SLIA</code>).</p></div>
+<div class="member" id="str-strsolver-add_var">
+<pre class="sig">pub fn StrSolver::add_var(Self, String) -&gt; Unit</pre>
+<div class="doc"><p>Declare a string variable.</p></div></div>
+<div class="member" id="str-strsolver-assert_concat">
+<pre class="sig">pub fn StrSolver::assert_concat(Self, String, Array[String]) -&gt; Unit</pre>
+<div class="doc"><p>Assert <code>target == parts[0] ++ parts[1] ++ ...</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_contains">
+<pre class="sig">pub fn StrSolver::assert_contains(Self, String, String, polarity? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Assert (or with <code>polarity=false</code> negate) that <code>s</code> contains <code>sub</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_eq_lit">
+<pre class="sig">pub fn StrSolver::assert_eq_lit(Self, String, String) -&gt; Unit</pre>
+<div class="doc"><p>Assert that variable <code>name</code> equals literal <code>lit</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_eq_var">
+<pre class="sig">pub fn StrSolver::assert_eq_var(Self, String, String) -&gt; Unit</pre>
+<div class="doc"><p>Assert equality between two string variables.</p></div></div>
+<div class="member" id="str-strsolver-assert_in_re">
+<pre class="sig">pub fn StrSolver::assert_in_re(Self, String, RegLan, polarity? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Assert (or with <code>polarity=false</code> negate) that variable <code>var_name</code> belongs to <code>re</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_len_eq">
+<pre class="sig">pub fn StrSolver::assert_len_eq(Self, String, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Assert that variable <code>var_name</code> has length <code>len</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_len_max">
+<pre class="sig">pub fn StrSolver::assert_len_max(Self, String, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Lower the upper length bound of <code>var_name</code> to <code>len</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_len_min">
+<pre class="sig">pub fn StrSolver::assert_len_min(Self, String, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Raise the lower length bound of <code>var_name</code> to <code>len</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_neq">
+<pre class="sig">pub fn StrSolver::assert_neq(Self, String, String) -&gt; Unit</pre>
+<div class="doc"><p>Assert disequality between two string variables.</p></div></div>
+<div class="member" id="str-strsolver-assert_prefixof">
+<pre class="sig">pub fn StrSolver::assert_prefixof(Self, String, String, polarity? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Assert (or with <code>polarity=false</code> negate) that <code>prefix</code> is a prefix of <code>s</code>.</p></div></div>
+<div class="member" id="str-strsolver-assert_suffixof">
+<pre class="sig">pub fn StrSolver::assert_suffixof(Self, String, String, polarity? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Assert (or with <code>polarity=false</code> negate) that <code>suffix</code> is a suffix of <code>s</code>.</p></div></div>
+<div class="member" id="str-strsolver-check">
+<pre class="sig">pub fn StrSolver::check(Self) -&gt; Map[String, String]?</pre>
+<div class="doc"><p>Solve string &amp; regular-language constraints, returning concrete assignments on <code>Sat</code>.</p></div></div>
+<div class="member" id="str-strsolver-new">
+<pre class="sig">pub fn StrSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty string and regular-language solver.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-proof">
+<div class="pkg-head"><h2>proof</h2><span class="route">moonbitstack/moonsmt/proof</span></div>
+<p class="pkg-intro lang-en">Independent term evaluation, model validation and DRAT empty-clause checking.</p><p class="pkg-intro lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT 空子句检查。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="proof-eval_term">
+<div class="api-entry-head"><span class="kind">fn</span><h3>eval_term</h3></div>
+<pre class="sig">pub fn eval_term(@ir.TermPool, @ir.Model, Int32) -&gt; @ir.Value raise @ir.SmtError</pre>
+<div class="doc"><p>Evaluate an unsimplified term node against a candidate <code>Model</code>.
+Used by <code>ModelValidator</code> as the zero-false-answer gate before returning <code>Sat</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-validate_model">
+<div class="api-entry-head"><span class="kind">fn</span><h3>validate_model</h3></div>
+<pre class="sig">pub fn validate_model(@ir.TermPool, Array[Int32], @ir.Model) -&gt; Bool</pre>
+<div class="doc"><p>Validate that every original unsimplified assertion evaluates to <code>true</code> under <code>model</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-verify_drat_empty_clause">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_drat_empty_clause</h3></div>
+<pre class="sig">pub fn verify_drat_empty_clause(Array[Array[Int32]]) -&gt; Bool</pre>
+<div class="doc"><p>Verify that a DRAT proof trace ends with an empty conflict clause <code>[]</code>.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-laws">
+<div class="pkg-head"><h2>laws</h2><span class="route">moonbitstack/moonsmt/laws</span></div>
+<p class="pkg-intro lang-en">Formally proved status-code, scope-depth and budget-remaining laws.</p><p class="pkg-intro lang-zh" lang="zh-CN">形式化证明的状态码、作用域深度与预算剩余律。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="laws-budget_remaining">
+<div class="api-entry-head"><span class="kind">fn</span><h3>budget_remaining</h3></div>
+<pre class="sig">pub fn budget_remaining(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Return the unspent part of <code>limit</code> after <code>used</code> steps, clamped to zero.</p></div>
+</article>
+<article class="api-entry" id="laws-push_pop_depth">
+<div class="api-entry-head"><span class="kind">fn</span><h3>push_pop_depth</h3></div>
+<pre class="sig">pub fn push_pop_depth(Int32, Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Return the scope depth after <code>pushes</code> and <code>pops</code> starting from <code>depth</code>.</p></div>
+</article>
+<article class="api-entry" id="laws-status_code">
+<div class="api-entry-head"><span class="kind">fn</span><h3>status_code</h3></div>
+<pre class="sig">pub fn status_code(Bool, Bool) -&gt; Int32</pre>
+<div class="doc"><p>Map solver status flags to the SMT-LIB status code: <code>1</code> sat, <code>0</code> unsat, <code>2</code> unknown.</p></div>
+</article>
+</div>
+</section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="seal" aria-hidden="true"><span>MODEL</span><span>CHECKED</span><span>moonsmt</span></div>
+    <div class="foot-copy">
+      <p class="foot-line"><strong>moonsmt</strong> — <span class="lang-en">deterministic SAT, SMT and proof checking for MoonBit.</span><span class="lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验。</span></p>
+      <p class="foot-meta">Apache-2.0 · MoonBitStack</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
+        <a href="./" data-zh="首页">Home</a>
+        <a href="guide.html" data-zh="指南">Guide</a>
+        <a href="api.html" data-zh="API">API</a>
+        <a href="demo.html" data-zh="演示">Demo</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-rule" aria-hidden="true"></div>
+  <p class="colophon">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on lined paper.</p>
+</footer>
+
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

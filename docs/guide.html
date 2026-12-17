@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · moonsmt</title>
+<meta name="description" content="A progressive guide to moonsmt: SMT-LIB v2.6 scripts, term contexts, QF_LIA/QF_LRA/QF_UF/QF_BV/string solving, CDCL SAT with DRAT, budgets and ModelValidator.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M80 31C74 14 52 8 35 16 16 25 10 45 24 56c15 12 43 1 54 16 11 15-2 32-23 33-20 1-38-9-41-27' fill='none' stroke='%23b62b20' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 52l17 19 30-35' fill='none' stroke='%23c99755' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="./" aria-label="moonsmt home">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="35" height="35">
+      <span class="brand-text">
+        <span class="brand-name">moonsmt<span class="brand-dot">.</span></span>
+        <span class="brand-sub" data-zh="MoonBit 形式化推理">Formal reasoning for MoonBit</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Primary">
+      <a href="./" data-zh="首页">Home</a>
+      <a href="guide.html" aria-current="page" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="demo.html" data-zh="演示">Demo</a>
+    </nav>
+    <div class="tools">
+      <button class="lang-key" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+      <details class="lamp">
+        <summary class="lamp-trigger" aria-label="Theme and time zone">
+          <svg class="lamp-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 17h13M6.3 17l1.8-6.3m5.6 0L15.7 17M7.8 10.7l2.5-7.2 5.5 2.9-4.3 4.3H7.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="lamp-label">Auto</span>
+        </summary>
+        <div class="lamp-panel">
+          <div class="lamp-head">
+            <span class="stamp-label" data-zh="阅读灯">Reading lamp</span>
+            <span class="lamp-status mono" data-lamp-status>Now 01:00</span>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Theme mode">
+            <button type="button" class="mode-btn" data-theme-choice="system"><span class="mode-dot"></span><span data-zh="跟随系统">System</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="light"><span class="mode-dot"></span><span data-zh="亮灯">Light</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="dark"><span class="mode-dot"></span><span data-zh="夜读">Dark</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="scheduled"><span class="mode-dot"></span><span data-zh="定时">Scheduled</span></button>
+          </div>
+          <label class="tz-label" for="tz-search"><span class="stamp-label" data-zh="时区">Time zone</span><span class="mono tz-current" data-tz-current>UTC</span></label>
+          <input id="tz-search" class="tz-search" type="search" data-tz-search autocomplete="off" spellcheck="false" aria-label="Search IANA time zones">
+          <ul class="tz-list" data-tz-list role="listbox" aria-label="IANA time zones"></ul>
+          <p class="lamp-note" data-zh="定时模式在所选 IANA 时区的 07:00–19:00 亮灯，其余时间夜读。">Scheduled keeps the lamp on from 07:00 to 19:00 in the selected IANA zone and shaded otherwise.</p>
+        </div>
+      </details>
+      <a class="repo-link" href="https://github.com/moonbitstack/moonsmt" aria-label="moonsmt on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-layout">
+    <aside class="toc" aria-label="Guide contents">
+      <p class="stamp-label" data-zh="指南目录">Contents</p>
+      <ol>
+        <li><a href="#start" data-zh="安装与首次求解">Install and first solve</a></li>
+        <li><a href="#smtlib" data-zh="读取 SMT-LIB 脚本">Reading SMT-LIB</a></li>
+        <li><a href="#terms" data-zh="项与增量上下文">Terms and context</a></li>
+        <li><a href="#theories" data-zh="逐理论求解">One theory at a time</a></li>
+        <li><a href="#sat" data-zh="CDCL 与证明痕迹">CDCL, DRAT and scopes</a></li>
+        <li><a href="#budget" data-zh="预算与确定性">Budgets and determinism</a></li>
+        <li><a href="#proof" data-zh="模型核验">Checking models</a></li>
+        <li><a href="#strings" data-zh="字符串与 Unicode">Strings and Unicode</a></li>
+        <li><a href="#next" data-zh="下一步">Where to go next</a></li>
+      </ol>
+      <div class="toc-foot">
+        <a href="api.html" data-zh="完整 API 参考">Full API reference</a>
+        <a href="demo.html" data-zh="浏览器实时演示">Live proof desk</a>
+        <a href="https://github.com/moonbitstack/moonsmt" data-zh="GitHub 仓库">GitHub repository</a>
+      </div>
+    </aside>
+
+    <article class="page">
+      <section class="chapter" id="start">
+        <span class="chapter-no">Chapter 01</span>
+        <p class="kicker" data-zh="安装与首次求解">Install and first solve</p>
+        <h2 class="lang-en">Add the module, solve a first <em>script</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">添加模块，求解第一段<em>脚本</em>。</h2>
+        <div class="lang-en">
+          <p class="lead-in">The root package exposes <code>solve_smt2</code>, which opens a fresh <code>SmtContext</code> and returns the list of command outputs. Scripts are ordinary SMT-LIB v2.6 text.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in">根包提供 <code>solve_smt2</code>：创建全新的 <code>SmtContext</code> 并返回命令输出列表。脚本就是普通的 SMT-LIB v2.6 文本。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>shell</span><span>add dependency</span></div>
+          <pre><code>moon add moonbitstack/moonsmt</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>first script</span></div>
+          <pre data-lang="mbt"><code>let quick_out = @moonsmt.solve_smt2(
+  "(set-logic QF_LIA)(declare-const x Int)(assert (>= x 3))(assert (&lt;= x 5))(check-sat)",
+)
+assert_eq(quick_out, ["sat"])</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>["sat"]</pre></div>
+      </section>
+
+      <section class="chapter" id="smtlib">
+        <span class="chapter-no">Chapter 02</span>
+        <p class="kicker" data-zh="SMT-LIB 前端">SMT-LIB front end</p>
+        <h2 class="lang-en">Scripts with scopes, definitions and <em>models</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">带作用域、定义与<em>模型</em>的脚本。</h2>
+        <div class="lang-en">
+          <p class="lead-in"><code>SmtContext</code> reads <code>set-logic</code>, <code>declare-const</code>, <code>declare-fun</code>, <code>define-fun</code>, <code>assert</code>, <code>push</code>, <code>pop</code>, <code>check-sat</code>, <code>get-model</code>, <code>reset</code> and <code>exit</code>. The parser implements parallel <code>let</code> bindings, so every right-hand side is evaluated in the outer environment first.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in"><code>SmtContext</code> 读取 <code>set-logic</code>、<code>declare-const</code>、<code>declare-fun</code>、<code>define-fun</code>、<code>assert</code>、<code>push</code>、<code>pop</code>、<code>check-sat</code>、<code>get-model</code>、<code>reset</code> 与 <code>exit</code>。解析器实现并行 <code>let</code>：所有右值先在外部环境求值。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>get-model</span></div>
+          <pre data-lang="mbt"><code>let script_ctx = @moonsmt.SmtContext::new()
+let script_out = script_ctx.eval_script(
+  "(set-logic QF_LIA)(declare-const x Int)(assert (= x 4))(check-sat)(get-model)",
+)
+assert_eq(script_out[0], "sat")
+assert_true(script_out[1].contains("x 4"))
+assert_eq(script_ctx.logic(), "QF_LIA")</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>script_out[0] = "sat"
+script_out[1] = "((x 4) )"
+script_ctx.logic() = "QF_LIA"</pre></div>
+        <div class="lang-en">
+          <p><code>push</code> and <code>pop</code> save both the assertion stack and the declared constants. Temporary assumptions can therefore be tried and discarded without rebuilding the context:</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p><code>push</code> 与 <code>pop</code> 同时保存断言栈与常量声明，因此可临时试验假设再丢弃，无需重建上下文：</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>incremental script</span></div>
+          <pre data-lang="mbt"><code>let inc_script =
+  #|(set-logic QF_LIA)
+  #|(declare-const x Int)
+  #|(assert (>= x 1))
+  #|(check-sat)
+  #|(push 1)
+  #|(assert (&lt;= x 0))
+  #|(check-sat)
+  #|(pop 1)
+  #|(check-sat)
+let inc_out = @moonsmt.solve_smt2(inc_script)
+assert_eq(inc_out, ["sat", "unsat", "sat"])</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>["sat", "unsat", "sat"]</pre></div>
+        <p class="note hand-note" data-zh="注意：get-model 只在上一次 check-sat 为 sat 时才有模型。">Note: get-model only has a witness when the preceding check-sat returned sat.</p>
+      </section>
+
+      <section class="chapter" id="terms">
+        <span class="chapter-no">Chapter 03</span>
+        <p class="kicker" data-zh="项与上下文">Terms and context</p>
+        <h2 class="lang-en">Build formulas directly in a <em>TermPool</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">在 <em>TermPool</em> 中直接构造公式。</h2>
+        <div class="lang-en">
+          <p class="lead-in">Every term is a hash-consed node: equal subterms share one identifier, which keeps DAG traversal and model checking linear in the distinct nodes. <code>@ir.Sort</code> covers <code>Bool</code>, <code>Int</code>, <code>Real</code>, <code>BitVec</code>, <code>Str</code> and <code>Uninterpreted</code>.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in">每个项都是哈希驻留节点：相同子项共享同一标识符，使 DAG 遍历与模型核验随不同节点数线性增长。<code>@ir.Sort</code> 覆盖 <code>Bool</code>、<code>Int</code>、<code>Real</code>、<code>BitVec</code>、<code>Str</code> 与 <code>Uninterpreted</code>。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>direct context</span></div>
+          <pre data-lang="mbt"><code>let term_ctx = @moonsmt.SmtContext::new()
+let term_x = term_ctx.declare_const("x", @ir.Sort::Int)
+let term_three = term_ctx.pool.int_lit(3N)
+let term_lower = term_ctx.pool.app(
+  @ir.Op::Ge,
+  [term_x, term_three],
+  @ir.Sort::Bool,
+)
+term_ctx.assert_term(term_lower)
+match term_ctx.check_sat() {
+  @ir.SolverResult::Sat(term_model) => {
+    assert_true(term_model.get("x") is Some(_))
+  }
+  _ => fail("expected sat")
+}</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>model.values = {x: 3}</pre></div>
+        <div class="lang-en">
+          <p>Literals are interned with <code>bool_lit</code>, <code>int_lit</code>, <code>real_lit</code>, <code>str_lit</code> and <code>bv_lit</code>; compound terms use <code>app</code>, <code>ite</code> and <code>distinct</code>. <code>TermPool::node</code> and <code>sort_of</code> inspect the stored DAG.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p>字面量由 <code>bool_lit</code>、<code>int_lit</code>、<code>real_lit</code>、<code>str_lit</code> 与 <code>bv_lit</code> 驻留；复合项使用 <code>app</code>、<code>ite</code>、<code>distinct</code>。<code>TermPool::node</code> 与 <code>sort_of</code> 可检查内部 DAG。</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="theories">
+        <span class="chapter-no">Chapter 04</span>
+        <p class="kicker" data-zh="逐理论求解">One theory at a time</p>
+        <h2 class="lang-en">Six solvers behind one <em>door</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">一扇门后，六种<em>求解器</em>。</h2>
+        <div class="lang-en">
+          <p class="lead-in">Use the theory packages directly when you need a single fragment, or let <code>SmtContext</code> dispatch through DPLL(T) when a script mixes Boolean structure with theory atoms.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in">只需要单一理论片段时可直接调用对应子包；脚本混合布尔结构与理论原子时，交由 <code>SmtContext</code> 的 DPLL(T) 分派。</p>
+        </div>
+
+        <h3 class="lang-en">Integer arithmetic: branch and bound</h3>
+        <h3 class="lang-zh" lang="zh-CN">整数算术：分支定界</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>QF_LIA</span></div>
+          <pre data-lang="mbt"><code>let lia_solver = @lia.LiaSolver::new()
+lia_solver.add_eq([("x", 1N)], 2N)
+lia_solver.add_le([("y", 1N)], 3N)
+lia_solver.add_le([("y", -1N)], -1N)
+match lia_solver.check() {
+  Some(lia_model) => {
+    assert_true(lia_model.get("x") == Some(2N))
+    assert_true(lia_model.get("y") is Some(_))
+  }
+  None => fail("expected an integer model")
+}</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>model = {x: 2, y: 2}</pre></div>
+
+        <h3 class="lang-en">Real arithmetic and Farkas certificates</h3>
+        <h3 class="lang-zh" lang="zh-CN">实数算术与 Farkas 证书</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>QF_LRA and verify_farkas</span></div>
+          <pre data-lang="mbt"><code>let lra_solver = @lra.LraSolver::new()
+let frac_one = @moonnum.Fraction::of_int(1N)
+let frac_two = @moonnum.Fraction::of_int(2N)
+let frac_neg_one = @moonnum.Fraction::of_int(-1N)
+let frac_neg_two = @moonnum.Fraction::of_int(-2N)
+lra_solver.add_le([("x", frac_one)], frac_two)
+assert_true(lra_solver.check() is Some(_))
+let farkas_c1 : @lra.LinearConstraint = {
+  terms: [("x", frac_one)],
+  rhs: frac_one,
+  strict: false,
+}
+let farkas_c2 : @lra.LinearConstraint = {
+  terms: [("x", frac_neg_one)],
+  rhs: frac_neg_two,
+  strict: false,
+}
+assert_true(@lra.verify_farkas([farkas_c1, farkas_c2], [frac_one, frac_one]))
+assert_false(@lra.verify_farkas([farkas_c1, farkas_c2], [frac_one, frac_two]))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>lra_solver.check() is Some(_) = true
+verify_farkas(valid multipliers) = true
+verify_farkas(wrong multipliers) = false</pre></div>
+
+        <h3 class="lang-en">Uninterpreted functions: congruence closure</h3>
+        <h3 class="lang-zh" lang="zh-CN">未解释函数：同余闭包</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>EUF</span></div>
+          <pre data-lang="mbt"><code>let euf_pool = @ir.TermPool::new()
+let euf_sort = @ir.Sort::Uninterpreted("U")
+let euf_a = euf_pool.var_("a", euf_sort)
+let euf_b = euf_pool.var_("b", euf_sort)
+let euf_fa = euf_pool.app(@ir.Op::Uf("f"), [euf_a], euf_sort)
+let euf_fb = euf_pool.app(@ir.Op::Uf("f"), [euf_b], euf_sort)
+let euf_solver = @euf.EufSolver::new()
+euf_solver.register_term(euf_pool, euf_fa)
+euf_solver.register_term(euf_pool, euf_fb)
+euf_solver.assert_eq(euf_a, euf_b)
+assert_true(euf_solver.check())
+euf_solver.assert_neq(euf_fa, euf_fb)
+assert_false(euf_solver.check())
+assert_true(euf_solver.conflict_reason() is Some(_))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>check before disequality = true
+check after f(a) != f(b) = false
+conflict_reason() = Some("EUF congruence conflict on terms ...")</pre></div>
+
+        <h3 class="lang-en">Bit-vectors: bit-blasting into CDCL</h3>
+        <h3 class="lang-zh" lang="zh-CN">位向量：位爆破接入 CDCL</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>QF_BV</span></div>
+          <pre data-lang="mbt"><code>let bv_sat = @sat.CdclSolver::new()
+let bv_encoder = @bv.BvEncoder::new(bv_sat)
+let bv_pool = @ir.TermPool::new()
+let bv8 = @ir.Sort::BitVec(8)
+let bv_x = bv_pool.var_("x", bv8)
+let bv_y = bv_pool.var_("y", bv8)
+let bv_sum = bv_pool.app(@ir.Op::BvAdd, [bv_x, bv_y], bv8)
+let bv_sum_eq = bv_pool.app(
+  @ir.Op::Eq,
+  [bv_sum, bv_pool.bv_lit(8, 10UL)],
+  @ir.Sort::Bool,
+)
+let bv_x_eq = bv_pool.app(
+  @ir.Op::Eq,
+  [bv_x, bv_pool.bv_lit(8, 3UL)],
+  @ir.Sort::Bool,
+)
+assert_true(bv_sat.add_clause_dimacs([bv_encoder.encode_bool(bv_pool, bv_sum_eq)]))
+assert_true(bv_sat.add_clause_dimacs([bv_encoder.encode_bool(bv_pool, bv_x_eq)]))
+match bv_sat.solve() {
+  @sat.Sat(bv_bits) => {
+    assert_true(bv_encoder.decode_bv(bv_x, bv_bits) == Some((8, 3UL)))
+    assert_true(bv_encoder.decode_bv(bv_y, bv_bits) == Some((8, 7UL)))
+  }
+  _ => fail("expected a bit-vector model")
+}</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>decode_bv(x) = Some((8, 3))
+decode_bv(y) = Some((8, 7))</pre></div>
+
+        <h3 class="lang-en">Strings and regular languages</h3>
+        <h3 class="lang-zh" lang="zh-CN">字符串与正则语言</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>QF_S</span></div>
+          <pre data-lang="mbt"><code>let str_solver = @str.StrSolver::new()
+str_solver.assert_eq_lit("str_x", "foo")
+str_solver.assert_eq_lit("str_y", "bar")
+str_solver.assert_concat("str_z", ["str_x", "str_y"])
+str_solver.assert_in_re("str_z", @str.RePlus(@str.ReRange('a', 'z')))
+match str_solver.check() {
+  Some(str_model) => assert_eq(str_model.get("str_z"), Some("foobar"))
+  None => fail("expected a string model")
+}</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>str_model = {str_x: foo, str_y: bar, str_z: foobar}</pre></div>
+
+        <h3 class="lang-en">Difference logic and negative cycles</h3>
+        <h3 class="lang-zh" lang="zh-CN">差分逻辑与负环</h3>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>QF_IDL / QF_RDL</span></div>
+          <pre data-lang="mbt"><code>let dl_solver = @dl.DlSolver::new()
+dl_solver.add_diff("dx", "dy", 2.0)
+dl_solver.add_diff("dy", "dz", 1.0)
+dl_solver.add_lower("dx", 3.0)
+match dl_solver.check() {
+  @dl.Sat(dl_model) => assert_true(dl_model.get("dx") is Some(_))
+  @dl.NegativeCycle(_) => fail("expected feasible difference bounds")
+}
+let dl_bad = @dl.DlSolver::new()
+dl_bad.add_lower("dw", 3.0)
+dl_bad.add_upper("dw", 2.0)
+assert_true(dl_bad.check() is @dl.DlResult::NegativeCycle(_))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>feasible model = {dx: 3, dy: 3, dz: 3}
+second system = NegativeCycle(["dw"])</pre></div>
+      </section>
+
+      <section class="chapter" id="sat">
+        <span class="chapter-no">Chapter 05</span>
+        <p class="kicker" data-zh="CDCL 与证明痕迹">CDCL, DRAT and scopes</p>
+        <h2 class="lang-en">A small CDCL core with a <em>paper trail</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">精简 CDCL 核与可核验<em>痕迹</em>。</h2>
+        <div class="lang-en">
+          <p class="lead-in">Clauses are added in signed DIMACS form. With <code>record_drat=true</code> the solver records each learned clause and appends the empty clause when it reaches a level-0 refutation.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in">子句以带符号 DIMACS 形式加入。启用 <code>record_drat=true</code> 后，求解器记录每个学习子句，并在零层反驳时追加空子句。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>DRAT trace</span></div>
+          <pre data-lang="mbt"><code>let drat_solver = @sat.CdclSolver::new(record_drat=true)
+drat_solver.ensure_vars(2)
+let _ = drat_solver.add_clause_dimacs([1, 2])
+let _ = drat_solver.add_clause_dimacs([-1, 2])
+let _ = drat_solver.add_clause_dimacs([1, -2])
+let _ = drat_solver.add_clause_dimacs([-1, -2])
+assert_true(drat_solver.solve() is @sat.Unsat)
+assert_true(@proof.verify_drat_empty_clause(drat_solver.drat_clauses()))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>solve() is Unsat = true
+verify_drat_empty_clause(drat_clauses()) = true</pre></div>
+        <div class="lang-en">
+          <p>Assumptions are temporary decisions above the level-0 trail, so a solver can test many candidate branches against one base formula:</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p>假设是位于零层之上的临时决策，因此同一基础公式可反复测试不同候选分支：</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>assumptions and push/pop</span></div>
+          <pre data-lang="mbt"><code>let scope_solver = @sat.CdclSolver::new()
+scope_solver.ensure_vars(2)
+let _ = scope_solver.add_clause_dimacs([1, 2])
+assert_true(scope_solver.solve(assumptions=[-1, -2]) is @sat.Unsat)
+scope_solver.push()
+let _ = scope_solver.add_clause_dimacs([-1])
+assert_true(scope_solver.solve(assumptions=[1]) is @sat.Unsat)
+scope_solver.pop()
+assert_true(scope_solver.solve() is @sat.Sat(_))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>assumptions [-1, -2]: unsat
+scoped clause under push: unsat
+after pop: sat</pre></div>
+        <p class="note">
+          <span class="lang-en">For custom theory reasoning, implement <code>@ir.TheoryPropagator</code> and pass it as <code>propagator=</code> to <code>solve</code> or <code>@moonsmt.solve_smt2</code> through a context. The <a href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/06_propagator_and_proof">propagator example</a> shows the full hook.</span>
+          <span class="lang-zh" lang="zh-CN">如需自定义理论推理，实现 <code>@ir.TheoryPropagator</code> 并通过 <code>propagator=</code> 传给 <code>solve</code>；完整钩子见<a href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/06_propagator_and_proof">传播器示例</a>。</span>
+        </p>
+      </section>
+
+      <section class="chapter" id="budget">
+        <span class="chapter-no">Chapter 06</span>
+        <p class="kicker" data-zh="预算与确定性">Budgets and determinism</p>
+        <h2 class="lang-en">When the budget stops, so does the <em>search</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">预算耗尽，<em>搜索</em>即止。</h2>
+        <div class="lang-en">
+          <p class="lead-in"><code>WorkBudget</code> counts propagation steps. <code>SolverConfig</code> carries the step cap, seed, random branching probability and phase-saving switch, and merges patches with <code>@moonknob</code>.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in"><code>WorkBudget</code> 统计传播步数；<code>SolverConfig</code> 保存步数上限、种子、随机分支概率与相位开关，并通过 <code>@moonknob</code> 合并补丁。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>config and budget</span></div>
+          <pre data-lang="mbt"><code>let base_cfg = @ir.SolverConfig::default()
+let cfg_patch : @ir.SolverConfigPatch = {
+  max_steps: Some(64),
+  seed: Some(7UL),
+  random_branch_prob: None,
+  phase_saving: Some(false),
+}
+let merged_cfg = base_cfg.merge(cfg_patch)
+assert_eq(merged_cfg.max_steps, 64)
+assert_eq(merged_cfg.seed, 7UL)
+let step_budget = merged_cfg.budget()
+assert_true(step_budget.consume(steps=64))
+assert_false(step_budget.consume())</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>merged_cfg.max_steps = 64
+consume(64) = true
+next consume() = false</pre></div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>Unknown is an answer</span></div>
+          <pre data-lang="mbt"><code>let limited_ctx = @moonsmt.SmtContext::new()
+let lim_x = limited_ctx.declare_const("x", @ir.Sort::Int)
+let lim_ge = limited_ctx.pool.app(
+  @ir.Op::Ge,
+  [lim_x, limited_ctx.pool.int_lit(0N)],
+  @ir.Sort::Bool,
+)
+limited_ctx.assert_term(lim_ge)
+let limited_res = limited_ctx.check_sat(
+  budget=@ir.WorkBudget::new(max_steps=1),
+)
+assert_true(limited_res is @ir.SolverResult::Unknown(_))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>Unknown(reason="budget exceeded")</pre></div>
+      </section>
+
+      <section class="chapter" id="proof">
+        <span class="chapter-no">Chapter 07</span>
+        <p class="kicker" data-zh="模型核验">Checking models</p>
+        <h2 class="lang-en">A model is just a claim until it is <em>re-evaluated</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">未经<em>重算</em>的模型只是声明。</h2>
+        <div class="lang-en">
+          <p class="lead-in"><code>@proof.eval_term</code> evaluates one unsimplified term node under a model; <code>@proof.validate_model</code> checks that every original assertion evaluates to <code>true</code>. <code>SmtContext</code> calls it before returning any <code>Sat</code>.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p class="lead-in"><code>@proof.eval_term</code> 在模型下求值单个未化简项；<code>@proof.validate_model</code> 检查每条原始断言都求值为 <code>true</code>。<code>SmtContext</code> 在返回任何 <code>Sat</code> 前都会调用它。</p>
+        </div>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>validate_model</span></div>
+          <pre data-lang="mbt"><code>let proof_pool = @ir.TermPool::new()
+let proof_p = proof_pool.var_("p", @ir.Sort::Bool)
+let proof_q = proof_pool.var_("q", @ir.Sort::Bool)
+let proof_formula = proof_pool.app(
+  @ir.Op::And,
+  [proof_p, proof_q],
+  @ir.Sort::Bool,
+)
+let proof_model = @ir.Model::new()
+proof_model.values["p"] = @ir.Value::VBool(true)
+proof_model.values["q"] = @ir.Value::VBool(true)
+assert_true(@proof.validate_model(proof_pool, [proof_formula], proof_model))
+proof_model.values["q"] = @ir.Value::VBool(false)
+assert_false(@proof.validate_model(proof_pool, [proof_formula], proof_model))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>validate_model(p=true, q=true) = true
+validate_model(p=true, q=false) = false</pre></div>
+      </section>
+
+      <section class="chapter" id="strings">
+        <span class="chapter-no">Chapter 08</span>
+        <p class="kicker" data-zh="字符串与 Unicode">Strings and Unicode</p>
+        <h2 class="lang-en">SMT-LIB string semantics, <em>Unicode</em> aware.</h2>
+        <h2 class="lang-zh" lang="zh-CN">SMT-LIB 字符串语义，<em>兼容 Unicode</em>。</h2>
+        <div class="code-block">
+          <div class="code-label"><span>main.mbt</span><span>Unicode helpers</span></div>
+          <pre data-lang="mbt"><code>assert_eq(@str.unicode_case_fold("Straße"), "strasse")
+assert_eq(@str.str_to_code("A"), 65)
+assert_eq(@str.str_from_code(65), "A")
+assert_true(@str.is_smt_digit("7"))
+assert_true(@str.re_matches(@str.RePlus(@str.ReRange('0', '9')), "2026"))</code></pre>
+        </div>
+        <div class="output-block"><span class="output-tag">Output</span><pre>unicode_case_fold("Straße") = "strasse"
+str_to_code("A") = 65
+str_from_code(65) = "A"
+is_smt_digit("7") = true
+re_matches([0-9]+, "2026") = true</pre></div>
+      </section>
+
+      <section class="chapter" id="next">
+        <span class="chapter-no">Chapter 09</span>
+        <p class="kicker" data-zh="下一步">Where to go next</p>
+        <h2 class="lang-en">Keep the <em>reference</em> open.</h2>
+        <h2 class="lang-zh" lang="zh-CN">把<em>参考</em>放在手边。</h2>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="api.html" data-zh="查阅 API 参考">Open the API reference</a>
+          <a class="btn btn-ink" href="demo.html" data-zh="在批阅台试算">Try the proof desk</a>
+        </div>
+        <div class="lang-en">
+          <p>The <a href="api.html">API reference</a> lists every public type, function, method and trait in all twelve packages. The <a href="demo.html">proof desk</a> runs the same solver in your browser, while the six runnable examples under <code>src/examples/</code> show complete programs from bit-vectors to custom propagators.</p>
+        </div>
+        <div class="lang-zh" lang="zh-CN">
+          <p><a href="api.html">API 参考</a> 列出全部十二个包中的公开类型、函数、方法与 trait。<a href="demo.html">批阅台</a> 在浏览器中运行同一求解器；<code>src/examples/</code> 下的六个可运行示例展示了从位向量到自定义传播器的完整程序。</p>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="seal" aria-hidden="true"><span>MODEL</span><span>CHECKED</span><span>moonsmt</span></div>
+    <div class="foot-copy">
+      <p class="foot-line"><strong>moonsmt</strong> — <span class="lang-en">deterministic SAT, SMT and proof checking for MoonBit.</span><span class="lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验。</span></p>
+      <p class="foot-meta">Apache-2.0 · MoonBitStack</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
+        <a href="./" data-zh="首页">Home</a>
+        <a href="guide.html" data-zh="指南">Guide</a>
+        <a href="api.html" data-zh="API">API</a>
+        <a href="demo.html" data-zh="演示">Demo</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-rule" aria-hidden="true"></div>
+  <p class="colophon">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on lined paper.</p>
+</footer>
+
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

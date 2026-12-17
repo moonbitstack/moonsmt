@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">moonsmt</title>
+  <desc id="logoDesc">A red-ink manuscript S crossed by a grading check mark.</desc>
+  <defs>
+    <linearGradient id="sInk" x1="12" y1="16" x2="82" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e05543"/>
+      <stop offset=".55" stop-color="#b62b20"/>
+      <stop offset="1" stop-color="#7e1913"/>
+    </linearGradient>
+    <linearGradient id="tickInk" x1="64" y1="54" x2="112" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e3b674"/>
+      <stop offset="1" stop-color="#9a652d"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 31 C74 14 52 8 35 16 C16 25 10 45 24 56 C39 68 67 57 78 72 C89 87 76 104 55 105 C35 106 17 96 14 78" fill="none" stroke="url(#sInk)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 52 L82 71 L112 36" fill="none" stroke="url(#tickInk)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="31" r="4" fill="#e3b674"/>
+</svg>

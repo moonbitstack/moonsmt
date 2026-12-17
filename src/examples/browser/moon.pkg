@@ -1,0 +1,22 @@
+// Site engine: the moonsmt solver compiled to a JavaScript ES module for the
+// live proof desk. The page sends an SMT-LIB script and renders the JSON
+// produced by `solve_smt2` and `certificates`; every parse, decision, model
+// and certificate verdict comes from this repository's own code.
+// Build with `moon build --target js --release src/examples/browser`.
+
+import {
+  "moonbitstack/moonnum",
+  "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonsmt/lra",
+  "moonbitstack/moonsmt/proof",
+  "moonbitstack/moonsmt/sat",
+  "moonbitstack/moonsmt/smtlib",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof desk · moonsmt</title>
+<meta name="description" content="The moonsmt proof desk: edit an SMT-LIB v2.6 script and watch the compiled solver return sat or unsat, a model witness, and independent certificate checks in the browser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M80 31C74 14 52 8 35 16 16 25 10 45 24 56c15 12 43 1 54 16 11 15-2 32-23 33-20 1-38-9-41-27' fill='none' stroke='%23b62b20' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 52l17 19 30-35' fill='none' stroke='%23c99755' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="./" aria-label="moonsmt home">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="35" height="35">
+      <span class="brand-text">
+        <span class="brand-name">moonsmt<span class="brand-dot">.</span></span>
+        <span class="brand-sub" data-zh="MoonBit 形式化推理">Formal reasoning for MoonBit</span>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Primary">
+      <a href="./" data-zh="首页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="demo.html" aria-current="page" data-zh="演示">Demo</a>
+    </nav>
+    <div class="tools">
+      <button class="lang-key" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+      <details class="lamp">
+        <summary class="lamp-trigger" aria-label="Theme and time zone">
+          <svg class="lamp-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 17h13M6.3 17l1.8-6.3m5.6 0L15.7 17M7.8 10.7l2.5-7.2 5.5 2.9-4.3 4.3H7.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="lamp-label">Auto</span>
+        </summary>
+        <div class="lamp-panel">
+          <div class="lamp-head">
+            <span class="stamp-label" data-zh="阅读灯">Reading lamp</span>
+            <span class="lamp-status mono" data-lamp-status>Now 01:00</span>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Theme mode">
+            <button type="button" class="mode-btn" data-theme-choice="system"><span class="mode-dot"></span><span data-zh="跟随系统">System</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="light"><span class="mode-dot"></span><span data-zh="亮灯">Light</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="dark"><span class="mode-dot"></span><span data-zh="夜读">Dark</span></button>
+            <button type="button" class="mode-btn" data-theme-choice="scheduled"><span class="mode-dot"></span><span data-zh="定时">Scheduled</span></button>
+          </div>
+          <label class="tz-label" for="tz-search"><span class="stamp-label" data-zh="时区">Time zone</span><span class="mono tz-current" data-tz-current>UTC</span></label>
+          <input id="tz-search" class="tz-search" type="search" data-tz-search autocomplete="off" spellcheck="false" aria-label="Search IANA time zones">
+          <ul class="tz-list" data-tz-list role="listbox" aria-label="IANA time zones"></ul>
+          <p class="lamp-note" data-zh="定时模式在所选 IANA 时区的 07:00–19:00 亮灯，其余时间夜读。">Scheduled keeps the lamp on from 07:00 to 19:00 in the selected IANA zone and shaded otherwise.</p>
+        </div>
+      </details>
+      <a class="repo-link" href="https://github.com/moonbitstack/moonsmt" aria-label="moonsmt on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="desk-hero wrap">
+    <p class="kicker">Interactive · SMT-LIB v2.6 · Proof desk</p>
+    <h1 class="lang-en">The proof <em>desk</em>.</h1>
+    <h1 class="lang-zh" lang="zh-CN">证明<em>批阅台</em>。</h1>
+    <div class="lang-en">
+      <p class="lede">Write or pick a constraint script, then grade it. The page imports the real <code>moonsmt</code> JavaScript engine compiled from <code>src/examples/browser</code>; the verdict, model text and certificate checks below come from the library, not from a re-implementation.</p>
+    </div>
+    <div class="lang-zh" lang="zh-CN">
+      <p class="lede">书写或选择约束脚本后批阅。页面加载的是由 <code>src/examples/browser</code> 编译出的真实 <code>moonsmt</code> JavaScript 引擎；下方的判定、模型文本与证书校验结果均来自库本身，而非重写的演示逻辑。</p>
+    </div>
+  </section>
+
+  <section class="desk-grid wrap" data-solver data-desk="full" data-default-sample="lia" aria-label="Live SMT-LIB proof desk">
+    <div class="desk-left">
+      <article class="paper-card exam-card">
+        <div class="card-head">
+          <span class="card-title">Examination paper · script</span>
+          <span class="card-meta mono">fresh context per run</span>
+        </div>
+        <div class="card-body">
+          <div class="sample-tabs" role="group" aria-label="Sample scripts">
+            <button class="sample-tab" type="button" data-sample="lia">LIA witness</button>
+            <button class="sample-tab" type="button" data-sample="lra">LRA strict cycle</button>
+            <button class="sample-tab" type="button" data-sample="uf">UF congruence</button>
+            <button class="sample-tab" type="button" data-sample="bv">BV byte sum</button>
+            <button class="sample-tab" type="button" data-sample="str">Strings contains</button>
+            <button class="sample-tab" type="button" data-sample="inc">Push / pop</button>
+            <button class="sample-tab" type="button" data-sample="edge">Tight interval</button>
+          </div>
+          <textarea class="script" data-script spellcheck="false" autocomplete="off" autocapitalize="off" rows="17" aria-label="SMT-LIB v2.6 script">(set-logic QF_LIA)
+(declare-const x Int)
+(declare-const y Int)
+(assert (>= x 2))
+(assert (>= y 1))
+(assert (<= (+ x y) 5))
+(check-sat)
+(get-model)</textarea>
+          <div class="desk-actions">
+            <button class="btn btn-solid run-btn" type="button" data-run data-zh="批阅脚本">Rule on this script</button>
+            <button class="btn btn-ink" type="button" data-reset data-zh="重置样例">Reset sample</button>
+            <span class="hint"><span data-run-state>ready</span> · <span data-zh="Ctrl/⌘ + Enter 运行">Ctrl/⌘ + Enter to run</span></span>
+          </div>
+        </div>
+      </article>
+
+      <div class="note hand-note" data-zh="试试把 QF_LIA 改成别的逻辑，或加一条矛盾断言看红章变成 UNSAT / ERROR。">Try editing the logic or adding a contradictory assertion and watch the stamp turn to UNSAT or ERROR.</div>
+    </div>
+
+    <article class="paper-card folded report-card">
+      <div class="card-head">
+        <span class="card-title">Examiner's report</span>
+        <span class="card-meta mono">No. <span data-report-no>000</span></span>
+      </div>
+      <div class="card-body">
+        <div class="verdict-row">
+          <span class="stamp-verdict large is-idle" data-verdict><span data-verdict-text>WAITING</span><small data-verdict-sub>awaiting script</small></span>
+          <div class="verdict-copy">
+            <div class="v-head">Verdict</div>
+            <p data-verdict-note>Awaiting a script.</p>
+            <span class="logic-chip mono">logic · <span data-logic>—</span></span>
+          </div>
+        </div>
+
+        <div class="report-section-label">Command transcript</div>
+        <ol class="output-list" data-outputs aria-live="polite"><li class="empty-line">—</li></ol>
+
+        <div class="report-section-label">Model witness</div>
+        <div class="model-box"><span class="m-label">(get-model)</span><pre data-model>—</pre></div>
+
+        <div class="error-box" data-error hidden></div>
+
+        <div class="report-foot">
+          <span>gate: <span data-gate>ModelValidator</span></span>
+          <span class="engine-state" data-engine-state>compiled from src/examples/browser</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cert-section wrap" aria-labelledby="cert-title">
+    <div data-certificates>
+      <p class="kicker" data-zh="独立核验">Independent checkers</p>
+      <h2 id="cert-title" class="lang-en">Three stamps, <em>checked</em> live.</h2>
+      <h2 class="lang-zh" lang="zh-CN">三枚印章，<em>现场</em>核验。</h2>
+      <div class="lang-en">
+        <p class="lede">The same compiled engine also runs fixed certificate probes through <code>@proof</code> and <code>@lra</code>: a DRAT refutation with an empty clause, a Farkas multiplier vector, and direct <code>ModelValidator</code> acceptance and rejection.</p>
+      </div>
+      <div class="lang-zh" lang="zh-CN">
+        <p class="lede">同一份编译引擎还会通过 <code>@proof</code> 与 <code>@lra</code> 运行固定证书探针：带空子句的 DRAT 反驳、Farkas 乘子向量，以及 <code>ModelValidator</code> 的直接接受与拒绝。</p>
+      </div>
+      <div class="cert-grid">
+        <article class="paper-card cert-card" data-cert="drat">
+          <h3>DRAT refutation</h3>
+          <p class="cert-sub" data-zh="记录四子句矛盾推导，并核验末尾空子句。">Records a four-clause refutation and verifies the closing empty clause.</p>
+          <div class="cert-line"><span class="c-name" data-zh="空子句迹通过">Empty-clause trace accepted</span><span class="c-val is-wait" data-check="accepted">—</span></div>
+          <div class="cert-line"><span class="c-name" data-zh="截断迹被拒绝">Truncated trace rejected</span><span class="c-val is-wait" data-check="tampered">—</span></div>
+          <div class="cert-line"><span class="c-name" data-zh="记录步数">Recorded steps</span><span class="c-val is-wait" data-check="steps">—</span></div>
+          <p class="cert-foot">@proof.verify_drat_empty_clause</p>
+        </article>
+        <article class="paper-card cert-card" data-cert="farkas">
+          <h3>Farkas certificate</h3>
+          <p class="cert-sub" data-zh="用非负乘子组合线性约束并得到负右端。">Combines linear constraints with non-negative multipliers into a negative right-hand side.</p>
+          <div class="cert-line"><span class="c-name" data-zh="正确乘子通过">Valid multipliers accepted</span><span class="c-val is-wait" data-check="accepted">—</span></div>
+          <div class="cert-line"><span class="c-name" data-zh="错误乘子被拒绝">Wrong multipliers rejected</span><span class="c-val is-wait" data-check="tampered">—</span></div>
+          <p class="cert-foot">@lra.verify_farkas</p>
+        </article>
+        <article class="paper-card cert-card" data-cert="model">
+          <h3>ModelValidator</h3>
+          <p class="cert-sub" data-zh="在原始公式上直接求值：真模型通过，扰动赋值被拦截。">Evaluates the unsimplified formula directly: a real model passes, a perturbed one is stopped.</p>
+          <div class="cert-line"><span class="c-name" data-zh="合法模型通过">Conforming model accepted</span><span class="c-val is-wait" data-check="accepted">—</span></div>
+          <div class="cert-line"><span class="c-name" data-zh="扰动模型被拒绝">Perturbed model rejected</span><span class="c-val is-wait" data-check="tampered">—</span></div>
+          <p class="cert-foot">@proof.validate_model</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="folio wrap" data-folio="01" id="notes">
+    <p class="kicker" data-zh="阅读报告">Reading the report</p>
+    <h2 class="lang-en">What the stamp <em>means</em>.</h2>
+    <h2 class="lang-zh" lang="zh-CN">印章的<em>含义</em>。</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-no">SAT</span>
+        <h3 data-zh="有见证的可满足">Satisfied with a witness</h3>
+        <p class="lang-en">The assignment printed by <code>(get-model)</code> was re-evaluated against every original assertion by <code>ModelValidator</code> before the verdict was returned.</p>
+        <p class="lang-zh" lang="zh-CN"><code>(get-model)</code> 打印的赋值在返回判定前已由 <code>ModelValidator</code> 在每条原始断言上重新求值。</p>
+      </div>
+      <div class="step">
+        <span class="step-no">UNSAT</span>
+        <h3 data-zh="无模型的反驳">Refuted without a model</h3>
+        <p class="lang-en">The clauses and theory conflicts exhausted all assignments. A DRAT trace or Farkas vector can carry the evidence when you need a standalone check.</p>
+        <p class="lang-zh" lang="zh-CN">子句与理论冲突已穷尽所有赋值；需要独立证据时，可用 DRAT 迹或 Farkas 向量携带证明。</p>
+      </div>
+      <div class="step">
+        <span class="step-no">UNKNOWN</span>
+        <h3 data-zh="诚实的未决">Honest undecided</h3>
+        <p class="lang-en">The step budget or an incomplete theory search prevented a verdict. No <code>sat</code>/<code>unsat</code> is invented; the reason is reported.</p>
+        <p class="lang-zh" lang="zh-CN">步数预算或未完备的理论搜索阻止了判定；不会编造 <code>sat</code>/<code>unsat</code>，而是报告原因。</p>
+      </div>
+    </div>
+    <div class="note">
+      <p class="lang-en">Supported logics in the browser engine include <code>QF_UF</code>, <code>QF_LRA</code>, <code>QF_LIA</code>, <code>QF_BV</code> and <code>QF_S</code>; difference logic is available through <code>@dl.DlSolver</code> in the guide. Every run starts from a fresh <code>SmtContext</code>.</p>
+      <p class="lang-zh" lang="zh-CN">浏览器引擎支持的逻辑包括 <code>QF_UF</code>、<code>QF_LRA</code>、<code>QF_LIA</code>、<code>QF_BV</code> 与 <code>QF_S</code>；差分逻辑可在指南中通过 <code>@dl.DlSolver</code> 使用。每次运行都从全新的 <code>SmtContext</code> 开始。</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="guide.html" data-zh="继续阅读指南">Continue to the guide</a>
+      <a class="btn btn-ink" href="api.html" data-zh="查阅 API 参考">Browse the API reference</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="seal" aria-hidden="true"><span>MODEL</span><span>CHECKED</span><span>moonsmt</span></div>
+    <div class="foot-copy">
+      <p class="foot-line"><strong>moonsmt</strong> — <span class="lang-en">deterministic SAT, SMT and proof checking for MoonBit.</span><span class="lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验。</span></p>
+      <p class="foot-meta">Apache-2.0 · MoonBitStack</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
+        <a href="./" data-zh="首页">Home</a>
+        <a href="guide.html" data-zh="指南">Guide</a>
+        <a href="api.html" data-zh="API">API</a>
+        <a href="demo.html" data-zh="演示">Demo</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
+      </nav>
+    </div>
+  </div>
+  <div class="foot-rule" aria-hidden="true"></div>
+  <p class="colophon">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on lined paper.</p>
+</footer>
+
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/solver.js"></script>
+</body>
+</html>
