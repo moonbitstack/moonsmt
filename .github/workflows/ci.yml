@@ -76,6 +76,17 @@ jobs:
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
 
+      - name: API reference, site checks and browser engine
+        if: runner.os == 'Linux'
+        run: |
+          python3 scripts/gen_api.py
+          python3 scripts/check_site.py
+          git -c core.autocrlf=false diff --exit-code docs/api.html
+          moon build --target js --release src/examples/browser
+          mkdir -p docs/engine
+          cp _build/js/release/build/examples/browser/browser.js docs/engine/moonsmt.js
+          node scripts/check_engine.mjs
+
   conformance:
     runs-on: ubuntu-26.04
     steps:
