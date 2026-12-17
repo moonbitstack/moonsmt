@@ -5,7 +5,12 @@ import {
 
 import {
   "moonbitstack/moonnum",
-  "moonbitstack/moonsmt/sat",
+  "moonbitstack/moonsmt/bv",
+  "moonbitstack/moonsmt/dl",
+  "moonbitstack/moonsmt/euf",
+  "moonbitstack/moonsmt/lia",
   "moonbitstack/moonsmt/lra",
   "moonbitstack/moonsmt/proof",
+  "moonbitstack/moonsmt/sat",
+  "moonbitstack/moonsmt/str",
 } for "test"
