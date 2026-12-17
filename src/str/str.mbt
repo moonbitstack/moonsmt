@@ -126,11 +126,13 @@ pub fn pattern_matches(pattern : String, s : String) -> Bool {
 }
 
 ///|
+/// Return the Unicode general category of `c`.
 pub fn unicode_category(c : Char) -> @moonucd.Category {
   @moonucd.category(c)
 }
 
 ///|
+/// Return whether `c` is a Unicode decimal digit.
 pub fn is_unicode_digit(c : Char) -> Bool {
   @moonucd.category(c) is Nd
 }
@@ -164,6 +166,7 @@ pub fn str_from_code(code : Int32) -> String {
 }
 
 ///|
+/// Return the Unicode full case fold of a string.
 pub fn unicode_case_fold(s : StringView) -> String {
   @moonucd.fold(s)
 }
@@ -291,6 +294,7 @@ pub struct StrSolver {
 }
 
 ///|
+/// Create an empty string and regular-language solver.
 pub fn StrSolver::new() -> StrSolver {
   {
     dsu: @stltree.DisjointSet::new(),
@@ -321,11 +325,13 @@ fn StrSolver::intern(self : StrSolver, name : String) -> Int32 {
 }
 
 ///|
+/// Declare a string variable.
 pub fn StrSolver::add_var(self : StrSolver, name : String) -> Unit {
   let _ = self.intern(name)
 }
 
 ///|
+/// Assert that variable `name` equals literal `lit`.
 pub fn StrSolver::assert_eq_lit(
   self : StrSolver,
   name : String,
@@ -342,6 +348,7 @@ pub fn StrSolver::assert_eq_lit(
 }
 
 ///|
+/// Assert equality between two string variables.
 pub fn StrSolver::assert_eq_var(
   self : StrSolver,
   a : String,
@@ -369,6 +376,7 @@ pub fn StrSolver::assert_eq_var(
 }
 
 ///|
+/// Assert disequality between two string variables.
 pub fn StrSolver::assert_neq(self : StrSolver, a : String, b : String) -> Unit {
   let _ = self.intern(a)
   let _ = self.intern(b)
@@ -376,6 +384,7 @@ pub fn StrSolver::assert_neq(self : StrSolver, a : String, b : String) -> Unit {
 }
 
 ///|
+/// Assert `target == parts[0] ++ parts[1] ++ ...`.
 pub fn StrSolver::assert_concat(
   self : StrSolver,
   target : String,
@@ -389,6 +398,7 @@ pub fn StrSolver::assert_concat(
 }
 
 ///|
+/// Assert (or with `polarity=false` negate) that `prefix` is a prefix of `s`.
 pub fn StrSolver::assert_prefixof(
   self : StrSolver,
   prefix : String,
@@ -400,6 +410,7 @@ pub fn StrSolver::assert_prefixof(
 }
 
 ///|
+/// Assert (or with `polarity=false` negate) that `suffix` is a suffix of `s`.
 pub fn StrSolver::assert_suffixof(
   self : StrSolver,
   suffix : String,
@@ -411,6 +422,7 @@ pub fn StrSolver::assert_suffixof(
 }
 
 ///|
+/// Assert (or with `polarity=false` negate) that `s` contains `sub`.
 pub fn StrSolver::assert_contains(
   self : StrSolver,
   s : String,
@@ -422,6 +434,7 @@ pub fn StrSolver::assert_contains(
 }
 
 ///|
+/// Assert (or with `polarity=false` negate) that variable `var_name` belongs to `re`.
 pub fn StrSolver::assert_in_re(
   self : StrSolver,
   var_name : String,
@@ -433,6 +446,7 @@ pub fn StrSolver::assert_in_re(
 }
 
 ///|
+/// Assert that variable `var_name` has length `len`.
 pub fn StrSolver::assert_len_eq(
   self : StrSolver,
   var_name : String,
@@ -443,6 +457,7 @@ pub fn StrSolver::assert_len_eq(
 }
 
 ///|
+/// Raise the lower length bound of `var_name` to `len`.
 pub fn StrSolver::assert_len_min(
   self : StrSolver,
   var_name : String,
@@ -456,6 +471,7 @@ pub fn StrSolver::assert_len_min(
 }
 
 ///|
+/// Lower the upper length bound of `var_name` to `len`.
 pub fn StrSolver::assert_len_max(
   self : StrSolver,
   var_name : String,

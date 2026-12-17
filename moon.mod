@@ -24,17 +24,27 @@ keywords = [
   "sat",
   "cdcl",
   "dpll",
+  "dpll-t",
   "solver",
-  "formal-verification",
   "smtlib",
+  "smt-lib",
+  "formal-verification",
+  "formal-methods",
+  "proof-checker",
+  "model-validator",
   "drat",
+  "farkas",
   "lra",
   "lia",
-  "bitvector",
   "euf",
+  "difference-logic",
+  "bitvector",
+  "bit-vector",
+  "strings",
+  "deterministic",
   "moonbit",
 ]
 
-description = "Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/LRA/LIA/BV), IPASIR-UP TheoryPropagator, and independent ModelValidator/proof checker for MoonBit."
+description = "Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/dL/LRA/LIA/BV/Strings), IPASIR-UP TheoryPropagator, ModelValidator and independent DRAT/Farkas proof checking for MoonBit."
 
 source = "src"

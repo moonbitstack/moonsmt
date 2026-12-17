@@ -8,6 +8,7 @@ pub struct EufSolver {
 }
 
 ///|
+/// Create an empty congruence-closure engine.
 pub fn EufSolver::new() -> EufSolver {
   {
     dsu: @stltree.DisjointSet::new(),
@@ -57,6 +58,7 @@ pub fn EufSolver::register_term(
 }
 
 ///|
+/// Record equality between two pooled terms.
 pub fn EufSolver::assert_eq(
   self : EufSolver,
   a : @ir.TermId,
@@ -68,6 +70,7 @@ pub fn EufSolver::assert_eq(
 }
 
 ///|
+/// Record disequality between two pooled terms.
 pub fn EufSolver::assert_neq(
   self : EufSolver,
   a : @ir.TermId,
@@ -127,6 +130,7 @@ pub fn EufSolver::rep(self : EufSolver, tid : @ir.TermId) -> Int32 {
 }
 
 ///|
+/// Return the congruence conflict message from the last failed check.
 pub fn EufSolver::conflict_reason(self : EufSolver) -> String? {
   self.conflict
 }

@@ -14,11 +14,13 @@ pub struct LiaSolver {
 }
 
 ///|
+/// Create an empty integer linear-arithmetic solver.
 pub fn LiaSolver::new() -> LiaSolver {
   { constraints: [], vars: [], var_set: Map([]), }
 }
 
 ///|
+/// Add `sum(a_i * x_i) <= rhs`.
 pub fn LiaSolver::add_le(
   self : LiaSolver,
   terms : Array[(String, @bigint.BigInt)],
@@ -34,6 +36,7 @@ pub fn LiaSolver::add_le(
 }
 
 ///|
+/// Add `sum(a_i * x_i) < rhs` by tightening the integer right-hand side.
 pub fn LiaSolver::add_lt(
   self : LiaSolver,
   terms : Array[(String, @bigint.BigInt)],
@@ -43,6 +46,7 @@ pub fn LiaSolver::add_lt(
 }
 
 ///|
+/// Add equality `sum(a_i * x_i) == rhs`.
 pub fn LiaSolver::add_eq(
   self : LiaSolver,
   terms : Array[(String, @bigint.BigInt)],
@@ -126,6 +130,7 @@ fn LiaSolver::solve_bnb(
 }
 
 ///|
+/// Search for an integer solution, returning assignments or `None` when infeasible or bounds are exceeded.
 pub fn LiaSolver::check(self : LiaSolver) -> Map[String, @bigint.BigInt]? {
   self.solve_bnb([], 0, { val: 0, })
 }

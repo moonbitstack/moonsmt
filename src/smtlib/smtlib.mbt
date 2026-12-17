@@ -303,6 +303,7 @@ pub struct SmtContext {
 }
 
 ///|
+/// Create an empty context with logic `ALL` and no assertions.
 pub fn SmtContext::new() -> SmtContext {
   {
     pool: @ir.TermPool::new(),
@@ -318,11 +319,13 @@ pub fn SmtContext::new() -> SmtContext {
 }
 
 ///|
+/// Return the active SMT-LIB logic name.
 pub fn SmtContext::logic(self : SmtContext) -> String {
   self.logic
 }
 
 ///|
+/// Clear declarations, assertions, scopes, and the cached model.
 pub fn SmtContext::reset(self : SmtContext) -> Unit {
   self.vars.clear()
   self.funs.clear()
@@ -333,6 +336,7 @@ pub fn SmtContext::reset(self : SmtContext) -> Unit {
 }
 
 ///|
+/// Open an incremental scope that can be restored with `pop`.
 pub fn SmtContext::push(self : SmtContext) -> Unit {
   let keys : Array[String] = []
   for k, _ in self.vars {
@@ -345,6 +349,7 @@ pub fn SmtContext::push(self : SmtContext) -> Unit {
 }
 
 ///|
+/// Close `levels` incremental scopes, dropping scoped declarations and assertions.
 pub fn SmtContext::pop(self : SmtContext, levels~ : Int32 = 1) -> Unit {
   for _i = 0; _i < levels; _i = _i + 1 {
     guard self.scopes.pop() is Some(f) else { break }
@@ -369,6 +374,7 @@ pub fn SmtContext::pop(self : SmtContext, levels~ : Int32 = 1) -> Unit {
 }
 
 ///|
+/// Declare a constant of the given sort and return its pooled term.
 pub fn SmtContext::declare_const(
   self : SmtContext,
   name : String,
@@ -379,6 +385,7 @@ pub fn SmtContext::declare_const(
 }
 
 ///|
+/// Assert a pooled term in the current scope.
 pub fn SmtContext::assert_term(self : SmtContext, tid : @ir.TermId) -> Unit {
   self.assertions.push(tid)
 }

@@ -8,6 +8,7 @@ pub struct BvEncoder {
 }
 
 ///|
+/// Create an encoder bound to a CDCL solver, initializing its constant literals.
 pub fn BvEncoder::new(sat : @sat.CdclSolver) -> BvEncoder {
   let t = sat.new_var()
   let _ = sat.add_clause_dimacs([t])

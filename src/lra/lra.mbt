@@ -49,6 +49,7 @@ pub struct LraSolver {
 }
 
 ///|
+/// Create an empty rational linear-arithmetic solver.
 pub fn LraSolver::new() -> LraSolver {
   {
     var_ids: Map([]),

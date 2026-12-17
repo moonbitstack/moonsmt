@@ -1,4 +1,5 @@
 ///|
+/// Sort of a first-order term.
 #derive(Eq, Compare, Hash, @debug.Debug)
 pub(all) enum Sort {
   Bool
@@ -15,6 +16,7 @@ pub impl Show for Sort with fn output(self, logger) {
 }
 
 ///|
+/// Concrete value assigned to a variable by a `Model`.
 #derive(Eq)
 pub(all) enum Value {
   VBool(Bool)
@@ -38,6 +40,7 @@ pub impl Show for Value with fn output(self, logger) {
 }
 
 ///|
+/// Operator of an application term node.
 #derive(Eq, Compare, Hash, @debug.Debug)
 pub(all) enum Op {
   Not
@@ -85,9 +88,11 @@ pub(all) enum Op {
 }
 
 ///|
+/// Identifier of a term inside a `@ir.TermPool`.
 pub type TermId = Int32
 
 ///|
+/// Hash-consed term node stored in a `TermPool`.
 #derive(Eq)
 pub(all) enum TermNode {
   BoolLit(Bool)
@@ -110,6 +115,7 @@ pub struct TermPool {
 }
 
 ///|
+/// Create an empty hash-consed term pool.
 pub fn TermPool::new() -> TermPool {
   { nodes: @stlseq.Arena::new(), sorts: [], index: Map([]), }
 }
@@ -134,41 +140,49 @@ fn TermPool::intern(
 }
 
 ///|
+/// Return the node interned at `id`.
 pub fn TermPool::node(self : TermPool, id : TermId) -> TermNode {
   self.nodes.at({ index: id, })
 }
 
 ///|
+/// Return the number of distinct terms in the pool.
 pub fn TermPool::length(self : TermPool) -> Int32 {
   self.nodes.length()
 }
 
 ///|
+/// Return the sort of the term interned at `id`.
 pub fn TermPool::sort_of(self : TermPool, id : TermId) -> Sort {
   self.sorts[id]
 }
 
 ///|
+/// Intern a boolean literal.
 pub fn TermPool::bool_lit(self : TermPool, v : Bool) -> TermId {
   self.intern("b:\{v}", BoolLit(v), Bool)
 }
 
 ///|
+/// Intern an arbitrary-precision integer literal.
 pub fn TermPool::int_lit(self : TermPool, v : @bigint.BigInt) -> TermId {
   self.intern("i:\{v}", IntLit(v), Int)
 }
 
 ///|
+/// Intern an exact rational literal.
 pub fn TermPool::real_lit(self : TermPool, v : @moonnum.Fraction) -> TermId {
   self.intern("r:\{v}", RealLit(v), Real)
 }
 
 ///|
+/// Intern a string literal.
 pub fn TermPool::str_lit(self : TermPool, s : String) -> TermId {
   self.intern("s:\{s}", StrLit(s), Str)
 }
 
 ///|
+/// Intern a bit-vector literal masked to `width` bits.
 pub fn TermPool::bv_lit(self : TermPool, width : Int32, val : UInt64) -> TermId {
   let mask = if width >= 64 {
     0xFFFF_FFFF_FFFF_FFFFUL
@@ -180,11 +194,13 @@ pub fn TermPool::bv_lit(self : TermPool, width : Int32, val : UInt64) -> TermId 
 }
 
 ///|
+/// Intern a named variable of the given sort.
 pub fn TermPool::var_(self : TermPool, name : String, sort : Sort) -> TermId {
   self.intern("v:\{name}:\{sort}", Var(name~, sort~), sort)
 }
 
 ///|
+/// Intern an application of `op` to `args` with result sort `sort`.
 pub fn TermPool::app(
   self : TermPool,
   op : Op,
@@ -200,6 +216,7 @@ pub fn TermPool::app(
 }
 
 ///|
+/// Intern a conditional term, taking its sort from `then_br`.
 pub fn TermPool::ite(
   self : TermPool,
   cond : TermId,
@@ -215,6 +232,7 @@ pub fn TermPool::ite(
 }
 
 ///|
+/// Intern a predicate asserting that all `args` are pairwise distinct.
 pub fn TermPool::distinct(self : TermPool, args : Array[TermId]) -> TermId {
   let arg_key = args.map(a => "\{a}").join(",")
   self.intern("distinct:[\{arg_key}]", Distinct(args~), Bool)
@@ -228,11 +246,13 @@ pub(all) struct WorkBudget {
 }
 
 ///|
+/// Create a fresh step budget with `max_steps` units.
 pub fn WorkBudget::new(max_steps~ : Int32 = 100_000) -> WorkBudget {
   { max_steps, used: 0, }
 }
 
 ///|
+/// Charge `steps` units and return whether the budget stays within its limit.
 pub fn WorkBudget::consume(self : WorkBudget, steps~ : Int32 = 1) -> Bool {
   self.used = self.used + steps
   self.used <= self.max_steps
@@ -249,6 +269,7 @@ pub(all) struct SolverConfig {
 }
 
 ///|
+/// Default configuration: 100000 steps, seed 0, no random branching, phase saving enabled.
 pub fn SolverConfig::default() -> SolverConfig {
   {
     max_steps: 100_000,
@@ -259,6 +280,7 @@ pub fn SolverConfig::default() -> SolverConfig {
 }
 
 ///|
+/// Optional overrides for `SolverConfig`, merged with `@moonknob` conflict rules.
 pub(all) struct SolverConfigPatch {
   max_steps : Int32?
   seed : UInt64?
@@ -267,11 +289,13 @@ pub(all) struct SolverConfigPatch {
 }
 
 ///|
+/// Create a patch that overrides no field.
 pub fn SolverConfigPatch::empty() -> SolverConfigPatch {
   { max_steps: None, seed: None, random_branch_prob: None, phase_saving: None, }
 }
 
 ///|
+/// Combine this configuration with a patch using `@moonknob` conflict rules.
 pub fn SolverConfig::merge(
   self : SolverConfig,
   patch : SolverConfigPatch,
@@ -293,6 +317,7 @@ pub fn SolverConfig::merge(
 }
 
 ///|
+/// Create a fresh `WorkBudget` sized to `max_steps`.
 pub fn SolverConfig::budget(self : SolverConfig) -> WorkBudget {
   WorkBudget::new(max_steps=self.max_steps)
 }
@@ -304,16 +329,19 @@ pub(all) struct Model {
 }
 
 ///|
+/// Create an empty model.
 pub fn Model::new() -> Model {
   { values: Map([]), }
 }
 
 ///|
+/// Look up the value assigned to `name`.
 pub fn Model::get(self : Model, name : String) -> Value? {
   self.values.get(name)
 }
 
 ///|
+/// Result of a satisfiability check.
 #non_exhaustive
 pub(all) enum SolverResult {
   Sat(Model)
@@ -322,6 +350,7 @@ pub(all) enum SolverResult {
 }
 
 ///|
+/// Error raised while parsing, sorting, or validating SMT formulas.
 #non_exhaustive
 #derive(@debug.Debug)
 pub(all) suberror SmtError {
@@ -338,9 +367,14 @@ pub impl Show for SmtError with fn output(self, logger) {
 ///|
 /// IPASIR-UP style external theory propagator hook for CDCL SAT and CP-SAT integration.
 pub(open) trait TheoryPropagator {
+  /// Short identifier of the propagator.
   fn name(Self) -> String
+  /// Save propagator state for a new incremental scope.
   fn push(Self) -> Unit
+  /// Restore propagator state `count` scopes back.
   fn pop(Self, Int32) -> Unit
+  /// Return conflict clauses triggered by assigning literal `lit`, or `[]`.
   fn on_assign(Self, Int32) -> Array[Array[Int32]]
+  /// Return a final conflict clause when the assignment is inconsistent, or `None`.
   fn check_final(Self) -> Array[Array[Int32]]?
 }

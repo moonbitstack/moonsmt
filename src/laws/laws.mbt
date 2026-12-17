@@ -1,4 +1,5 @@
 ///|
+/// Map solver status flags to the SMT-LIB status code: `1` sat, `0` unsat, `2` unknown.
 #proof_pure
 pub fn status_code(is_sat : Bool, is_unsat : Bool) -> Int32 {
   if is_sat {
@@ -11,6 +12,7 @@ pub fn status_code(is_sat : Bool, is_unsat : Bool) -> Int32 {
 }
 
 ///|
+/// Return the scope depth after `pushes` and `pops` starting from `depth`.
 pub fn push_pop_depth(
   depth : Int32,
   pushes : Int32,
@@ -30,6 +32,7 @@ pub fn push_pop_depth(
 }
 
 ///|
+/// Return the unspent part of `limit` after `used` steps, clamped to zero.
 pub fn budget_remaining(
   limit : Int32,
   used : Int32,

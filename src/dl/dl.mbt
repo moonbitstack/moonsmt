@@ -24,6 +24,7 @@ pub struct DlSolver {
 }
 
 ///|
+/// Create an empty difference-logic solver.
 pub fn DlSolver::new() -> DlSolver {
   { constraints: [], var_ids: Map([]), var_names: [], }
 }

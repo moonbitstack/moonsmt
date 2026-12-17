@@ -3,26 +3,31 @@
 pub type Lit = Int32
 
 ///|
+/// Encode variable `v` as a positive internal literal.
 pub fn pos_lit(v : Int32) -> Lit {
   v * 2
 }
 
 ///|
+/// Encode variable `v` as a negative internal literal.
 pub fn neg_lit(v : Int32) -> Lit {
   v * 2 + 1
 }
 
 ///|
+/// Return the variable index encoded by `l`.
 pub fn lit_var(l : Lit) -> Int32 {
   l / 2
 }
 
 ///|
+/// Return `true` when `l` is a negative literal.
 pub fn lit_sign(l : Lit) -> Bool {
   l % 2 == 1
 }
 
 ///|
+/// Return the complement of literal `l`.
 pub fn lit_neg(l : Lit) -> Lit {
   l ^ 1
 }
@@ -38,6 +43,7 @@ pub fn lit_from_dimacs(d : Int32) -> Lit {
 }
 
 ///|
+/// Convert an internal literal back to signed DIMACS form.
 pub fn lit_to_dimacs(l : Lit) -> Int32 {
   let v = lit_var(l)
   if lit_sign(l) {
@@ -48,6 +54,7 @@ pub fn lit_to_dimacs(l : Lit) -> Int32 {
 }
 
 ///|
+/// Outcome of `CdclSolver::solve`.
 #derive(Eq, @debug.Debug)
 pub(all) enum SatResult {
   Sat(Array[Bool])
@@ -85,6 +92,7 @@ pub struct CdclSolver {
 }
 
 ///|
+/// Create a solver; optional flags select DRAT recording, deterministic seed, random branching probability, and phase saving.
 pub fn CdclSolver::new(
   record_drat~ : Bool = false,
   seed~ : UInt64 = 0UL,
@@ -114,6 +122,7 @@ pub fn CdclSolver::new(
 }
 
 ///|
+/// Create a solver from a `SolverConfig`, optionally recording DRAT clauses.
 pub fn CdclSolver::from_config(
   config : @ir.SolverConfig,
   record_drat~ : Bool = false,
@@ -127,6 +136,7 @@ pub fn CdclSolver::from_config(
 }
 
 ///|
+/// Allocate a fresh variable and return its DIMACS index.
 pub fn CdclSolver::new_var(self : CdclSolver) -> Int32 {
   self.num_vars = self.num_vars + 1
   let v = self.num_vars
@@ -141,6 +151,7 @@ pub fn CdclSolver::new_var(self : CdclSolver) -> Int32 {
 }
 
 ///|
+/// Grow the solver until variables `1..=n` exist.
 pub fn CdclSolver::ensure_vars(self : CdclSolver, n : Int32) -> Unit {
   while self.num_vars < n {
     let _ = self.new_var()
@@ -148,11 +159,13 @@ pub fn CdclSolver::ensure_vars(self : CdclSolver, n : Int32) -> Unit {
 }
 
 ///|
+/// Enter an incremental scope.
 pub fn CdclSolver::push(self : CdclSolver) -> Unit {
   self.scope_marks.push(self.clauses.length())
 }
 
 ///|
+/// Leave the most recent incremental scope and drop its clauses and variables.
 pub fn CdclSolver::pop(self : CdclSolver) -> Unit {
   guard self.scope_marks.pop() is Some(mark) else { return }
   self.cancel_until(0)
@@ -578,6 +591,7 @@ pub fn CdclSolver::solve(
 }
 
 ///|
+/// Return the recorded DRAT trace, one clause per step.
 pub fn CdclSolver::drat_clauses(self : CdclSolver) -> Array[Array[Int32]] {
   self.drat_log
 }
