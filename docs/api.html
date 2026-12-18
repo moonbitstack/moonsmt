@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference · moonsmt</title>
 <meta name="description" content="Complete API reference for moonsmt: every public type, function, method, trait and re-export across all packages, generated from the interface files and source documentation.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M80 31C74 14 52 8 35 16 16 25 10 45 24 56c15 12 43 1 54 16 11 15-2 32-23 33-20 1-38-9-41-27' fill='none' stroke='%23b62b20' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 52l17 19 30-35' fill='none' stroke='%23c99755' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M82 24C66 10 38 10 22 28 4 48 10 82 34 96c24 14 54 4 68-20' fill='none' stroke='%23b02a1e' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M44 56l16 20 48-58' fill='none' stroke='%23c08a3e' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Special+Elite&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="./" aria-label="moonsmt home">
-      <img class="brand-logo" src="assets/logo.svg" alt="" width="35" height="35">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36">
       <span class="brand-text">
         <span class="brand-name">moonsmt<span class="brand-dot">.</span></span>
         <span class="brand-sub" data-zh="MoonBit 形式化推理">Formal reasoning for MoonBit</span>
@@ -27,7 +27,7 @@
     <nav class="tabs" aria-label="Primary">
       <a href="./" data-zh="首页">Home</a>
       <a href="guide.html" data-zh="指南">Guide</a>
-      <a href="api.html" aria-current="page" data-zh="API">API</a>
+      <a href="api.html" data-zh="API" aria-current="page">API</a>
       <a href="demo.html" data-zh="演示">Demo</a>
     </nav>
     <div class="tools">
@@ -59,6 +59,7 @@
       </a>
     </div>
   </div>
+  <div class="head-track" aria-hidden="true"><span class="head-progress" data-read-progress></span></div>
 </header>
 
 <main class="wrap">
@@ -908,23 +909,40 @@ Used by <code>ModelValidator</code> as the zero-false-answer gate before returni
 </main>
 
 <footer class="site-foot">
-  <div class="foot-in">
-    <div class="seal" aria-hidden="true"><span>MODEL</span><span>CHECKED</span><span>moonsmt</span></div>
-    <div class="foot-copy">
-      <p class="foot-line"><strong>moonsmt</strong> — <span class="lang-en">deterministic SAT, SMT and proof checking for MoonBit.</span><span class="lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验。</span></p>
-      <p class="foot-meta">Apache-2.0 · MoonBitStack</p>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
-        <a href="./" data-zh="首页">Home</a>
-        <a href="guide.html" data-zh="指南">Guide</a>
-        <a href="api.html" data-zh="API">API</a>
-        <a href="demo.html" data-zh="演示">Demo</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
-      </nav>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-mark" href="./" aria-label="moonsmt home">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span>moonsmt<span class="brand-dot">.</span></span>
+      </a>
+      <p class="foot-line lang-en">Deterministic SAT, SMT and proof checking for MoonBit. Every satisfying answer carries a witness it can re-check.</p>
+      <p class="foot-line lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验；每个可满足答案都带着可复核的见证。</p>
+    </div>
+    <nav class="foot-col" aria-label="Site index">
+      <span class="foot-head" data-zh="目录">Index</span>
+      <a href="./" data-zh="首页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="demo.html" data-zh="演示">Proof desk</a>
+    </nav>
+    <nav class="foot-col" aria-label="Repository">
+      <span class="foot-head" data-zh="仓库">Repository</span>
+      <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
+      <a href="https://github.com/moonbitstack/moonsmt/blob/master/LICENSE">Apache-2.0</a>
+    </nav>
+    <div class="foot-col foot-colophon">
+      <span class="foot-head" data-zh="版权页">Colophon</span>
+      <p class="foot-meta">MoonBitStack · Formal methods</p>
+      <p class="foot-set lang-en">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on ruled paper.</p>
+      <p class="foot-set lang-zh" lang="zh-CN">以 Newsreader、JetBrains Mono、Special Elite 与 Caveat 排印；朱砂印于横线稿纸。</p>
     </div>
   </div>
-  <div class="foot-rule" aria-hidden="true"></div>
-  <p class="colophon">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on lined paper.</p>
+  <div class="foot-giant" aria-hidden="true">moonsmt.</div>
+  <div class="foot-base">
+    <p class="colophon">MoonBitStack · moonsmt · Apache-2.0</p>
+    <p class="colophon foot-qed"><span aria-hidden="true">∎</span> <span data-zh="卷终">End of folio</span></p>
+  </div>
 </footer>
 
 <script type="module" src="assets/site.js"></script>

@@ -175,6 +175,16 @@ const renderReport = (container, report) => {
       "编译自 src/examples/browser",
     );
   }
+
+  const elapsedEl = $("[data-elapsed]", container);
+  if (elapsedEl) {
+    if (typeof report.ms === "number") {
+      const ms = report.ms < 1 ? report.ms.toFixed(2) : report.ms.toFixed(1);
+      elapsedEl.textContent = t(`${ms} ms`, `${ms} 毫秒`);
+    } else {
+      elapsedEl.textContent = "—";
+    }
+  }
 };
 
 const renderEngineOffline = (container) => {
@@ -215,6 +225,7 @@ const renderEngineOffline = (container) => {
 
 const wireDesk = (container) => {
   const scriptEl = $("[data-script]", container);
+  const gutter = $("[data-script-gutter]", container);
   const tabs = $$("[data-sample]", container);
   const reset = $("[data-reset]", container);
   const runButtons = $$("[data-run]", container);
@@ -224,15 +235,27 @@ const wireDesk = (container) => {
   let reportCount = 0;
   let busy = false;
 
+  /* The gutter mirrors line numbers and scroll offset of the script. */
+  const paintGutter = () => {
+    if (!gutter || !scriptEl) return;
+    const lines = scriptEl.value.split("\n").length;
+    const numbers = [];
+    for (let index = 1; index <= lines; index += 1) numbers.push(index);
+    gutter.textContent = numbers.join("\n");
+    gutter.scrollTop = scriptEl.scrollTop;
+  };
+
   const setRunState = (text) => {
     $$("[data-run-state]", container).forEach((el) => {
       el.textContent = text;
     });
   };
   const markTab = (key) => {
-    tabs.forEach((tab) =>
-      tab.classList.toggle("is-on", tab.dataset.sample === key),
-    );
+    tabs.forEach((tab) => {
+      const on = tab.dataset.sample === key;
+      tab.classList.toggle("is-on", on);
+      tab.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   };
   const setBusy = (next) => {
     busy = next;
@@ -250,8 +273,11 @@ const wireDesk = (container) => {
     setRunState(t("grading…", "批阅中…"));
     try {
       const engine = await loadEngine();
+      const started = performance.now();
       const raw = engine.solve_smt2(scriptEl.value);
+      const elapsed = performance.now() - started;
       const report = JSON.parse(raw);
+      report.ms = elapsed;
       if (seq !== runSeq) return;
       reportCount += 1;
       const no = $("[data-report-no]", container);
@@ -275,6 +301,7 @@ const wireDesk = (container) => {
     const sample = SAMPLES[key];
     if (!sample || !scriptEl) return;
     scriptEl.value = sample.script;
+    paintGutter();
     markTab(key);
     if (shouldRun) runNow();
   };
@@ -292,6 +319,7 @@ const wireDesk = (container) => {
     if (!scriptEl.value.trim()) {
       scriptEl.value = (SAMPLES[defaultKey] || SAMPLES.lia).script;
     }
+    paintGutter();
     scriptEl.addEventListener("input", () => {
       if (tabs.length) {
         const match = tabs.find(
@@ -299,9 +327,17 @@ const wireDesk = (container) => {
         );
         markTab(match ? match.dataset.sample : "");
       }
+      paintGutter();
       window.clearTimeout(debounce);
       debounce = window.setTimeout(runNow, 380);
     });
+    scriptEl.addEventListener(
+      "scroll",
+      () => {
+        if (gutter) gutter.scrollTop = scriptEl.scrollTop;
+      },
+      { passive: true },
+    );
     scriptEl.addEventListener("keydown", (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
         event.preventDefault();

@@ -3,12 +3,30 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 /* Page scroll indicator keeps its width; a red pencil thumb appears once the
-   reader leaves the top of the sheet. */
+   reader leaves the top of the sheet. The same pass drives the reading
+   progress hairline in the masthead and its compressed sticky state. */
 const root = document.documentElement;
-const markTop = () => root.classList.toggle("at-top", window.scrollY < 8);
-window.addEventListener("scroll", markTop, { passive: true });
-window.addEventListener("resize", markTop, { passive: true });
-markTop();
+const head = $(".site-head");
+const progress = $("[data-read-progress]");
+let scrollQueued = false;
+const paintScroll = () => {
+  scrollQueued = false;
+  root.classList.toggle("at-top", window.scrollY < 8);
+  if (head) head.classList.toggle("is-stuck", window.scrollY > 14);
+  if (progress) {
+    const span = root.scrollHeight - window.innerHeight;
+    const ratio = span > 0 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0;
+    progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+};
+const queueScroll = () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  window.requestAnimationFrame(paintScroll);
+};
+window.addEventListener("scroll", queueScroll, { passive: true });
+window.addEventListener("resize", queueScroll, { passive: true });
+paintScroll();
 
 /* Theme drawer: four modes and a filterable IANA time-zone ledger. */
 const lamp = $(".lamp");
@@ -225,6 +243,72 @@ if (tocLinks.length) {
       setCurrent(link.getAttribute("href").slice(1));
     });
   });
+}
+
+/* Sections fade up once as they enter the sheet. Without motion or an
+   observer every block is simply visible from the start. */
+const revealEls = $$("[data-reveal]");
+if (revealEls.length) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+  } else {
+    root.classList.add("reveal-ready");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -7% 0px", threshold: 0.06 },
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
+}
+
+/* Stage-by-stage trace of one script: tabs switch the displayed sheet. */
+const trace = $("[data-trace]");
+if (trace) {
+  const traceTabs = $$("[data-trace-tab]", trace);
+  const tracePanels = new Map(
+    $$("[data-trace-panel]", trace).map((panel) => [panel.dataset.tracePanel, panel]),
+  );
+  const showStage = (id, moveFocus = false) => {
+    traceTabs.forEach((tab) => {
+      const on = tab.dataset.traceTab === id;
+      tab.classList.toggle("is-on", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) tab.focus();
+    });
+    tracePanels.forEach((panel, key) => {
+      if (key === id) {
+        panel.hidden = false;
+        panel.classList.remove("is-enter");
+        void panel.offsetWidth;
+        panel.classList.add("is-enter");
+      } else {
+        panel.hidden = true;
+      }
+    });
+  };
+  traceTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showStage(tab.dataset.traceTab));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = (index + 1) % traceTabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + traceTabs.length) % traceTabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = traceTabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      showStage(traceTabs[next].dataset.traceTab, true);
+    });
+  });
+  const opening = traceTabs.find((tab) => tab.classList.contains("is-on")) || traceTabs[0];
+  if (opening) showStage(opening.dataset.traceTab);
 }
 
 /* Non-interactive sheets are not selectable and images do not ghost-drag. */

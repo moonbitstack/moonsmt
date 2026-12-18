@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonsmt — SAT, SMT and proof checking for MoonBit</title>
 <meta name="description" content="moonsmt is a pure deterministic CDCL SAT, DPLL(T) SMT and independent proof-checking engine for MoonBit. Read SMT-LIB v2.6, solve constraints, validate models, and check DRAT and Farkas certificates.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M80 31C74 14 52 8 35 16 16 25 10 45 24 56c15 12 43 1 54 16 11 15-2 32-23 33-20 1-38-9-41-27' fill='none' stroke='%23b62b20' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M65 52l17 19 30-35' fill='none' stroke='%23c99755' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M82 24C66 10 38 10 22 28 4 48 10 82 34 96c24 14 54 4 68-20' fill='none' stroke='%23b02a1e' stroke-width='13' stroke-linecap='round'/%3E%3Cpath d='M44 56l16 20 48-58' fill='none' stroke='%23c08a3e' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Special+Elite&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="./" aria-label="moonsmt home">
-      <img class="brand-logo" src="assets/logo.svg" alt="" width="35" height="35">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="36" height="36">
       <span class="brand-text">
         <span class="brand-name">moonsmt<span class="brand-dot">.</span></span>
         <span class="brand-sub" data-zh="MoonBit 形式化推理">Formal reasoning for MoonBit</span>
@@ -59,35 +59,62 @@
       </a>
     </div>
   </div>
+  <div class="head-track" aria-hidden="true"><span class="head-progress" data-read-progress></span></div>
 </header>
 
-<main>
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="kicker hero-kicker">MoonBitStack · Formal methods · SMT</p>
-      <h1 id="hero-title" class="lang-en">Satisfiable,<br><span class="ink-red">with a proof</span> attached.</h1>
-      <h1 class="lang-zh" lang="zh-CN">可满足，<br><span class="ink-red">必附证明</span>。</h1>
-      <div class="lang-en">
-        <p class="hero-lede"><strong>moonsmt</strong> is a pure deterministic SAT, SMT and proof-checking engine for MoonBit. It reads SMT-LIB v2.6 scripts, decides Boolean and theory constraints with CDCL and DPLL(T), re-checks every satisfying model on the original formula, and verifies model, DRAT and Farkas certificates.</p>
+<main class="home">
+  <section class="hero-zone" aria-labelledby="hero-title">
+    <svg class="hero-watermark" viewBox="0 0 240 240" aria-hidden="true">
+      <path d="M164 48C132 20 76 20 44 56 8 96 20 164 68 192c48 28 108 8 136-40" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+      <path d="M88 112l32 40 96-116" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="wrap">
+      <div class="hero-dateline" aria-hidden="true">
+        <span>Folio I · The Proof Sheet</span>
+        <span class="dateline-mid">An examination in automatic reasoning</span>
+        <span>MoonBitStack · Formal methods</span>
       </div>
-      <div class="lang-zh" lang="zh-CN">
-        <p class="hero-lede"><strong>moonsmt</strong> 是面向 MoonBit 的纯确定性 SAT、SMT 与证明核验引擎。它读取 SMT-LIB v2.6 脚本，以 CDCL 与 DPLL(T) 判定布尔与多理论约束，在原始公式上逐节点复核每一个可满足模型，并独立核验模型、DRAT 与 Farkas 证书。</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="demo.html" data-zh="进入批阅台">Open the proof desk</a>
-        <a class="btn btn-ink" href="guide.html" data-zh="阅读指南">Read the guide</a>
-      </div>
-      <p class="hero-marginalia" data-zh="每个 sat 都有见证；每个 unsat 都能附上可核验的反驳。">Every sat carries a witness; every unsat can carry a checkable refutation.</p>
-    </div>
 
-    <article class="paper-card folded desk-mini" data-solver data-desk="mini" data-default-sample="lia" aria-label="Live SMT-LIB grader">
-      <div class="card-head">
-        <span class="card-title">Exhibit A · live grader</span>
-        <span class="card-meta mono">SMT-LIB v2.6</span>
-      </div>
-      <div class="mini-body">
-        <div class="mini-prompt"><span data-zh="约束脚本">script</span><span data-run-state>ready</span></div>
-        <textarea class="script" data-script spellcheck="false" autocomplete="off" autocapitalize="off" rows="9" aria-label="SMT-LIB v2.6 script">(set-logic QF_LIA)
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker">SMT-LIB v2.6 · CDCL · DPLL(T) · Proof checking</p>
+          <h1 id="hero-title" class="lang-en">Satisfiable,<br><span class="hero-mark"><span class="ink-red">with a proof</span><svg class="ink-swash" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C64 4 150 15 232 8 C266 5 296 6 316 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><br>attached.</h1>
+          <h1 class="lang-zh" lang="zh-CN">可满足，<br><span class="hero-mark"><span class="ink-red">必附证明</span><svg class="ink-swash" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C64 4 150 15 232 8 C266 5 296 6 316 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>。</h1>
+          <div class="lang-en">
+            <p class="hero-lede"><strong>moonsmt</strong> is a deterministic SAT, SMT and proof-checking engine for MoonBit. It reads SMT-LIB v2.6 scripts, decides Boolean and theory constraints with CDCL and DPLL(T), re-checks every satisfying model on the original assertions, and verifies model, DRAT and Farkas certificates.</p>
+          </div>
+          <div class="lang-zh" lang="zh-CN">
+            <p class="hero-lede"><strong>moonsmt</strong> 是面向 MoonBit 的确定性 SAT、SMT 与证明核验引擎。它读取 SMT-LIB v2.6 脚本，以 CDCL 与 DPLL(T) 判定布尔与多理论约束，在原始断言上复核每个可满足模型，并独立核验模型、DRAT 与 Farkas 证书。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="demo.html"><span data-zh="进入批阅台">Open the proof desk</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ink" href="guide.html"><span data-zh="阅读指南">Read the guide</span></a>
+          </div>
+          <ul class="hero-specs" aria-label="Engine facts">
+            <li><span class="hs-k">Reads</span><span class="hs-v">SMT-LIB v2.6 · DIMACS</span></li>
+            <li><span class="hs-k">Gate</span><span class="hs-v">ModelValidator</span></li>
+            <li><span class="hs-k">Targets</span><span class="hs-v">wasm · wasm-gc · js · native</span></li>
+          </ul>
+          <p class="hero-marginalia" data-zh="每个 sat 都有见证；每个 unsat 都能附上可核验的反驳。">Every sat carries a witness; every unsat can carry a checkable refutation.</p>
+        </div>
+
+        <article class="paper-card folded desk-mini script-card" data-solver data-desk="mini" data-default-sample="lia" aria-label="Live SMT-LIB grader">
+          <div class="card-head">
+            <span class="card-title">Exhibit A · Live grader</span>
+            <span class="card-meta mono">SMT-LIB v2.6 · report <b data-report-no>001</b></span>
+          </div>
+          <div class="mini-body">
+            <div class="mini-prompt"><span data-zh="脚本">Script</span><span class="run-state"><i aria-hidden="true"></i><span data-run-state>ready</span></span></div>
+            <div class="script-wrap">
+              <pre class="script-gutter" data-script-gutter aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre>
+              <textarea class="script" data-script spellcheck="false" autocomplete="off" autocapitalize="off" rows="8" aria-label="SMT-LIB v2.6 script">(set-logic QF_LIA)
 (declare-const x Int)
 (declare-const y Int)
 (assert (>= x 2))
@@ -95,134 +122,233 @@
 (assert (<= (+ x y) 5))
 (check-sat)
 (get-model)</textarea>
-        <div class="mini-foot">
-          <div class="sample-pills" role="group" aria-label="Sample scripts">
-            <button class="sample-pill" type="button" data-sample="lia">LIA</button>
-            <button class="sample-pill" type="button" data-sample="lra">LRA</button>
-            <button class="sample-pill" type="button" data-sample="uf">UF</button>
-            <button class="sample-pill" type="button" data-sample="bv">BV</button>
-            <button class="sample-pill" type="button" data-sample="str">STR</button>
+            </div>
+            <div class="mini-foot">
+              <div class="sample-pills" role="group" aria-label="Sample scripts">
+                <button class="sample-pill is-on" type="button" data-sample="lia" aria-pressed="true">LIA</button>
+                <button class="sample-pill" type="button" data-sample="lra" aria-pressed="false">LRA</button>
+                <button class="sample-pill" type="button" data-sample="uf" aria-pressed="false">UF</button>
+                <button class="sample-pill" type="button" data-sample="bv" aria-pressed="false">BV</button>
+                <button class="sample-pill" type="button" data-sample="str" aria-pressed="false">STR</button>
+              </div>
+              <button class="btn btn-solid run-btn" type="button" data-run><span data-zh="批阅">Grade</span></button>
+            </div>
+            <div class="mini-report">
+              <div class="hero-stamp-wrap"><span class="stamp-verdict is-idle" data-verdict><span data-verdict-text>WAITING</span><small data-verdict-sub>no verdict</small></span></div>
+              <div class="mini-output">
+                <div class="verdict-line"><span data-verdict-note>Awaiting a script.</span></div>
+                <div class="verdict-meta"><span class="logic-chip">logic <b data-logic>ALL</b></span><span class="logic-chip">graded <b data-elapsed>—</b></span></div>
+                <pre data-outputs>—</pre>
+              </div>
+            </div>
           </div>
-          <button class="btn btn-solid" type="button" data-run data-zh="批阅">Grade</button>
-        </div>
-        <div class="mini-report">
-          <div class="hero-stamp-wrap"><span class="stamp-verdict is-idle" data-verdict><span data-verdict-text>WAITING</span><small data-verdict-sub>no verdict</small></span></div>
-          <div class="mini-output">
-            <div class="verdict-line"><span data-verdict-note>Awaiting a script.</span> · <span data-logic>ALL</span></div>
-            <pre data-outputs>—</pre>
-          </div>
-        </div>
+        </article>
       </div>
-    </article>
+    </div>
   </section>
 
   <section class="folio wrap" data-folio="01" id="dossier">
-    <p class="kicker" data-zh="案卷摘要">The docket</p>
-    <h2 class="lang-en">One engine, four kinds of <em>certainty</em>.</h2>
-    <h2 class="lang-zh" lang="zh-CN">一个引擎，四种<em>确定性</em>。</h2>
-    <p class="lede lang-en">Every answer is drawn with the same red ink: a parsed script, an honest verdict, a witnessed model, and a certificate that can be checked without trusting the solver.</p>
-    <p class="lede lang-zh" lang="zh-CN">每个答案都以同一支红笔写成：解析后的脚本、诚实的判定、带见证的模型，以及无需信任求解器即可复核的证书。</p>
-    <div class="docket">
-      <div class="docket-item">
+    <header class="sec-head split" data-reveal>
+      <div class="sec-title">
+        <p class="kicker" data-zh="案卷摘要">The docket</p>
+        <h2 class="lang-en">One engine, four kinds of <em>certainty</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">一个引擎，四种<em>确定性</em>。</h2>
+      </div>
+      <div class="sec-deck">
+        <p class="lede lang-en">Every answer leaves the desk in the same red ink: a parsed script, an honest verdict, a witnessed model, and a certificate that can be checked without trusting the solver.</p>
+        <p class="lede lang-zh" lang="zh-CN">每个答案都以同一支红笔离桌：解析后的脚本、诚实的判定、带见证的模型，以及无需信任求解器即可复核的证书。</p>
+      </div>
+    </header>
+    <div class="docket" data-reveal style="--d:.06s">
+      <article class="docket-item">
+        <span class="d-index" aria-hidden="true">I</span>
         <span class="d-label">Input</span>
         <span class="d-value">SMT-LIB v2.6</span>
         <span class="d-note" data-zh="并行 let、define-fun、push/pop、get-model 与 DIMACS 均由库内前端解析。">Parallel let, define-fun, push/pop, get-model and DIMACS parsed by the library's own front end.</span>
-      </div>
-      <div class="docket-item">
+      </article>
+      <article class="docket-item">
+        <span class="d-index" aria-hidden="true">II</span>
         <span class="d-label">Verdict</span>
         <span class="d-value">sat · unsat · unknown</span>
         <span class="d-note" data-zh="三种诚实的结果；预算耗尽时 unknown 会写明原因。">Three honest outcomes; unknown names its reason when the work budget runs out.</span>
-      </div>
-      <div class="docket-item">
+      </article>
+      <article class="docket-item">
+        <span class="d-index" aria-hidden="true">III</span>
         <span class="d-label">Gate</span>
         <span class="d-value">ModelValidator</span>
         <span class="d-note" data-zh="每个 sat 赋值在返回前都会在原始断言上重新求值核验。">Every sat assignment is re-evaluated on the original assertions before the model leaves the solver.</span>
-      </div>
-      <div class="docket-item">
+      </article>
+      <article class="docket-item">
+        <span class="d-index" aria-hidden="true">IV</span>
         <span class="d-label">Proof</span>
         <span class="d-value">DRAT · Farkas</span>
         <span class="d-note" data-zh="独立核验空子句迹、非负线性组合与模型赋值。">Independent checks for empty-clause traces, non-negative linear combinations and model assignments.</span>
-      </div>
+      </article>
     </div>
   </section>
 
   <section class="folio wrap" data-folio="02" id="grading">
-    <p class="kicker" data-zh="批阅流程">How a case is graded</p>
-    <h2 class="lang-en">From a sheet of text to a <em>signed</em> verdict.</h2>
-    <h2 class="lang-zh" lang="zh-CN">从一纸公式到一枚<em>落章</em>的判定。</h2>
-    <div class="steps">
-      <div class="step">
-        <span class="step-no">01 · TRANSCRIBE</span>
-        <h3 class="lang-en">Parse or assemble</h3>
-        <h3 class="lang-zh" lang="zh-CN">抄录或直接构造</h3>
-        <p class="lang-en">Feed an SMT-LIB v2.6 script to <code>SmtContext::eval_script</code>, or intern terms directly in a hash-consed <code>TermPool</code> with Bool, Int, Real, BitVec, String and uninterpreted sorts.</p>
-        <p class="lang-zh" lang="zh-CN">把 SMT-LIB v2.6 脚本交给 <code>SmtContext::eval_script</code>，或在哈希驻留的 <code>TermPool</code> 中直接构造 Bool、Int、Real、BitVec、String 与未解释排序的项。</p>
-        <span class="step-mark">checked: sorts &amp; scopes</span>
+    <header class="sec-head" data-reveal>
+      <p class="kicker" data-zh="批阅流程">How a case is graded</p>
+      <h2 class="lang-en">From a sheet of text to a <em>signed</em> verdict.</h2>
+      <h2 class="lang-zh" lang="zh-CN">从一纸公式到一枚<em>落章</em>的判定。</h2>
+      <p class="lede lang-en">Follow one SMT-LIB script through four desks. Pick a stage to see what the engine keeps on paper at that point.</p>
+      <p class="lede lang-zh" lang="zh-CN">跟随一份 SMT-LIB 脚本走完四道工序；选择阶段，看看引擎在那一刻留下了什么底稿。</p>
+    </header>
+
+    <div class="trace" data-trace data-reveal style="--d:.06s">
+      <div class="trace-tabs" role="tablist" aria-label="Stages of a verdict">
+        <button class="trace-tab is-on" type="button" role="tab" id="trace-tab-01" aria-controls="trace-panel-01" aria-selected="true" tabindex="0" data-trace-tab="01">
+          <span class="trace-no">01</span>
+          <span class="trace-kicker" data-zh="抄录">Transcribe</span>
+          <span class="trace-title" data-zh="解析或直接构造">Parse or assemble</span>
+          <span class="trace-mark" data-zh="核查：排序与作用域">sorts &amp; scopes</span>
+        </button>
+        <button class="trace-tab" type="button" role="tab" id="trace-tab-02" aria-controls="trace-panel-02" aria-selected="false" tabindex="-1" data-trace-tab="02">
+          <span class="trace-no">02</span>
+          <span class="trace-kicker" data-zh="裁决">Decide</span>
+          <span class="trace-title" data-zh="多理论协同判定">Decide with theory</span>
+          <span class="trace-mark" data-zh="核查：子句与引理">clauses &amp; lemmas</span>
+        </button>
+        <button class="trace-tab" type="button" role="tab" id="trace-tab-03" aria-controls="trace-panel-03" aria-selected="false" tabindex="-1" data-trace-tab="03">
+          <span class="trace-no">03</span>
+          <span class="trace-kicker" data-zh="复核">Validate</span>
+          <span class="trace-title" data-zh="在原始断言上复核">Re-check every model</span>
+          <span class="trace-mark" data-zh="核查：模型对公式">model vs. formula</span>
+        </button>
+        <button class="trace-tab" type="button" role="tab" id="trace-tab-04" aria-controls="trace-panel-04" aria-selected="false" tabindex="-1" data-trace-tab="04">
+          <span class="trace-no">04</span>
+          <span class="trace-kicker" data-zh="封存">Certify</span>
+          <span class="trace-title" data-zh="留下可核验记录">Carry the proof</span>
+          <span class="trace-mark" data-zh="核查：证书字节">certificate bytes</span>
+        </button>
       </div>
-      <div class="step">
-        <span class="step-no">02 · HEAR ARGUMENTS</span>
-        <h3 class="lang-en">Decide with theory</h3>
-        <h3 class="lang-zh" lang="zh-CN">多理论协同判定</h3>
-        <p class="lang-en">CDCL with two watched literals, 1-UIP learning and phase saving feeds DPLL(T): EUF congruence, difference logic, exact rational simplex, branch-and-bound integers, bit-blasting and string constraints.</p>
-        <p class="lang-zh" lang="zh-CN">双监视文字、1-UIP 学习与相位保存的 CDCL 驱动 DPLL(T)：EUF 同余闭包、差分逻辑、精确有理数单纯形、分支定界整数、位爆破与字符串约束。</p>
-        <span class="step-mark">checked: clauses &amp; lemmas</span>
-      </div>
-      <div class="step">
-        <span class="step-no">03 · WEIGH WITNESS</span>
-        <h3 class="lang-en">Re-check every model</h3>
-        <h3 class="lang-zh" lang="zh-CN">复核每个模型</h3>
-        <p class="lang-en">Before <code>sat</code> is returned, <code>ModelValidator</code> walks the unsimplified term DAG and evaluates every original assertion. One false leaf blocks the stamp.</p>
-        <p class="lang-zh" lang="zh-CN">返回 <code>sat</code> 之前，<code>ModelValidator</code> 会遍历未化简的项 DAG 并对每条原始断言求值；任何一片假叶都会拦下印章。</p>
-        <span class="step-mark">checked: model vs. formula</span>
-      </div>
-      <div class="step">
-        <span class="step-no">04 · SEAL RECORD</span>
-        <h3 class="lang-en">Carry the proof</h3>
-        <h3 class="lang-zh" lang="zh-CN">封存可核验记录</h3>
-        <p class="lang-en">Record DRAT clauses on demand, verify an empty-clause refutation, check Farkas multipliers exactly, or plug a <code>TheoryPropagator</code> into the search to block bad assignments.</p>
-        <p class="lang-zh" lang="zh-CN">按需记录 DRAT 子句、核验空子句反驳、精确校验 Farkas 乘子，或把 <code>TheoryPropagator</code> 接入搜索以阻断错误赋值。</p>
-        <span class="step-mark">checked: certificate bytes</span>
+
+      <div class="trace-sheets">
+        <article class="trace-sheet paper-card" id="trace-panel-01" role="tabpanel" aria-labelledby="trace-tab-01" data-trace-panel="01">
+          <div class="sheet-head"><span class="sheet-tag">Stage 01 / 04</span><span class="sheet-title" data-zh="抄录 · 桌上的脚本">Transcribe · the script on the desk</span></div>
+          <div class="sheet-body">
+            <div class="sheet-art">
+              <pre class="sheet-code" aria-label="SMT-LIB script under examination"><code>(set-logic QF_LIA)
+(declare-const x Int)
+(declare-const y Int)
+(assert (&gt;= x 2))
+(assert (&gt;= y 1))
+(assert (&lt;= (+ x y) 5))
+(check-sat)
+(get-model)</code></pre>
+            </div>
+            <div class="sheet-note">
+              <span class="sheet-note-label" data-zh="页边批注">Margin note</span>
+              <p class="lang-en">Feed a script to <code>SmtContext::eval_script</code>, or intern terms directly in a hash-consed <code>TermPool</code> across Bool, Int, Real, BitVec, String and uninterpreted sorts.</p>
+              <p class="lang-zh" lang="zh-CN">把脚本交给 <code>SmtContext::eval_script</code>，或在哈希驻留的 <code>TermPool</code> 中直接构造 Bool、Int、Real、BitVec、String 与未解释排序的项。</p>
+              <p class="note hand-note" data-zh="核查：排序、元数与作用域深度。">Checked: sorts, arity and scope depth.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="trace-sheet paper-card" id="trace-panel-02" role="tabpanel" aria-labelledby="trace-tab-02" data-trace-panel="02" hidden>
+          <div class="sheet-head"><span class="sheet-tag">Stage 02 / 04</span><span class="sheet-title" data-zh="裁决 · 判定被算出来">Decide · the verdict is computed</span></div>
+          <div class="sheet-body">
+            <div class="sheet-art">
+              <div class="answer-sheet" aria-label="Command transcript for the script">
+                <div class="answer-row"><span class="a-cmd">(check-sat)</span><span class="a-out">sat</span></div>
+                <div class="answer-row"><span class="a-cmd">(get-model)</span><span class="a-out">((x 2) (y 1) )</span></div>
+                <div class="answer-sign"><span>QF_LIA</span><span data-zh="确定性预算内求得见证">witness found inside the deterministic budget</span></div>
+              </div>
+            </div>
+            <div class="sheet-note">
+              <span class="sheet-note-label" data-zh="页边批注">Margin note</span>
+              <p class="lang-en">CDCL with two watched literals, 1-UIP learning and phase saving drives DPLL(T): EUF congruence, difference logic, exact rational simplex, integer branch-and-bound, bit-blasting and string constraints.</p>
+              <p class="lang-zh" lang="zh-CN">双监视文字、1-UIP 学习与相位保存的 CDCL 驱动 DPLL(T)：EUF 同余闭包、差分逻辑、精确有理数单纯形、整数分支定界、位爆破与字符串约束。</p>
+              <p class="note hand-note" data-zh="核查：子句、引理与确定性预算。">Checked: clauses, lemmas and the deterministic budget.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="trace-sheet paper-card" id="trace-panel-03" role="tabpanel" aria-labelledby="trace-tab-03" data-trace-panel="03" hidden>
+          <div class="sheet-head"><span class="sheet-tag">Stage 03 / 04</span><span class="sheet-title" data-zh="复核 · 回到原始断言">Validate · re-check on the original assertions</span></div>
+          <div class="sheet-body">
+            <div class="sheet-art">
+              <div class="check-sheet" aria-label="ModelValidator evaluation of the witness">
+                <div class="check-row"><span class="c-idx">A1</span><code>(&gt;= x 2)</code><span class="c-eval">x = 2</span><span class="c-tick" aria-hidden="true">✓</span></div>
+                <div class="check-row"><span class="c-idx">A2</span><code>(&gt;= y 1)</code><span class="c-eval">y = 1</span><span class="c-tick" aria-hidden="true">✓</span></div>
+                <div class="check-row"><span class="c-idx">A3</span><code>(&lt;= (+ x y) 5)</code><span class="c-eval">3 ≤ 5</span><span class="c-tick" aria-hidden="true">✓</span></div>
+                <div class="check-verdict"><span class="cv-label">ModelValidator</span><span data-zh="三条断言全部成立，才落章 sat">all 3 assertions hold before sat is stamped</span></div>
+              </div>
+            </div>
+            <div class="sheet-note">
+              <span class="sheet-note-label" data-zh="页边批注">Margin note</span>
+              <p class="lang-en">Before <code>sat</code> is returned, <code>ModelValidator</code> walks the unsimplified term DAG and evaluates every original assertion. One false leaf blocks the stamp.</p>
+              <p class="lang-zh" lang="zh-CN">返回 <code>sat</code> 之前，<code>ModelValidator</code> 会遍历未化简的项 DAG 并对每条原始断言求值；任何一片假叶都会拦下印章。</p>
+              <p class="note hand-note" data-zh="核查：模型对公式，而非对化简后的影子。">Checked: the model against the formula, not against a simplification.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="trace-sheet paper-card" id="trace-panel-04" role="tabpanel" aria-labelledby="trace-tab-04" data-trace-panel="04" hidden>
+          <div class="sheet-head"><span class="sheet-tag">Stage 04 / 04</span><span class="sheet-title" data-zh="封存 · 比求解器活得更久的证据">Certify · evidence that outlives the solver</span></div>
+          <div class="sheet-body">
+            <div class="sheet-art">
+              <div class="cert-slip" aria-label="Independent certificate probes">
+                <div class="cert-row"><span class="cert-name">DRAT</span><span class="cert-detail" data-zh="2 步空子句迹；截断迹被拒绝">2-step empty-clause trace; truncated trace rejected</span><span class="cert-res">accepted</span></div>
+                <div class="cert-row"><span class="cert-name">Farkas</span><span class="cert-detail" data-zh="正确乘子通过；错误乘子被拒绝">valid multipliers accepted; wrong multipliers rejected</span><span class="cert-res">accepted</span></div>
+                <div class="cert-row"><span class="cert-name">ModelValidator</span><span class="cert-detail" data-zh="合法模型通过；扰动模型被拒绝">conforming model accepted; perturbed model rejected</span><span class="cert-res">accepted</span></div>
+                <div class="cert-note" data-zh="固定探针，由同一份浏览器实编引擎现场核验。">Fixed probes, checked live by the same compiled browser engine.</div>
+              </div>
+            </div>
+            <div class="sheet-note">
+              <span class="sheet-note-label" data-zh="页边批注">Margin note</span>
+              <p class="lang-en">Record DRAT clauses on demand, verify an empty-clause refutation, check Farkas multipliers exactly, or plug a <code>TheoryPropagator</code> into the search to block bad assignments.</p>
+              <p class="lang-zh" lang="zh-CN">按需记录 DRAT 子句、核验空子句反驳、精确校验 Farkas 乘子，或把 <code>TheoryPropagator</code> 接入搜索以阻断错误赋值。</p>
+              <a class="sheet-link" href="demo.html"><span class="lang-en">Run the live probes on the proof desk</span><span class="lang-zh" lang="zh-CN">在批阅台现场运行这些核验</span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="folio wrap" data-folio="03" id="marginalia">
-    <p class="kicker" data-zh="页边批注">Marginalia</p>
-    <h2 class="lang-en">Small surface, <em>sharp</em> mathematics.</h2>
-    <h2 class="lang-zh" lang="zh-CN">接口克制，<em>数学</em>锋利。</h2>
-    <div class="notes-grid">
-      <div>
-        <div class="lang-en">
-          <p class="lede">The core stays small enough to read in an afternoon: a hash-consed term DAG, a deterministic CDCL loop, a handful of exact theory solvers, and checkers that trust nothing but bytes.</p>
-        </div>
-        <div class="lang-zh" lang="zh-CN">
-          <p class="lede">核心精简到一个下午即可通读：哈希驻留的项 DAG、确定性 CDCL 循环、若干精确理论求解器，以及只信字节的核验器。</p>
-        </div>
-        <ul class="feature-list">
-          <li>
-            <h3 class="lang-en">Deterministic by construction</h3>
-            <h3 class="lang-zh" lang="zh-CN">构造上确定</h3>
-            <p class="lang-en"><code>WorkBudget</code> charges every propagation step; <code>SolverConfig</code> pins the seed, branching probability and phase policy. The same script and budget replay identically on wasm, wasm-gc, js and native.</p>
-            <p class="lang-zh" lang="zh-CN"><code>WorkBudget</code> 为每一步传播计费；<code>SolverConfig</code> 固定种子、分支概率与相位策略。同一脚本与预算在 wasm、wasm-gc、js、native 上逐位复现。</p>
-          </li>
-          <li>
-            <h3 class="lang-en">Incremental scopes that restore declarations</h3>
-            <h3 class="lang-zh" lang="zh-CN">可回滚的增量作用域</h3>
-            <p class="lang-en"><code>SmtContext::push</code> and <code>pop</code> restore both assertions and declarations; the SAT core keeps its own scoped clause stack.</p>
-            <p class="lang-zh" lang="zh-CN"><code>SmtContext::push</code> 与 <code>pop</code> 同时恢复断言与声明；SAT 核也保留自己的作用域子句栈。</p>
-          </li>
-          <li>
-            <h3 class="lang-en">Open propagation hook</h3>
-            <h3 class="lang-zh" lang="zh-CN">开放的传播钩子</h3>
-            <p class="lang-en">Implement <code>TheoryPropagator</code> with <code>on_assign</code> and <code>check_final</code> to inject learned clauses from a domain theory without touching the CDCL loop.</p>
-            <p class="lang-zh" lang="zh-CN">实现 <code>TheoryPropagator</code> 的 <code>on_assign</code> 与 <code>check_final</code>，即可在不改 CDCL 循环的前提下注入领域理论子句。</p>
-          </li>
-        </ul>
-      </div>
-      <div>
-        <div class="code-block">
-          <div class="code-label"><span>main.mbt</span><span>direct context</span></div>
-          <pre data-lang="mbt"><code>let ctx = @moonsmt.SmtContext::new()
+  <section class="slab" id="marginalia" aria-labelledby="marginalia-title">
+    <svg class="slab-watermark" viewBox="0 0 240 240" aria-hidden="true">
+      <path d="M164 48C132 20 76 20 44 56 8 96 20 164 68 192c48 28 108 8 136-40" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+      <path d="M88 112l32 40 96-116" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="wrap slab-in">
+      <div class="slab-rail" aria-hidden="true"><span>03</span><i></i><span>Marginalia</span></div>
+      <div class="slab-main">
+        <header class="sec-head slab-head" data-reveal>
+          <p class="kicker" data-zh="页边批注">Marginalia</p>
+          <h2 id="marginalia-title" class="lang-en">Small surface, <em>sharp</em> mathematics.</h2>
+          <h2 class="lang-zh" lang="zh-CN">接口克制，<em>数学</em>锋利。</h2>
+          <div class="lang-en"><p class="lede">The core stays small enough to read in an afternoon: a hash-consed term DAG, a deterministic CDCL loop, a handful of exact theory solvers, and checkers that trust nothing but bytes.</p></div>
+          <div class="lang-zh" lang="zh-CN"><p class="lede">核心精简到一个下午即可通读：哈希驻留的项 DAG、确定性 CDCL 循环、若干精确理论求解器，以及只信字节的核验器。</p></div>
+        </header>
+        <div class="slab-grid">
+          <ul class="slab-points" data-reveal style="--d:.06s">
+            <li>
+              <h3 class="lang-en">Deterministic by construction</h3>
+              <h3 class="lang-zh" lang="zh-CN">构造上确定</h3>
+              <p class="lang-en"><code>WorkBudget</code> charges every propagation step; <code>SolverConfig</code> pins the seed, branching probability and phase policy. The same script and budget replay identically on wasm, wasm-gc, js and native.</p>
+              <p class="lang-zh" lang="zh-CN"><code>WorkBudget</code> 为每一步传播计费；<code>SolverConfig</code> 固定种子、分支概率与相位策略。同一脚本与预算在 wasm、wasm-gc、js、native 上逐位复现。</p>
+            </li>
+            <li>
+              <h3 class="lang-en">Incremental scopes that restore declarations</h3>
+              <h3 class="lang-zh" lang="zh-CN">可回滚的增量作用域</h3>
+              <p class="lang-en"><code>SmtContext::push</code> and <code>pop</code> restore both assertions and declarations; the SAT core keeps its own scoped clause stack.</p>
+              <p class="lang-zh" lang="zh-CN"><code>SmtContext::push</code> 与 <code>pop</code> 同时恢复断言与声明；SAT 核也保留自己的作用域子句栈。</p>
+            </li>
+            <li>
+              <h3 class="lang-en">Open propagation hook</h3>
+              <h3 class="lang-zh" lang="zh-CN">开放的传播钩子</h3>
+              <p class="lang-en">Implement <code>TheoryPropagator</code> with <code>on_assign</code> and <code>check_final</code> to inject learned clauses from a domain theory without touching the CDCL loop.</p>
+              <p class="lang-zh" lang="zh-CN">实现 <code>TheoryPropagator</code> 的 <code>on_assign</code> 与 <code>check_final</code>，即可在不改 CDCL 循环的前提下注入领域理论子句。</p>
+            </li>
+          </ul>
+          <div class="slab-code" data-reveal style="--d:.12s">
+            <div class="code-block">
+              <div class="code-label"><span>main.mbt</span><span>direct context</span></div>
+              <pre data-lang="mbt"><code>let ctx = @moonsmt.SmtContext::new()
 let x = ctx.declare_const("x", @ir.Sort::Int)
 let three = ctx.pool.int_lit(3N)
 let lower = ctx.pool.app(@ir.Op::Ge, [x, three], @ir.Sort::Bool)
@@ -233,105 +359,252 @@ match verdict {
     assert_true(model.get("x") == Some(@ir.Value::VInt(3N)))
   _ => fail("expected sat")
 }</code></pre>
-        </div>
-        <div class="output-block"><span class="output-tag">Output</span><pre>model.get("x") = Some(VInt(3))
+            </div>
+            <div class="output-block"><span class="output-tag">Output</span><pre>model.get("x") = Some(VInt(3))
 verdict is Sat</pre></div>
-        <p class="note hand-note" data-zh="ctx.check_sat() 自带 ModelValidator：模型通过后才会盖下 Sat 章。">ctx.check_sat() runs ModelValidator before it stamps Sat.</p>
+            <p class="note hand-note" data-zh="ctx.check_sat() 自带 ModelValidator：模型通过后才会盖下 Sat 章。">ctx.check_sat() runs ModelValidator before it stamps Sat.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="folio wrap" data-folio="04" id="packages">
-    <p class="kicker" data-zh="包目录">The syllabus</p>
-    <h2 class="lang-en">Twelve packages, one <em>ledger</em>.</h2>
-    <h2 class="lang-zh" lang="zh-CN">十二个包，一本<em>总账</em>。</h2>
-    <p class="lede lang-en">Import the root entry for scripts, or link only the subpackage you need. Every public type and function is listed in the <a href="api.html">API reference</a>.</p>
-    <p class="lede lang-zh" lang="zh-CN">可以直接使用根入口处理脚本，也可以只链接需要的子包。所有公开类型与函数都列在 <a href="api.html">API 参考</a>中。</p>
-    <div class="table-wrap">
-      <table class="pkg-table">
-        <thead><tr><th>Package</th><th>Province</th><th>Reference</th></tr></thead>
+    <header class="sec-head split" data-reveal>
+      <div class="sec-title">
+        <p class="kicker" data-zh="包目录">The syllabus</p>
+        <h2 class="lang-en">Twelve packages, one <em>ledger</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">十二个包，一本<em>总账</em>。</h2>
+      </div>
+      <div class="sec-deck">
+        <p class="lede lang-en">Import the root entry for scripts, or link only the subpackage you need. Every public type and function is listed in the <a href="api.html">API reference</a>.</p>
+        <p class="lede lang-zh" lang="zh-CN">可以直接使用根入口处理脚本，也可以只链接需要的子包。所有公开类型与函数都列在 <a href="api.html">API 参考</a>中。</p>
+      </div>
+    </header>
+    <div class="table-wrap" data-reveal style="--d:.06s">
+      <table class="pkg-table ledger">
+        <thead><tr><th class="l-idx-col">§</th><th>Package</th><th>Province</th><th class="col-ref">Reference</th></tr></thead>
         <tbody>
-          <tr><td class="route"><b>moonbitstack/moonsmt</b></td><td class="role-cell"><span class="lang-en">Root entry: <code>solve_smt2</code>, <code>parse_dimacs</code>, and re-exports.</span><span class="lang-zh" lang="zh-CN">根入口：<code>solve_smt2</code>、<code>parse_dimacs</code> 与重导出。</span></td><td class="api-cell"><a href="api.html#pkg-moonsmt">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>ir</b></td><td class="role-cell"><span class="lang-en">Hash-consed term DAG, sorts, values, budget and propagator trait.</span><span class="lang-zh" lang="zh-CN">哈希驻留项 DAG、排序、值、预算与传播器契约。</span></td><td class="api-cell"><a href="api.html#pkg-ir">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>smtlib</b></td><td class="role-cell"><span class="lang-en">SMT-LIB v2.6 and DIMACS front ends; incremental <code>SmtContext</code>.</span><span class="lang-zh" lang="zh-CN">SMT-LIB v2.6 与 DIMACS 前端；增量 <code>SmtContext</code>。</span></td><td class="api-cell"><a href="api.html#pkg-smtlib">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>sat</b></td><td class="role-cell"><span class="lang-en">Deterministic CDCL SAT with assumptions, push/pop and DRAT trace.</span><span class="lang-zh" lang="zh-CN">确定性 CDCL SAT：假设、push/pop 与 DRAT 痕迹。</span></td><td class="api-cell"><a href="api.html#pkg-sat">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>euf</b></td><td class="role-cell"><span class="lang-en">Congruence closure for uninterpreted functions and sorts.</span><span class="lang-zh" lang="zh-CN">未解释函数与排序的同余闭包。</span></td><td class="api-cell"><a href="api.html#pkg-euf">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>dl</b></td><td class="role-cell"><span class="lang-en">Difference logic with Bellman-Ford negative-cycle witnesses.</span><span class="lang-zh" lang="zh-CN">差分逻辑与 Bellman-Ford 负环见证。</span></td><td class="api-cell"><a href="api.html#pkg-dl">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>lra</b></td><td class="role-cell"><span class="lang-en">Exact rational simplex and Farkas certificate checker.</span><span class="lang-zh" lang="zh-CN">精确有理数单纯形与 Farkas 证书核验。</span></td><td class="api-cell"><a href="api.html#pkg-lra">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>lia</b></td><td class="role-cell"><span class="lang-en">Branch-and-bound integer arithmetic over the rational core.</span><span class="lang-zh" lang="zh-CN">基于有理数核的分支定界整数算术。</span></td><td class="api-cell"><a href="api.html#pkg-lia">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>bv</b></td><td class="role-cell"><span class="lang-en">Bit-blasting encoder and decoder for fixed-width bit-vectors.</span><span class="lang-zh" lang="zh-CN">定宽位向量的位爆破编码与解码。</span></td><td class="api-cell"><a href="api.html#pkg-bv">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>str</b></td><td class="role-cell"><span class="lang-en">String and regular-language constraints with Unicode helpers.</span><span class="lang-zh" lang="zh-CN">字符串与正则语言约束，附 Unicode 辅助函数。</span></td><td class="api-cell"><a href="api.html#pkg-str">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>proof</b></td><td class="role-cell"><span class="lang-en">Independent term evaluation, model validation and DRAT check.</span><span class="lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT 检查。</span></td><td class="api-cell"><a href="api.html#pkg-proof">open</a></td></tr>
-          <tr><td class="route">…/moonsmt/<b>laws</b></td><td class="role-cell"><span class="lang-en">Formally proved status code, scope-depth and budget bounds.</span><span class="lang-zh" lang="zh-CN">形式化证明的状态码、作用域深度与预算界限。</span></td><td class="api-cell"><a href="api.html#pkg-laws">open</a></td></tr>
+          <tr>
+            <td class="l-idx">01</td>
+            <td class="route"><b>moonbitstack/moonsmt</b></td>
+            <td class="role-cell"><span class="lang-en">Root entry: <code>solve_smt2</code>, <code>parse_dimacs</code>, and re-exports.</span><span class="lang-zh" lang="zh-CN">根入口：<code>solve_smt2</code>、<code>parse_dimacs</code> 与重导出。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-moonsmt" aria-label="Open the API reference for moonsmt">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">02</td>
+            <td class="route">…/moonsmt/<b>ir</b></td>
+            <td class="role-cell"><span class="lang-en">Hash-consed term DAG, sorts, values, budget and propagator trait.</span><span class="lang-zh" lang="zh-CN">哈希驻留项 DAG、排序、值、预算与传播器契约。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-ir" aria-label="Open the API reference for ir">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">03</td>
+            <td class="route">…/moonsmt/<b>smtlib</b></td>
+            <td class="role-cell"><span class="lang-en">SMT-LIB v2.6 and DIMACS front ends; incremental <code>SmtContext</code>.</span><span class="lang-zh" lang="zh-CN">SMT-LIB v2.6 与 DIMACS 前端；增量 <code>SmtContext</code>。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-smtlib" aria-label="Open the API reference for smtlib">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">04</td>
+            <td class="route">…/moonsmt/<b>sat</b></td>
+            <td class="role-cell"><span class="lang-en">Deterministic CDCL SAT with assumptions, push/pop and DRAT trace.</span><span class="lang-zh" lang="zh-CN">确定性 CDCL SAT：假设、push/pop 与 DRAT 痕迹。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-sat" aria-label="Open the API reference for sat">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">05</td>
+            <td class="route">…/moonsmt/<b>euf</b></td>
+            <td class="role-cell"><span class="lang-en">Congruence closure for uninterpreted functions and sorts.</span><span class="lang-zh" lang="zh-CN">未解释函数与排序的同余闭包。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-euf" aria-label="Open the API reference for euf">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">06</td>
+            <td class="route">…/moonsmt/<b>dl</b></td>
+            <td class="role-cell"><span class="lang-en">Difference logic with Bellman-Ford negative-cycle witnesses.</span><span class="lang-zh" lang="zh-CN">差分逻辑与 Bellman-Ford 负环见证。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-dl" aria-label="Open the API reference for dl">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">07</td>
+            <td class="route">…/moonsmt/<b>lra</b></td>
+            <td class="role-cell"><span class="lang-en">Exact rational simplex and Farkas certificate checker.</span><span class="lang-zh" lang="zh-CN">精确有理数单纯形与 Farkas 证书核验。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-lra" aria-label="Open the API reference for lra">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">08</td>
+            <td class="route">…/moonsmt/<b>lia</b></td>
+            <td class="role-cell"><span class="lang-en">Branch-and-bound integer arithmetic over the rational core.</span><span class="lang-zh" lang="zh-CN">基于有理数核的分支定界整数算术。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-lia" aria-label="Open the API reference for lia">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">09</td>
+            <td class="route">…/moonsmt/<b>bv</b></td>
+            <td class="role-cell"><span class="lang-en">Bit-blasting encoder and decoder for fixed-width bit-vectors.</span><span class="lang-zh" lang="zh-CN">定宽位向量的位爆破编码与解码。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-bv" aria-label="Open the API reference for bv">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">10</td>
+            <td class="route">…/moonsmt/<b>str</b></td>
+            <td class="role-cell"><span class="lang-en">String and regular-language constraints with Unicode helpers.</span><span class="lang-zh" lang="zh-CN">字符串与正则语言约束，附 Unicode 辅助函数。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-str" aria-label="Open the API reference for str">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">11</td>
+            <td class="route">…/moonsmt/<b>proof</b></td>
+            <td class="role-cell"><span class="lang-en">Independent term evaluation, model validation and DRAT check.</span><span class="lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT 检查。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-proof" aria-label="Open the API reference for proof">open <span aria-hidden="true">→</span></a></td>
+          </tr>
+          <tr>
+            <td class="l-idx">12</td>
+            <td class="route">…/moonsmt/<b>laws</b></td>
+            <td class="role-cell"><span class="lang-en">Formally proved status code, scope-depth and budget bounds.</span><span class="lang-zh" lang="zh-CN">形式化证明的状态码、作用域深度与预算界限。</span></td>
+            <td class="api-cell"><a href="api.html#pkg-laws" aria-label="Open the API reference for laws">open <span aria-hidden="true">→</span></a></td>
+          </tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="folio wrap" data-folio="05" id="examples">
-    <p class="kicker" data-zh="可运行示例">Worked examples</p>
-    <h2 class="lang-en">Six small programs, <em>all</em> runnable.</h2>
-    <h2 class="lang-zh" lang="zh-CN">六个小程序，<em>全部</em>可运行。</h2>
-    <p class="lede lang-en">Each example lives beside the packages in <code>src/examples/</code> and runs with <code>moon run</code>.</p>
-    <p class="lede lang-zh" lang="zh-CN">每个示例都位于 <code>src/examples/</code>，可用 <code>moon run</code> 直接运行。</p>
-    <div class="example-grid">
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/01_bv"><span class="example-no">01</span><div><h3 class="lang-en">Bit-vector arithmetic</h3><h3 class="lang-zh" lang="zh-CN">位向量算术</h3><p class="lang-en">Blast an 8-bit addition into CNF and read the verdict.</p><p class="lang-zh" lang="zh-CN">把 8 位加法位爆破为 CNF 并读取判定。</p></div><span class="example-arrow">→</span></a>
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/02_lia"><span class="example-no">02</span><div><h3 class="lang-en">Integer bounds</h3><h3 class="lang-zh" lang="zh-CN">整数界约束</h3><p class="lang-en">Solve a small QF_LIA system over <code>Int</code>.</p><p class="lang-zh" lang="zh-CN">求解一个小的 <code>Int</code> 线性整数系统。</p></div><span class="example-arrow">→</span></a>
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/03_euf"><span class="example-no">03</span><div><h3 class="lang-en">Congruence clash</h3><h3 class="lang-zh" lang="zh-CN">同余冲突</h3><p class="lang-en">Show why <code>a = b</code> forces <code>f(a) = f(b)</code>.</p><p class="lang-zh" lang="zh-CN">验证 <code>a = b</code> 必然推出 <code>f(a) = f(b)</code>。</p></div><span class="example-arrow">→</span></a>
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/04_lra_farkas"><span class="example-no">04</span><div><h3 class="lang-en">Rationals and Farkas</h3><h3 class="lang-zh" lang="zh-CN">有理数与 Farkas</h3><p class="lang-en">Solve a rational system and check a linear certificate.</p><p class="lang-zh" lang="zh-CN">求解有理数系统并核验线性证书。</p></div><span class="example-arrow">→</span></a>
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/05_incremental_push_pop"><span class="example-no">05</span><div><h3 class="lang-en">Push and pop</h3><h3 class="lang-zh" lang="zh-CN">增量作用域</h3><p class="lang-en">Add a temporary bound, refute it, then retract it.</p><p class="lang-zh" lang="zh-CN">临时加入界约束，反驳后回滚。</p></div><span class="example-arrow">→</span></a>
-      <a class="example-slip" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/06_propagator_and_proof"><span class="example-no">06</span><div><h3 class="lang-en">Propagator and proof</h3><h3 class="lang-zh" lang="zh-CN">传播器与证明</h3><p class="lang-en">Custom IPASIR-UP hook, DRAT trace and model check.</p><p class="lang-zh" lang="zh-CN">自定义 IPASIR-UP 钩子、DRAT 痕迹与模型核验。</p></div><span class="example-arrow">→</span></a>
+    <header class="sec-head split" data-reveal>
+      <div class="sec-title">
+        <p class="kicker" data-zh="可运行示例">Worked examples</p>
+        <h2 class="lang-en">Six small programs, <em>all</em> runnable.</h2>
+        <h2 class="lang-zh" lang="zh-CN">六个小程序，<em>全部</em>可运行。</h2>
+      </div>
+      <div class="sec-deck">
+        <p class="lede lang-en">Each example lives beside the packages in <code>src/examples/</code> and runs with <code>moon run</code>.</p>
+        <p class="lede lang-zh" lang="zh-CN">每个示例都位于 <code>src/examples/</code>，可用 <code>moon run</code> 直接运行。</p>
+      </div>
+    </header>
+    <div class="specimen-grid">
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/01_bv" data-reveal style="--d:.02s">
+        <span class="sp-band"><span class="sp-no">Specimen 01</span><span class="sp-tag">QF_BV</span></span>
+        <span class="sp-num" aria-hidden="true">01</span>
+        <h3 class="lang-en">Bit-vector arithmetic</h3><h3 class="lang-zh" lang="zh-CN">位向量算术</h3>
+        <p class="lang-en">Blast an 8-bit addition into CNF and read the verdict.</p><p class="lang-zh" lang="zh-CN">把 8 位加法位爆破为 CNF 并读取判定。</p>
+        <span class="sp-foot"><code>src/examples/01_bv</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/02_lia" data-reveal style="--d:.06s">
+        <span class="sp-band"><span class="sp-no">Specimen 02</span><span class="sp-tag">QF_LIA</span></span>
+        <span class="sp-num" aria-hidden="true">02</span>
+        <h3 class="lang-en">Integer bounds</h3><h3 class="lang-zh" lang="zh-CN">整数界约束</h3>
+        <p class="lang-en">Solve a small QF_LIA system over <code>Int</code>.</p><p class="lang-zh" lang="zh-CN">求解一个小的 <code>Int</code> 线性整数系统。</p>
+        <span class="sp-foot"><code>src/examples/02_lia</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/03_euf" data-reveal style="--d:.1s">
+        <span class="sp-band"><span class="sp-no">Specimen 03</span><span class="sp-tag">QF_UF</span></span>
+        <span class="sp-num" aria-hidden="true">03</span>
+        <h3 class="lang-en">Congruence clash</h3><h3 class="lang-zh" lang="zh-CN">同余冲突</h3>
+        <p class="lang-en">Show why <code>a = b</code> forces <code>f(a) = f(b)</code>.</p><p class="lang-zh" lang="zh-CN">验证 <code>a = b</code> 必然推出 <code>f(a) = f(b)</code>。</p>
+        <span class="sp-foot"><code>src/examples/03_euf</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/04_lra_farkas" data-reveal style="--d:.14s">
+        <span class="sp-band"><span class="sp-no">Specimen 04</span><span class="sp-tag">QF_LRA</span></span>
+        <span class="sp-num" aria-hidden="true">04</span>
+        <h3 class="lang-en">Rationals and Farkas</h3><h3 class="lang-zh" lang="zh-CN">有理数与 Farkas</h3>
+        <p class="lang-en">Solve a rational system and check a linear certificate.</p><p class="lang-zh" lang="zh-CN">求解有理数系统并核验线性证书。</p>
+        <span class="sp-foot"><code>src/examples/04_lra_farkas</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/05_incremental_push_pop" data-reveal style="--d:.18s">
+        <span class="sp-band"><span class="sp-no">Specimen 05</span><span class="sp-tag">push / pop</span></span>
+        <span class="sp-num" aria-hidden="true">05</span>
+        <h3 class="lang-en">Push and pop</h3><h3 class="lang-zh" lang="zh-CN">增量作用域</h3>
+        <p class="lang-en">Add a temporary bound, refute it, then retract it.</p><p class="lang-zh" lang="zh-CN">临时加入界约束，反驳后回滚。</p>
+        <span class="sp-foot"><code>src/examples/05_incremental_push_pop</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="specimen" href="https://github.com/moonbitstack/moonsmt/tree/master/src/examples/06_propagator_and_proof" data-reveal style="--d:.22s">
+        <span class="sp-band"><span class="sp-no">Specimen 06</span><span class="sp-tag">IPASIR-UP · DRAT</span></span>
+        <span class="sp-num" aria-hidden="true">06</span>
+        <h3 class="lang-en">Propagator and proof</h3><h3 class="lang-zh" lang="zh-CN">传播器与证明</h3>
+        <p class="lang-en">Custom IPASIR-UP hook, DRAT trace and model check.</p><p class="lang-zh" lang="zh-CN">自定义 IPASIR-UP 钩子、DRAT 痕迹与模型核验。</p>
+        <span class="sp-foot"><code>src/examples/06_propagator_and_proof</code><span class="sp-arrow" aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
   <section class="folio wrap" data-folio="06" id="discipline">
-    <p class="kicker" data-zh="校样纪律">Proof discipline</p>
-    <h2 class="lang-en">A verdict is only as good as its <em>margin notes</em>.</h2>
-    <h2 class="lang-zh" lang="zh-CN">判定的分量，取决于它的<em>页边批注</em>。</h2>
-    <div class="notes-grid">
-      <div>
-        <div class="note">
-          <p class="lang-en"><strong>No silent guesses.</strong> When the budget runs out, the solver returns <code>Unknown(reason)</code> instead of inventing a verdict. <code>unknown</code> is a first-class answer in SMT-LIB scripts too.</p>
-          <p class="lang-zh" lang="zh-CN"><strong>不做静默猜测。</strong>预算耗尽时，求解器返回 <code>Unknown(reason)</code>，绝不编造判定；SMT-LIB 脚本里的 <code>unknown</code> 同样是一等结果。</p>
-        </div>
-        <div class="note">
-          <p class="lang-en"><strong>Checkers stand apart.</strong> <code>@proof.validate_model</code> lives in its own package; <code>@lra.verify_farkas</code> recomputes the linear combination from exact rationals; DRAT verification scans the emitted clause trace for the empty clause.</p>
-          <p class="lang-zh" lang="zh-CN"><strong>核验器各自独立。</strong><code>@proof.validate_model</code> 位于独立包中；<code>@lra.verify_farkas</code> 用精确有理数重算线性组合；DRAT 核验扫描输出的子句迹查找空子句。</p>
-        </div>
+    <header class="sec-head split" data-reveal>
+      <div class="sec-title">
+        <p class="kicker" data-zh="校样纪律">Proof discipline</p>
+        <h2 class="lang-en">A verdict is only as good as its <em>margin notes</em>.</h2>
+        <h2 class="lang-zh" lang="zh-CN">判定的分量，取决于它的<em>页边批注</em>。</h2>
       </div>
-      <div>
-        <div class="note hand-note" data-zh="先写出失败，再写下结论；页边永远留着预算与核验的签名。">Write the failure first, then the verdict; keep the budget and the checker's signature in the margin.</div>
+      <div class="sec-deck">
+        <p class="lede lang-en">Three habits keep the stamp honest: name the budget, keep the checkers apart, and leave evidence that still checks out after the solver has exited.</p>
+        <p class="lede lang-zh" lang="zh-CN">让印章保持诚实的三个习惯：写明预算，让核验器彼此独立，并留下求解器退出后仍可复核的证据。</p>
+      </div>
+    </header>
+    <div class="rubric">
+      <div class="rubric-col" data-reveal style="--d:.05s">
+        <div class="rubric-item">
+          <span class="r-no" aria-hidden="true">R1</span>
+          <div>
+            <h3 class="lang-en">No silent guesses.</h3>
+            <h3 class="lang-zh" lang="zh-CN">不做静默猜测。</h3>
+            <p class="lang-en">When the budget runs out, the solver returns <code>Unknown(reason)</code> instead of inventing a verdict. <code>unknown</code> is a first-class answer in SMT-LIB scripts too.</p>
+            <p class="lang-zh" lang="zh-CN">预算耗尽时，求解器返回 <code>Unknown(reason)</code>，绝不编造判定；SMT-LIB 脚本里的 <code>unknown</code> 同样是一等结果。</p>
+          </div>
+        </div>
+        <div class="rubric-item">
+          <span class="r-no" aria-hidden="true">R2</span>
+          <div>
+            <h3 class="lang-en">Checkers stand apart.</h3>
+            <h3 class="lang-zh" lang="zh-CN">核验器各自独立。</h3>
+            <p class="lang-en"><code>@proof.validate_model</code> lives in its own package; <code>@lra.verify_farkas</code> recomputes the linear combination from exact rationals; DRAT verification scans the emitted clause trace for the empty clause.</p>
+            <p class="lang-zh" lang="zh-CN"><code>@proof.validate_model</code> 位于独立包中；<code>@lra.verify_farkas</code> 用精确有理数重算线性组合；DRAT 核验扫描输出的子句迹查找空子句。</p>
+          </div>
+        </div>
+        <p class="note hand-note" data-zh="先写出失败，再写下结论；页边永远留着预算与核验的签名。">Write the failure first, then the verdict; keep the budget and the checker's signature in the margin.</p>
+      </div>
+      <div class="rubric-col" data-reveal style="--d:.1s">
         <div class="code-block">
           <div class="code-label"><span>main.mbt</span><span>solve a script</span></div>
           <pre data-lang="mbt"><code>let out = @moonsmt.solve_smt2(
-  "(set-logic QF_LIA)(declare-const x Int)(assert (>= x 3))(assert (&lt;= x 5))(check-sat)",
+  "(set-logic QF_LIA)(declare-const x Int)" +
+  "(assert (&gt;= x 3))(assert (&lt;= x 5))(check-sat)",
 )
 assert_eq(out, ["sat"])</code></pre>
         </div>
         <div class="output-block"><span class="output-tag">Output</span><pre>["sat"]</pre></div>
       </div>
     </div>
+    <div class="end-mark" aria-hidden="true"><span></span><span class="end-qed">∎</span><span></span></div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="foot-in">
-    <div class="seal" aria-hidden="true"><span>MODEL</span><span>CHECKED</span><span>moonsmt</span></div>
-    <div class="foot-copy">
-      <p class="foot-line"><strong>moonsmt</strong> — <span class="lang-en">deterministic SAT, SMT and proof checking for MoonBit.</span><span class="lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验。</span></p>
-      <p class="foot-meta">Apache-2.0 · MoonBitStack</p>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
-        <a href="./" data-zh="首页">Home</a>
-        <a href="guide.html" data-zh="指南">Guide</a>
-        <a href="api.html" data-zh="API">API</a>
-        <a href="demo.html" data-zh="演示">Demo</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
-      </nav>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-mark" href="./" aria-label="moonsmt home">
+        <img src="assets/logo.svg" alt="" width="40" height="40">
+        <span>moonsmt<span class="brand-dot">.</span></span>
+      </a>
+      <p class="foot-line lang-en">Deterministic SAT, SMT and proof checking for MoonBit. Every satisfying answer carries a witness it can re-check.</p>
+      <p class="foot-line lang-zh" lang="zh-CN">面向 MoonBit 的确定性 SAT、SMT 与证明核验；每个可满足答案都带着可复核的见证。</p>
+    </div>
+    <nav class="foot-col" aria-label="Site index">
+      <span class="foot-head" data-zh="目录">Index</span>
+      <a href="./" data-zh="首页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="demo.html" data-zh="演示">Proof desk</a>
+    </nav>
+    <nav class="foot-col" aria-label="Repository">
+      <span class="foot-head" data-zh="仓库">Repository</span>
+      <a href="https://github.com/moonbitstack/moonsmt">GitHub</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonsmt">mooncakes</a>
+      <a href="https://github.com/moonbitstack/moonsmt/blob/master/LICENSE">Apache-2.0</a>
+    </nav>
+    <div class="foot-col foot-colophon">
+      <span class="foot-head" data-zh="版权页">Colophon</span>
+      <p class="foot-meta">MoonBitStack · Formal methods</p>
+      <p class="foot-set lang-en">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on ruled paper.</p>
+      <p class="foot-set lang-zh" lang="zh-CN">以 Newsreader、JetBrains Mono、Special Elite 与 Caveat 排印；朱砂印于横线稿纸。</p>
     </div>
   </div>
-  <div class="foot-rule" aria-hidden="true"></div>
-  <p class="colophon">Set in Newsreader, JetBrains Mono, Special Elite &amp; Caveat. Printed in cinnabar on lined paper.</p>
+  <div class="foot-giant" aria-hidden="true">moonsmt.</div>
+  <div class="foot-base">
+    <p class="colophon">MoonBitStack · moonsmt · Apache-2.0</p>
+    <p class="colophon foot-qed"><span aria-hidden="true">∎</span> <span data-zh="卷终">End of folio</span></p>
+  </div>
 </footer>
 
 <script type="module" src="assets/site.js"></script>
