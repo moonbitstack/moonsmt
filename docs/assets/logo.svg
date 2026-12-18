@@ -1,18 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="logoTitle logoDesc">
-  <title id="logoTitle">moonsmt</title>
-  <desc id="logoDesc">A cinnabar grading loop and a gold check mark that breaks out through its open ring.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">moonsmt</title>
+  <desc id="desc">A solid cinnabar triangle with a square notch cut clean through its lower right corner, the gold Q.E.D. square of the same size stepping out of the notch.</desc>
   <defs>
-    <linearGradient id="ringInk" x1="12" y1="102" x2="102" y2="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#dd5140"/>
-      <stop offset=".55" stop-color="#b02a1e"/>
-      <stop offset="1" stop-color="#861a13"/>
+    <linearGradient id="tri-red" x1="14" y1="98" x2="98" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9b2017"/>
+      <stop offset=".55" stop-color="#c0362a"/>
+      <stop offset="1" stop-color="#de4c38"/>
     </linearGradient>
-    <linearGradient id="tickInk" x1="42" y1="82" x2="112" y2="16" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#a8712a"/>
+    <linearGradient id="tri-gold" x1="81" y1="107" x2="109" y2="79" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a56e2a"/>
       <stop offset=".55" stop-color="#d9a455"/>
-      <stop offset="1" stop-color="#b0732a"/>
+      <stop offset="1" stop-color="#efc578"/>
     </linearGradient>
+    <mask id="tri-cut">
+      <path d="M0 0H120V120H0Z" fill="#fff"/>
+      <path d="M74 69H116V114H71V72C71 70.343 72.343 69 74 69Z" fill="#000"/>
+    </mask>
   </defs>
-  <path d="M82 24 C66 10 38 10 22 28 C4 48 10 82 34 96 C58 110 88 100 102 76" fill="none" stroke="url(#ringInk)" stroke-width="11.5" stroke-linecap="round"/>
-  <path d="M44 56 L60 76 L108 18" fill="none" stroke="url(#tickInk)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 19L16 92H96Z" fill="url(#tri-red)" stroke="url(#tri-red)" stroke-width="10" stroke-linejoin="round" mask="url(#tri-cut)"/>
+  <path d="M85 79H105C107.21 79 109 80.79 109 83V103C109 105.21 107.21 107 105 107H85C82.79 107 81 105.21 81 103V83C81 80.79 82.79 79 85 79Z" fill="url(#tri-gold)"/>
 </svg>
