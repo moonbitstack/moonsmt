@@ -57,7 +57,7 @@
 .hero-copy { padding-top: 8px; min-width: 0; }
 .hero-kicker { margin-bottom: 18px; }
 .hero h1 { margin-bottom: 24px; font-weight: 600; }
-.hero-mark { position: relative; display: inline-block; }
+.hero-mark { position: relative; display: inline-block; margin-bottom: .12em; }
 .ink-red { color: var(--red); font-style: italic; font-weight: 500; }
 .ink-swash {
   position: absolute;
@@ -65,7 +65,7 @@
   right: -2%;
   width: 104%;
   height: .19em;
-  bottom: -.03em;
+  bottom: -.17em;
   color: var(--red);
   overflow: visible;
   pointer-events: none;
