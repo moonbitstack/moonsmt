@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsmt"
 
-version = "0.1.1"
+version = "0.1.2"
 
 import {
   "moonbitstack/moongraph@0.3.3",

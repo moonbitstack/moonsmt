@@ -216,6 +216,10 @@ Each example under `src/examples/` runs with `moon run`:
 - [API reference](https://moonbitstack.github.io/moonsmt/api.html) — every public type, function, method and trait
 - [Live proof desk](https://moonbitstack.github.io/moonsmt/demo.html) — edit SMT-LIB scripts in the browser
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/check_z3_conformance.py`.
+
 ## License
 
 Apache-2.0.
