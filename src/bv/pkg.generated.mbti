@@ -7,6 +7,9 @@ import {
 }
 
 // Values
+pub fn estimate_clauses(@ir.TermPool, Int32, lazy_threshold? : Int32) -> SpaceEstimate
+
+pub fn simplify_bv(@ir.TermPool, Int32) -> Int32
 
 // Errors
 
@@ -19,6 +22,11 @@ pub fn BvEncoder::decode_bv(Self, Int32, Array[Bool]) -> (Int32, UInt64)?
 pub fn BvEncoder::encode_bool(Self, @ir.TermPool, Int32) -> Int32
 pub fn BvEncoder::encode_bv(Self, @ir.TermPool, Int32) -> Array[Int32]
 pub fn BvEncoder::new(@sat.CdclSolver) -> Self
+
+pub(all) struct SpaceEstimate {
+  clauses : Int32
+  prefer_lazy : Bool
+}
 
 // Type aliases
 

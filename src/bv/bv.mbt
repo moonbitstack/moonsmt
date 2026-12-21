@@ -1,4 +1,202 @@
 ///|
+/// Return the bit-vector mask for `width` bits.
+fn bv_width_mask(width : Int32) -> UInt64 {
+  if width >= 64 {
+    0xFFFF_FFFF_FFFF_FFFFUL
+  } else {
+    (1UL << width) - 1UL
+  }
+}
+
+///|
+/// Word-level algebraic simplifier reducing bit-vector terms before bit-blasting.
+pub fn simplify_bv(pool : @ir.TermPool, tid : @ir.TermId) -> @ir.TermId {
+  match pool.node(tid) {
+    App(op~, args~, sort~) => {
+      let sargs = args.map(a => simplify_bv(pool, a))
+      match (op, sort) {
+        (BvXor, BitVec(w)) if sargs.length() == 2 => {
+          if sargs[0] == sargs[1] {
+            return pool.bv_lit(w, 0UL)
+          }
+          match (pool.node(sargs[0]), pool.node(sargs[1])) {
+            (BvLit(val=x, ..), BvLit(val=y, ..)) =>
+              return pool.bv_lit(w, (x ^ y) & bv_width_mask(w))
+            (_, BvLit(val=0UL, ..)) => return sargs[0]
+            (BvLit(val=0UL, ..), _) => return sargs[1]
+            _ => ()
+          }
+        }
+        (BvAdd, BitVec(w)) if sargs.length() == 2 =>
+          match (pool.node(sargs[0]), pool.node(sargs[1])) {
+            (BvLit(val=x, ..), BvLit(val=y, ..)) =>
+              return pool.bv_lit(w, (x + y) & bv_width_mask(w))
+            (_, BvLit(val=0UL, ..)) => return sargs[0]
+            (BvLit(val=0UL, ..), _) => return sargs[1]
+            _ => ()
+          }
+        (BvSub, BitVec(w)) if sargs.length() == 2 => {
+          if sargs[0] == sargs[1] {
+            return pool.bv_lit(w, 0UL)
+          }
+          match (pool.node(sargs[0]), pool.node(sargs[1])) {
+            (BvLit(val=x, ..), BvLit(val=y, ..)) =>
+              return pool.bv_lit(w, (x - y) & bv_width_mask(w))
+            (_, BvLit(val=0UL, ..)) => return sargs[0]
+            _ => ()
+          }
+        }
+        (BvAnd, BitVec(w)) if sargs.length() == 2 => {
+          let all_ones = bv_width_mask(w)
+          if sargs[0] == sargs[1] {
+            return sargs[0]
+          }
+          match (pool.node(sargs[0]), pool.node(sargs[1])) {
+            (BvLit(val=x, ..), BvLit(val=y, ..)) =>
+              return pool.bv_lit(w, x & y & all_ones)
+            (_, BvLit(val=0UL, ..)) | (BvLit(val=0UL, ..), _) =>
+              return pool.bv_lit(w, 0UL)
+            (_, BvLit(val=v, ..)) if v == all_ones => return sargs[0]
+            (BvLit(val=v, ..), _) if v == all_ones => return sargs[1]
+            _ => ()
+          }
+        }
+        (BvOr, BitVec(w)) if sargs.length() == 2 => {
+          let all_ones = bv_width_mask(w)
+          if sargs[0] == sargs[1] {
+            return sargs[0]
+          }
+          match (pool.node(sargs[0]), pool.node(sargs[1])) {
+            (BvLit(val=x, ..), BvLit(val=y, ..)) =>
+              return pool.bv_lit(w, (x | y) & all_ones)
+            (_, BvLit(val=0UL, ..)) => return sargs[0]
+            (BvLit(val=0UL, ..), _) => return sargs[1]
+            (_, BvLit(val=v, ..)) | (BvLit(val=v, ..), _) if v == all_ones =>
+              return pool.bv_lit(w, all_ones)
+            _ => ()
+          }
+        }
+        (BvNot, BitVec(w)) if sargs.length() == 1 =>
+          match pool.node(sargs[0]) {
+            BvLit(val=x, ..) =>
+              return pool.bv_lit(w, (x ^ bv_width_mask(w)) & bv_width_mask(w))
+            App(op=BvNot, args=inner, ..) => return inner[0]
+            _ => ()
+          }
+        _ => ()
+      }
+      pool.app(op, sargs, sort)
+    }
+    _ => tid
+  }
+}
+
+///|
+/// Estimated clause budget report guiding eager vs. lazy bit-blasting.
+pub(all) struct SpaceEstimate {
+  clauses : Int32
+  prefer_lazy : Bool
+}
+
+///|
+/// Estimate the number of CNF clauses required to bit-blast `tid`.
+pub fn estimate_clauses(
+  pool : @ir.TermPool,
+  tid : @ir.TermId,
+  lazy_threshold~ : Int32 = 4096,
+) -> SpaceEstimate {
+  let clauses = match pool.node(tid) {
+    BoolLit(_)
+    | BvLit(_, ..)
+    | IntLit(_)
+    | RealLit(_)
+    | StrLit(_)
+    | Var(_, ..) => 0
+    Ite(cond~, then_br~, else_br~, sort~) => {
+      let w = match sort {
+        BitVec(b) => b
+        _ => 1
+      }
+      estimate_clauses(pool, cond, lazy_threshold~).clauses +
+      estimate_clauses(pool, then_br, lazy_threshold~).clauses +
+      estimate_clauses(pool, else_br, lazy_threshold~).clauses +
+      4 * w
+    }
+    App(op~, args~, sort~) => {
+      let w = match sort {
+        BitVec(b) => b
+        _ =>
+          if args.length() > 0 {
+            match pool.sort_of(args[0]) {
+              BitVec(b) => b
+              _ => 1
+            }
+          } else {
+            1
+          }
+      }
+      let mut sub = 0
+      for a in args {
+        sub = sub + estimate_clauses(pool, a, lazy_threshold~).clauses
+      }
+      let self_cost = match op {
+        BvMul | BvUdiv | BvUrem | BvSdiv | BvSrem => 12 * w * w
+        BvAdd | BvSub => 8 * w
+        BvAnd | BvOr | BvXor => 4 * w
+        _ => 4
+      }
+      sub + self_cost
+    }
+    Distinct(args~) => args.length() * args.length()
+  }
+  { clauses, prefer_lazy: clauses > lazy_threshold, }
+}
+
+///|
+fn BvEncoder::mk_udiv_rem(
+  self : BvEncoder,
+  num : Array[Int32],
+  den : Array[Int32],
+) -> (Array[Int32], Array[Int32]) {
+  let w = num.length()
+  let zero = Array::make(w, self.const_false)
+  let ones = Array::make(w, self.const_true)
+  let mut rem = zero.copy()
+  let quot = Array::make(w, self.const_false)
+  for idx = w - 1; idx >= 0; idx = idx - 1 {
+    let shifted : Array[Int32] = [num[idx]]
+    for j = 0; j < w - 1; j = j + 1 {
+      shifted.push(rem[j])
+    }
+    let ge = -self.mk_ult(shifted, den)
+    let neg_den = den.map(l => -l)
+    let diff = self.mk_add(shifted, neg_den, self.const_true)
+    let next_rem : Array[Int32] = []
+    for j = 0; j < w; j = j + 1 {
+      next_rem.push(self.mk_ite(ge, diff[j], shifted[j]))
+    }
+    quot[idx] = ge
+    rem = next_rem
+  }
+  // SMT-LIB v2.6 total semantics: div by 0 yields all-ones, rem by 0 yields num.
+  let is_zero = self.mk_eq_bits(den, zero)
+  let final_q : Array[Int32] = []
+  let final_r : Array[Int32] = []
+  for j = 0; j < w; j = j + 1 {
+    final_q.push(self.mk_ite(is_zero, ones[j], quot[j]))
+    final_r.push(self.mk_ite(is_zero, num[j], rem[j]))
+  }
+  (final_q, final_r)
+}
+
+///|
+fn BvEncoder::mk_neg(self : BvEncoder, xs : Array[Int32]) -> Array[Int32] {
+  let zero = Array::make(xs.length(), self.const_false)
+  let inv = xs.map(l => -l)
+  self.mk_add(zero, inv, self.const_true)
+}
+
+///|
 /// Bit-blasting encoder lowering `QF_BV` expressions into a `@sat.CdclSolver`.
 pub struct BvEncoder {
   sat : @sat.CdclSolver
@@ -206,6 +404,67 @@ pub fn BvEncoder::encode_bv(
             acc = self.mk_add(acc, shifted, self.const_false)
           }
           acc
+        }
+        BvUdiv => {
+          let xs = self.encode_bv(pool, args[0])
+          let ys = self.encode_bv(pool, args[1])
+          self.mk_udiv_rem(xs, ys).0
+        }
+        BvUrem => {
+          let xs = self.encode_bv(pool, args[0])
+          let ys = self.encode_bv(pool, args[1])
+          self.mk_udiv_rem(xs, ys).1
+        }
+        BvSdiv => {
+          let xs = self.encode_bv(pool, args[0])
+          let ys = self.encode_bv(pool, args[1])
+          let w = xs.length()
+          let sx = xs[w - 1]
+          let sy = ys[w - 1]
+          let nx = self.mk_neg(xs)
+          let ny = self.mk_neg(ys)
+          let ax : Array[Int32] = []
+          let ay : Array[Int32] = []
+          for i = 0; i < w; i = i + 1 {
+            ax.push(self.mk_ite(sx, nx[i], xs[i]))
+            ay.push(self.mk_ite(sy, ny[i], ys[i]))
+          }
+          let (uq, _) = self.mk_udiv_rem(ax, ay)
+          let nuq = self.mk_neg(uq)
+          let neg_out = self.mk_xor(sx, sy)
+          let is_zero = self.mk_eq_bits(ys, Array::make(w, self.const_false))
+          let zero_q = self.mk_ite(sx, self.const_true, self.const_true)
+          let out : Array[Int32] = []
+          for i = 0; i < w; i = i + 1 {
+            let signed_q = self.mk_ite(neg_out, nuq[i], uq[i])
+            let zq = if i == 0 { zero_q } else { -sx }
+            out.push(self.mk_ite(is_zero, zq, signed_q))
+          }
+          out
+        }
+        BvSrem => {
+          let xs = self.encode_bv(pool, args[0])
+          let ys = self.encode_bv(pool, args[1])
+          let w = xs.length()
+          let sx = xs[w - 1]
+          let sy = ys[w - 1]
+          let nx = self.mk_neg(xs)
+          let ny = self.mk_neg(ys)
+          let ax : Array[Int32] = []
+          let ay : Array[Int32] = []
+          for i = 0; i < w; i = i + 1 {
+            ax.push(self.mk_ite(sx, nx[i], xs[i]))
+            ay.push(self.mk_ite(sy, ny[i], ys[i]))
+          }
+          let (_, ur) = self.mk_udiv_rem(ax, ay)
+          let nur = self.mk_neg(ur)
+          let is_zero = self.mk_eq_bits(ys, Array::make(w, self.const_false))
+          let out : Array[Int32] = []
+          for i = 0; i < w; i = i + 1 {
+            let sr = self.mk_ite(sx, nur[i], ur[i])
+            out.push(self.mk_ite(is_zero, xs[i], sr))
+          }
+          out
         }
         BvConcat => {
           let hi = self.encode_bv(pool, args[0])

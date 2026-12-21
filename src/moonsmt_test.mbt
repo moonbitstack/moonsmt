@@ -244,3 +244,115 @@ test "moonpsec rejects unclosed S-expression" {
   }
   assert_true(failed)
 }
+
+///|
+test "EUF push/pop, ProofForest minimal conflict and E-matching" {
+  let pool = @moonsmt.TermPool::new()
+  let s = @moonsmt.Sort::Uninterpreted("U")
+  let a = pool.var_("a", s)
+  let b = pool.var_("b", s)
+  let c = pool.var_("c", s)
+  let fa = pool.app(@moonsmt.Op::Uf("f"), [a], s)
+  let fc = pool.app(@moonsmt.Op::Uf("f"), [c], s)
+  let euf = @euf.EufSolver::new()
+  euf.register_term(pool, fa)
+  euf.register_term(pool, fc)
+  euf.assert_eq(a, b)
+  euf.push()
+  euf.assert_eq(b, c)
+  euf.assert_neq(fa, fc)
+  assert_false(euf.check())
+  assert_true(euf.minimal_conflict().length() > 0)
+  euf.pop()
+  assert_true(euf.check())
+  let inst = euf.ematch_instances({ fn_name: "f", var_args: ["x"], })
+  assert_eq(inst.length(), 2)
+}
+
+///|
+test "LIA Diophantine GCD screening and HNF" {
+  // 2x + 4y = 3 is integer infeasible
+  assert_false(@lia.diophantine_feasible([("x", 2N), ("y", 4N)], 3N))
+  let lia = @lia.LiaSolver::new()
+  lia.add_eq([("x", 2N), ("y", 4N)], 3N)
+  assert_true(lia.check() is None)
+  let h = @lia.hnf([[2N, 4N], [6N, 8N]])
+  assert_eq(h[0][0], 2N)
+  assert_eq(h[1][0], 0N)
+}
+
+///|
+test "BV simplify, SpaceEstimator, and udiv/sdiv SMT-LIB" {
+  let pool = @moonsmt.TermPool::new()
+  let x = pool.var_("x", BitVec(8))
+  let z = @bv.simplify_bv(pool, pool.app(BvXor, [x, x], BitVec(8)))
+  assert_true(pool.node(z) == @ir.TermNode::BvLit(width=8, val=0UL))
+  let est = @bv.estimate_clauses(pool, pool.app(BvMul, [x, x], BitVec(64)))
+  assert_true(est.prefer_lazy)
+  let script =
+    #|(set-logic QF_BV)
+    #|(declare-const x (_ BitVec 8))
+    #|(assert (= (bvudiv x #x02) #x04))
+    #|(check-sat)
+  assert_eq(@moonsmt.solve_smt2(script), ["sat"])
+}
+
+///|
+test "Str Brzozowski derivative intersection/complement and word equation" {
+  let alpha = @str.RegLan::RePlus(ReRange('a', 'z'))
+  let not_cd = @str.RegLan::ReComp(ReStr("cd"))
+  let inter = @str.RegLan::ReInter([alpha, not_cd])
+  assert_true(@str.re_matches(inter, "ab"))
+  assert_false(@str.re_matches(inter, "cd"))
+  assert_false(@str.re_matches(inter, "12"))
+  assert_false(@str.re_is_empty(inter))
+  let lits : Map[String, String] = Map([("c", "ab")])
+  guard @str.solve_word_eq(["x", "y"], ["c"], lits) is Some(ans) else {
+    assert_true(false)
+    return
+  }
+  assert_eq(ans.get("x").unwrap_or("") + ans.get("y").unwrap_or(""), "ab")
+}
+
+///|
+test "Proof checkers: LRAT, Alethe, Positivstellensatz SOS, and unsat core" {
+  // Unsat: (1), (-1) => empty clause with hints [1, 2]
+  assert_true(
+    @proof.verify_lrat([[1], [-1]], [Add(id=3, clause=[], hints=[1, 2])]),
+  )
+  assert_false(
+    @proof.verify_lrat([[1], [2]], [Add(id=3, clause=[], hints=[1, 2])]),
+  )
+  assert_true(
+    @proof.verify_alethe([
+      { id: 1, rule: Assume(clause=[1]), },
+      { id: 2, rule: Assume(clause=[-1]), },
+      { id: 3, rule: Resolution(p1=1, p2=2, pivot=1, conclusion=[]), },
+    ]),
+  )
+  // x^2 + (-x^2 - 1) == -1
+  let one = @moonnum.Fraction::of_int(1N)
+  let neg_one = @moonnum.Fraction::of_int(-1N)
+  assert_true(
+    @proof.verify_sos_cert({
+      weights: [one],
+      squares: [{ terms: [("x", one)], }],
+      residual: { terms: [("x*x", neg_one), ("", neg_one)], },
+    }),
+  )
+  let ctx = @moonsmt.SmtContext::new()
+  let out = ctx.eval_script(
+    (
+      #|(set-logic QF_LIA)
+      #|(declare-const x Int)
+      #|(assert (! (>= x 5) :named lo))
+      #|(assert (! (<= x 2) :named hi))
+      #|(check-sat)
+      #|(get-unsat-core)
+      #|(get-proof)
+    ),
+  )
+  assert_eq(out[0], "unsat")
+  assert_eq(out[1], "(lo hi)")
+  assert_true(out[2].has_prefix("(proof"))
+}

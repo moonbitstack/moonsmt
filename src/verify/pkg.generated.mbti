@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/verify"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bmc(TransSystem, Int32) -> VerifyResult
+
+pub fn ic3_pdr(TransSystem, max_frames? : Int32) -> VerifyResult
+
+pub fn k_induction(TransSystem, Int32) -> VerifyResult
+
+pub fn verify_inductive_invariant(TransSystem, Array[Array[Int32]]) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct TransSystem {
+  num_vars : Int32
+  init : Array[Array[Int32]]
+  trans : Array[Array[Int32]]
+  bad : Array[Array[Int32]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VerifyResult {
+  Safe(invariant~ : Array[Array[Int32]])
+  Unsafe(trace~ : Array[Array[Bool]])
+  Unknown
+}
+
+// Type aliases
+
+// Traits

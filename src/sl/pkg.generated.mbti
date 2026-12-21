@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/sl"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum HeapAtom {
+  Emp
+  PointsTo(loc~ : String, val~ : String)
+  Lseg(src~ : String, dst~ : String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PureAtom {
+  Eq(String, String)
+  Neq(String, String)
+}
+
+pub struct SlSolver {
+  // private fields
+}
+pub fn SlSolver::check_entailment(Self, SymbolicHeap, SymbolicHeap) -> Bool
+pub fn SlSolver::check_sat(Self, SymbolicHeap) -> Bool
+pub fn SlSolver::new() -> Self
+
+pub(all) struct SymbolicHeap {
+  pure : Array[PureAtom]
+  spatial : Array[HeapAtom]
+}
+
+// Type aliases
+
+// Traits

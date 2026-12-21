@@ -13,7 +13,17 @@ pub fn is_unicode_digit(Char) -> Bool
 
 pub fn pattern_matches(String, String) -> Bool
 
+pub fn re_deriv(RegLan, Char) -> RegLan
+
+pub fn re_is_empty(RegLan, alphabet? : String) -> Bool
+
 pub fn re_matches(RegLan, String) -> Bool
+
+pub fn re_matches_deriv(RegLan, String) -> Bool
+
+pub fn re_nullable(RegLan) -> Bool
+
+pub fn solve_word_eq(Array[String], Array[String], Map[String, String], max_depth? : Int32) -> Map[String, String]?
 
 pub fn str_from_code(Int32) -> String
 
@@ -38,6 +48,8 @@ pub(all) enum RegLan {
   ReStar(RegLan)
   RePlus(RegLan)
   ReOpt(RegLan)
+  ReInter(Array[RegLan])
+  ReComp(RegLan)
   ReCategory(@moonucd.Category)
 }
 pub fn RegLan::to_regex_pattern(Self) -> String

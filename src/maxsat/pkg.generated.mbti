@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/maxsat"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum MaxSatResult {
+  Optimal(cost~ : Int64, model~ : Array[Bool])
+  Unsat
+}
+
+pub struct MaxSatSolver {
+  // private fields
+}
+pub fn MaxSatSolver::add_hard(Self, Array[Int32]) -> Unit
+pub fn MaxSatSolver::add_soft(Self, Array[Int32], weight? : Int64) -> Unit
+pub fn MaxSatSolver::ensure_vars(Self, Int32) -> Unit
+pub fn MaxSatSolver::new() -> Self
+pub fn MaxSatSolver::solve(Self) -> MaxSatResult
+
+pub(all) struct SoftClause {
+  lits : Array[Int32]
+  weight : Int64
+}
+
+// Type aliases
+
+// Traits

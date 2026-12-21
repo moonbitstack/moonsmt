@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/icp"
+
+import {
+  "moonbitstack/moonnum",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum IcpResult {
+  Contracted
+  Conflict(Array[Int32])
+}
+
+pub struct IcpSolver {
+  // private fields
+}
+pub fn IcpSolver::add_constraint(Self, Int32, PolyExpr, @moonnum.Fraction) -> Unit
+pub fn IcpSolver::new() -> Self
+pub fn IcpSolver::propagate(Self, ReasonedBox, max_rounds? : Int32) -> IcpResult
+
+#derive(Eq)
+pub(all) struct Interval {
+  lo : @moonnum.Fraction
+  hi : @moonnum.Fraction
+}
+pub fn Interval::add(Self, Self) -> Self
+pub fn Interval::intersect(Self, Self) -> Self
+pub fn Interval::is_empty(Self) -> Bool
+pub fn Interval::mul(Self, Self) -> Self
+pub fn Interval::sub(Self, Self) -> Self
+
+pub(all) struct PolyConstraint {
+  id : Int32
+  lhs : PolyExpr
+  rhs : @moonnum.Fraction
+}
+
+pub(all) enum PolyExpr {
+  Const(@moonnum.Fraction)
+  Var(String)
+  Add(PolyExpr, PolyExpr)
+  Sub(PolyExpr, PolyExpr)
+  Mul(PolyExpr, PolyExpr)
+}
+
+pub struct ReasonedBox {
+  // private fields
+}
+pub fn ReasonedBox::get(Self, String) -> Interval?
+pub fn ReasonedBox::new() -> Self
+pub fn ReasonedBox::premises_for(Self, String) -> Array[Int32]
+pub fn ReasonedBox::tighten(Self, String, Interval, Int32) -> Bool
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/nia"
+
+import {
+  "moonbitlang/core/bigint",
+}
+
+// Values
+pub fn eval_nia_constraint(NiaConstraint, Map[String, @bigint.BigInt]) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct NiaConstraint {
+  terms : Array[NiaMonomial]
+  rhs : @bigint.BigInt
+  is_eq : Bool
+}
+
+pub(all) struct NiaMonomial {
+  coeff : @bigint.BigInt
+  vars : Array[String]
+}
+
+pub struct NiaSolver {
+  // private fields
+}
+pub fn NiaSolver::add(Self, NiaConstraint) -> Unit
+pub fn NiaSolver::check(Self, search_radius? : Int32) -> Map[String, @bigint.BigInt]?
+pub fn NiaSolver::new() -> Self
+
+// Type aliases
+
+// Traits

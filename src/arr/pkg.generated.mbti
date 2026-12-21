@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/arr"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ArrConstraint {
+  ArrEq(ArrExpr, ArrExpr)
+  ArrNeq(ArrExpr, ArrExpr)
+  SelectEq(ArrExpr, Int32, Int32)
+  SelectNeq(ArrExpr, Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ArrExpr {
+  Var(String)
+  Const(Int32)
+  Store(ArrExpr, Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ArrResult {
+  Sat(Map[String, Map[Int32, Int32]])
+  Unsat
+}
+
+pub struct ArrSolver {
+  // private fields
+}
+pub fn ArrSolver::add(Self, ArrConstraint) -> Unit
+pub fn ArrSolver::check(Self) -> ArrResult
+pub fn ArrSolver::new() -> Self
+
+// Type aliases
+
+// Traits

@@ -289,7 +289,8 @@ priv struct Frame {
 }
 
 ///|
-/// Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental `push`/`pop`.
+/// Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental `push`/`pop`,
+/// named assertions (`get-unsat-core`), proof trace (`get-proof`), and Nelson-Oppen equality sharing.
 pub struct SmtContext {
   pool : @ir.TermPool
   priv vars : Map[String, @ir.Sort]
@@ -297,9 +298,13 @@ pub struct SmtContext {
   priv defined_funs : Map[String, (Array[(String, @ir.Sort)], @ir.Sort, SExpr)]
   priv reg_lans : Map[String, @str.RegLan]
   priv assertions : Array[@ir.TermId]
+  priv assert_names : Array[String?]
   priv scopes : Array[Frame]
   priv mut logic : String
   priv mut last_model : @ir.Model?
+  priv mut last_core : Array[String]
+  priv mut last_proof : String
+  priv mut last_named_pending : String?
 }
 
 ///|
@@ -312,9 +317,13 @@ pub fn SmtContext::new() -> SmtContext {
     defined_funs: Map([]),
     reg_lans: Map([]),
     assertions: [],
+    assert_names: [],
     scopes: [],
     logic: "ALL",
     last_model: None,
+    last_core: [],
+    last_proof: "",
+    last_named_pending: None,
   }
 }
 
@@ -331,8 +340,12 @@ pub fn SmtContext::reset(self : SmtContext) -> Unit {
   self.funs.clear()
   self.defined_funs.clear()
   self.assertions.clear()
+  self.assert_names.clear()
   self.scopes.clear()
   self.last_model = None
+  self.last_core = []
+  self.last_proof = ""
+  self.last_named_pending = None
 }
 
 ///|
@@ -355,6 +368,7 @@ pub fn SmtContext::pop(self : SmtContext, levels~ : Int32 = 1) -> Unit {
     guard self.scopes.pop() is Some(f) else { break }
     while self.assertions.length() > f.assertions_len {
       let _ = self.assertions.pop()
+      let _ = self.assert_names.pop()
     }
     let keep : Map[String, Bool] = Map([])
     for k in f.decls_snapshot {
@@ -388,6 +402,20 @@ pub fn SmtContext::declare_const(
 /// Assert a pooled term in the current scope.
 pub fn SmtContext::assert_term(self : SmtContext, tid : @ir.TermId) -> Unit {
   self.assertions.push(tid)
+  self.assert_names.push(self.last_named_pending)
+  self.last_named_pending = None
+}
+
+///|
+/// Return the names of assertions participating in the most recent unsatisfiable core.
+pub fn SmtContext::unsat_core(self : SmtContext) -> Array[String] {
+  self.last_core.copy()
+}
+
+///|
+/// Return the recorded proof trace text from the most recent unsatisfiable check.
+pub fn SmtContext::proof_text(self : SmtContext) -> String {
+  self.last_proof
 }
 
 ///|
@@ -408,6 +436,7 @@ fn compile_reglan(sexpr : SExpr) -> @str.RegLan raise @ir.SmtError {
     List([Sym("re.*"), sub]) => ReStar(compile_reglan(sub))
     List([Sym("re.+"), sub]) => RePlus(compile_reglan(sub))
     List([Sym("re.opt"), sub]) => ReOpt(compile_reglan(sub))
+    List([Sym("re.comp"), sub]) => ReComp(compile_reglan(sub))
     List(items) if items.length() >= 2 =>
       match items[0] {
         Sym("re.++") => {
@@ -423,6 +452,13 @@ fn compile_reglan(sexpr : SExpr) -> @str.RegLan raise @ir.SmtError {
             parts.push(compile_reglan(items[i]))
           }
           ReUnion(parts)
+        }
+        Sym("re.inter") => {
+          let parts : Array[@str.RegLan] = []
+          for i = 1; i < items.length(); i = i + 1 {
+            parts.push(compile_reglan(items[i]))
+          }
+          ReInter(parts)
         }
         _ => raise @ir.ParseError(msg="Unsupported regex form")
       }
@@ -521,13 +557,29 @@ fn SmtContext::compile_sexpr(
           }
           return self.pool.distinct(args)
         }
+        Sym("!") => {
+          guard items.length() >= 2 else {
+            raise @ir.ParseError(msg="Malformed ! annotation")
+          }
+          let mut i = 2
+          while i + 1 < items.length() {
+            if items[i] is Sym(":named") && items[i + 1] is Sym(label) {
+              self.last_named_pending = Some(label)
+            }
+            i = i + 2
+          }
+          return self.compile_sexpr(items[1], env)
+        }
         Sym("str.in_re") => {
           guard items.length() == 3 else {
             raise @ir.ParseError(msg="str.in_re expects 2 arguments")
           }
           let s_term = self.compile_sexpr(items[1], env)
           let re = compile_reglan(items[2])
-          let pat = re.to_regex_pattern()
+          let pat = match re {
+            ReInter(_) | ReComp(_) => "deriv:\{self.reg_lans.length()}"
+            _ => re.to_regex_pattern()
+          }
           self.reg_lans[pat] = re
           return self.pool.app(StrInRe(pat), [s_term], Bool)
         }
@@ -600,6 +652,14 @@ fn SmtContext::compile_sexpr(
               return self.pool.app(BvSub, args, self.pool.sort_of(args[0]))
             "bvmul" =>
               return self.pool.app(BvMul, args, self.pool.sort_of(args[0]))
+            "bvudiv" =>
+              return self.pool.app(BvUdiv, args, self.pool.sort_of(args[0]))
+            "bvurem" =>
+              return self.pool.app(BvUrem, args, self.pool.sort_of(args[0]))
+            "bvsdiv" =>
+              return self.pool.app(BvSdiv, args, self.pool.sort_of(args[0]))
+            "bvsrem" =>
+              return self.pool.app(BvSrem, args, self.pool.sort_of(args[0]))
             "bvult" => return self.pool.app(BvUlt, args, Bool)
             "bvule" => return self.pool.app(BvUle, args, Bool)
             "bvslt" => return self.pool.app(BvSlt, args, Bool)
@@ -749,6 +809,10 @@ fn is_pure_bv_or_bool(pool : @ir.TermPool, tid : @ir.TermId) -> Bool {
         | BvAdd
         | BvSub
         | BvMul
+        | BvUdiv
+        | BvUrem
+        | BvSdiv
+        | BvSrem
         | BvUlt
         | BvUle
         | BvSlt
@@ -765,6 +829,26 @@ fn is_pure_bv_or_bool(pool : @ir.TermPool, tid : @ir.TermId) -> Bool {
         _ => false
       }
     _ => false
+  }
+}
+
+///|
+fn SmtContext::record_unsat_meta(
+  self : SmtContext,
+  drat : Array[Array[Int32]],
+) -> Unit {
+  let core : Array[String] = []
+  for name in self.assert_names {
+    if name is Some(label) && !core.contains(label) {
+      core.push(label)
+    }
+  }
+  self.last_core = core
+  let steps = drat.map(c => "(" + c.map(l => l.to_string()).join(" ") + ")")
+  if steps.length() > 0 {
+    self.last_proof = "(proof " + steps.join(" ") + ")"
+  } else {
+    self.last_proof = "(proof (unsat))"
   }
 }
 
@@ -801,7 +885,7 @@ fn SmtContext::check_sat_with_budget(
     }
   }
   if all_bv {
-    let cdcl = @sat.CdclSolver::from_config(config)
+    let cdcl = @sat.CdclSolver::from_config(config, record_drat=true)
     let bv_enc = @bv.BvEncoder::new(cdcl)
     let bv_vars : Array[(String, Int32, @ir.TermId)] = []
     let bool_vars : Array[(String, Int32)] = []
@@ -826,7 +910,10 @@ fn SmtContext::check_sat_with_budget(
       }
     }
     match cdcl.solve(budget~) {
-      Unsat => return Unsat
+      Unsat => {
+        self.record_unsat_meta(cdcl.drat_clauses())
+        return Unsat
+      }
       Unknown => return Unknown(reason="budget exceeded")
       Sat(bits) => {
         let model = @ir.Model::new()
@@ -850,7 +937,7 @@ fn SmtContext::check_sat_with_budget(
   }
 
   // General DPLL(T) over Bool skeleton + EUF + LRA + LIA + Str atoms.
-  let cdcl = @sat.CdclSolver::from_config(config)
+  let cdcl = @sat.CdclSolver::from_config(config, record_drat=true)
   let atom_of_lit : Map[Int32, (@ir.TermId, Bool)] = Map([])
   let lit_of_term : Map[@ir.TermId, Int32] = Map([])
   let tseitin_true = cdcl.new_var()
@@ -929,7 +1016,10 @@ fn SmtContext::check_sat_with_budget(
       return Unknown(reason="budget exceeded")
     }
     match cdcl.solve(budget~) {
-      Unsat => return Unsat
+      Unsat => {
+        self.record_unsat_meta(cdcl.drat_clauses())
+        return Unsat
+      }
       Unknown => return Unknown(reason="budget exceeded")
       Sat(bits) => {
         let euf = @euf.EufSolver::new()
@@ -1162,6 +1252,7 @@ fn SmtContext::check_sat_with_budget(
         if atom_conflict {
           let block = active_lits.map(l => -l)
           if block.length() == 0 || !cdcl.add_clause_dimacs(block) {
+            self.record_unsat_meta(cdcl.drat_clauses())
             return Unsat
           }
           continue
@@ -1173,9 +1264,45 @@ fn SmtContext::check_sat_with_budget(
             model.values[name] = VUninterpreted(sname, euf.rep(tid))
           }
         }
+        // Nelson-Oppen equality sharing check: equal arithmetic variables must agree in EUF.
+        if !atom_conflict && (has_int || has_real) {
+          let arith_vars : Array[(String, @ir.TermId)] = []
+          for name, sort in self.vars {
+            if sort is (Int | Real) {
+              arith_vars.push((name, self.pool.var_(name, sort)))
+            }
+          }
+          let mut shared_changed = true
+          while shared_changed {
+            shared_changed = false
+            for i = 0; i < arith_vars.length(); i = i + 1 {
+              for j = i + 1; j < arith_vars.length(); j = j + 1 {
+                let (n1, t1) = arith_vars[i]
+                let (n2, t2) = arith_vars[j]
+                if model.get(n1) == model.get(n2) && euf.rep(t1) != euf.rep(t2) {
+                  euf.assert_eq(t1, t2)
+                  shared_changed = true
+                }
+              }
+            }
+            if shared_changed && !euf.check() {
+              atom_conflict = true
+              break
+            }
+          }
+          if atom_conflict {
+            let block = active_lits.map(l => -l)
+            if block.length() == 0 || !cdcl.add_clause_dimacs(block) {
+              self.record_unsat_meta(cdcl.drat_clauses())
+              return Unsat
+            }
+            continue
+          }
+        }
         if !@proof.validate_model(self.pool, self.assertions, model) {
           let block = active_lits.map(l => -l)
           if block.length() == 0 || !cdcl.add_clause_dimacs(block) {
+            self.record_unsat_meta(cdcl.drat_clauses())
             return Unsat
           }
           continue
@@ -1294,6 +1421,11 @@ pub fn SmtContext::eval_script(
           }
           None => raise @ir.ParseError(msg="No model available")
         }
+      "get-unsat-core" => {
+        let core = self.last_core.join(" ")
+        outputs.push("(\{core})")
+      }
+      "get-proof" => outputs.push(self.last_proof)
       "reset" => self.reset()
       "exit" => break
       _ => ()

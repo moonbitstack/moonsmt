@@ -12,6 +12,8 @@ pub(all) enum RegLan {
   ReStar(RegLan)
   RePlus(RegLan)
   ReOpt(RegLan)
+  ReInter(Array[RegLan])
+  ReComp(RegLan)
   ReCategory(@moonucd.Category)
 }
 
@@ -85,6 +87,8 @@ pub fn RegLan::to_regex_pattern(self : RegLan) -> String {
     ReStar(r) => "(?:\{r.to_regex_pattern()})*"
     RePlus(r) => "(?:\{r.to_regex_pattern()})+"
     ReOpt(r) => "(?:\{r.to_regex_pattern()})?"
+    ReInter(_) => ".*"
+    ReComp(_) => ".*"
     ReCategory(cat) => {
       let ranges = cat.ranges()
       if ranges.length() == 0 {
@@ -107,9 +111,343 @@ pub fn RegLan::to_regex_pattern(self : RegLan) -> String {
 }
 
 ///|
-/// Match an entire string against a `RegLan` using `@moonregex` (dotall + unicode).
+/// Return `true` when the regular language accepts the empty string (Brzozowski nullability).
+pub fn re_nullable(re : RegLan) -> Bool {
+  match re {
+    ReNone | ReAllChar | ReRange(_, _) | ReCategory(_) => false
+    ReAll | ReStar(_) | ReOpt(_) => true
+    ReStr(s) => s.length() == 0
+    ReConcat(xs) => {
+      for x in xs {
+        if !re_nullable(x) {
+          return false
+        }
+      }
+      true
+    }
+    ReUnion(xs) => {
+      for x in xs {
+        if re_nullable(x) {
+          return true
+        }
+      }
+      false
+    }
+    RePlus(r) => re_nullable(r)
+    ReInter(xs) => {
+      for x in xs {
+        if !re_nullable(x) {
+          return false
+        }
+      }
+      true
+    }
+    ReComp(r) => !re_nullable(r)
+  }
+}
+
+///|
+/// Compute the Brzozowski derivative of `re` with respect to character `c`.
+pub fn re_deriv(re : RegLan, c : Char) -> RegLan {
+  match re {
+    ReNone => ReNone
+    ReAllChar => ReStr("")
+    ReAll => ReAll
+    ReStr(s) => {
+      let cs = s.to_array()
+      if cs.length() > 0 && cs[0] == c {
+        let rest : Array[Char] = []
+        for i = 1; i < cs.length(); i = i + 1 {
+          rest.push(cs[i])
+        }
+        ReStr(String::from_array(rest))
+      } else {
+        ReNone
+      }
+    }
+    ReRange(lo, hi) => if c >= lo && c <= hi { ReStr("") } else { ReNone }
+    ReCategory(cat) =>
+      if @moonucd.category(c) == cat {
+        ReStr("")
+      } else {
+        ReNone
+      }
+    ReOpt(r) => re_deriv(r, c)
+    ReStar(r) => {
+      let dr = re_deriv(r, c)
+      if dr is ReNone {
+        ReNone
+      } else if dr is ReStr("") {
+        ReStar(r)
+      } else {
+        ReConcat([dr, ReStar(r)])
+      }
+    }
+    RePlus(r) => {
+      let dr = re_deriv(r, c)
+      if dr is ReNone {
+        ReNone
+      } else if dr is ReStr("") {
+        ReStar(r)
+      } else {
+        ReConcat([dr, ReStar(r)])
+      }
+    }
+    ReUnion(xs) => {
+      let ds : Array[RegLan] = []
+      for x in xs {
+        let dx = re_deriv(x, c)
+        if !(dx is ReNone) {
+          ds.push(dx)
+        }
+      }
+      if ds.length() == 0 {
+        ReNone
+      } else if ds.length() == 1 {
+        ds[0]
+      } else {
+        ReUnion(ds)
+      }
+    }
+    ReInter(xs) => {
+      let ds : Array[RegLan] = []
+      for x in xs {
+        let dx = re_deriv(x, c)
+        if dx is ReNone {
+          return ReNone
+        }
+        ds.push(dx)
+      }
+      if ds.length() == 0 {
+        ReAll
+      } else if ds.length() == 1 {
+        ds[0]
+      } else {
+        ReInter(ds)
+      }
+    }
+    ReComp(r) => ReComp(re_deriv(r, c))
+    ReConcat(xs) => {
+      if xs.length() == 0 {
+        return ReNone
+      }
+      let head = xs[0]
+      let tail : Array[RegLan] = []
+      for i = 1; i < xs.length(); i = i + 1 {
+        tail.push(xs[i])
+      }
+      let dhead = re_deriv(head, c)
+      let branch1 : RegLan = if dhead is ReNone {
+        ReNone
+      } else if tail.length() == 0 {
+        dhead
+      } else if dhead is ReStr("") {
+        if tail.length() == 1 {
+          tail[0]
+        } else {
+          ReConcat(tail)
+        }
+      } else {
+        let arr = [dhead]
+        for t in tail {
+          arr.push(t)
+        }
+        ReConcat(arr)
+      }
+      if re_nullable(head) && tail.length() > 0 {
+        let rest_re = if tail.length() == 1 { tail[0] } else { ReConcat(tail) }
+        let branch2 = re_deriv(rest_re, c)
+        match (branch1, branch2) {
+          (ReNone, b) => b
+          (a, ReNone) => a
+          (a, b) => ReUnion([a, b])
+        }
+      } else {
+        branch1
+      }
+    }
+  }
+}
+
+///|
+/// Match an entire string against a `RegLan` using Brzozowski derivatives (supports `ReInter` and `ReComp`).
+pub fn re_matches_deriv(re : RegLan, s : String) -> Bool {
+  let mut cur = re
+  for c in s {
+    cur = re_deriv(cur, c)
+    if cur is ReNone {
+      return false
+    }
+  }
+  re_nullable(cur)
+}
+
+///|
+/// Check whether `re` is empty over a bounded sample alphabet via derivative BFS.
+pub fn re_is_empty(re : RegLan, alphabet~ : String = "ab01") -> Bool {
+  if re_nullable(re) {
+    return false
+  }
+  let queue : Array[RegLan] = [re]
+  let mut head = 0
+  let mut steps = 0
+  while head < queue.length() && steps < 64 {
+    let cur = queue[head]
+    head = head + 1
+    steps = steps + 1
+    for c in alphabet {
+      let next = re_deriv(cur, c)
+      if re_nullable(next) {
+        return false
+      }
+      if !(next is ReNone) && !queue.contains(next) && queue.length() < 64 {
+        queue.push(next)
+      }
+    }
+  }
+  true
+}
+
+///|
+/// Solve a single word equation `lhs == rhs` of string variables and literals
+/// using bounded Nielsen prefix-splitting branch search.
+pub fn solve_word_eq(
+  lhs : Array[String],
+  rhs : Array[String],
+  literals : Map[String, String],
+  max_depth~ : Int32 = 8,
+) -> Map[String, String]? {
+  let assign : Map[String, String] = Map([])
+  for k, v in literals {
+    assign[k] = v
+  }
+  fn expand_side(
+    side : Array[String],
+    env : Map[String, String],
+  ) -> Array[String] {
+    let out : Array[String] = []
+    for sym in side {
+      match env.get(sym) {
+        Some(val) =>
+          for c in val {
+            out.push("#" + c.to_string())
+          }
+        None => out.push(sym)
+      }
+    }
+    out
+  }
+  fn go(
+    ls : Array[String],
+    rs : Array[String],
+    env : Map[String, String],
+    depth : Int32,
+  ) -> Map[String, String]? {
+    let l = expand_side(ls, env)
+    let r = expand_side(rs, env)
+    let mut i = 0
+    while i < l.length() && i < r.length() && l[i] == r[i] {
+      i = i + 1
+    }
+    if i == l.length() && i == r.length() {
+      return Some(env)
+    }
+    if i == l.length() || i == r.length() {
+      let rem = if i == l.length() { r[i:] } else { l[i:] }
+      let next : Map[String, String] = Map([])
+      for k, v in env {
+        next[k] = v
+      }
+      for tok in rem {
+        if tok.has_prefix("#") {
+          return None
+        }
+        next[tok] = ""
+      }
+      return Some(next)
+    }
+    if depth >= max_depth {
+      return None
+    }
+    let a = l[i]
+    let b = r[i]
+    if a.has_prefix("#") && b.has_prefix("#") {
+      return None
+    }
+    let lrem = l[i:].to_owned()
+    let rrem = r[i:].to_owned()
+    if !a.has_prefix("#") {
+      // Branch 1: a = ""
+      let e0 : Map[String, String] = Map([])
+      for k, v in env {
+        e0[k] = v
+      }
+      e0[a] = ""
+      if go(lrem, rrem, e0, depth + 1) is Some(ans) {
+        return Some(ans)
+      }
+      // Branch 2: a consumes leading char of b when b is a literal char
+      if b.has_prefix("#") {
+        let e1 : Map[String, String] = Map([])
+        for k, v in env {
+          e1[k] = v
+        }
+        e1[a] = b[1:].to_owned()
+        if go(lrem, rrem, e1, depth + 1) is Some(ans) {
+          return Some(ans)
+        }
+      }
+    }
+    if !b.has_prefix("#") {
+      let e0 : Map[String, String] = Map([])
+      for k, v in env {
+        e0[k] = v
+      }
+      e0[b] = ""
+      if go(lrem, rrem, e0, depth + 1) is Some(ans) {
+        return Some(ans)
+      }
+      if a.has_prefix("#") {
+        let e1 : Map[String, String] = Map([])
+        for k, v in env {
+          e1[k] = v
+        }
+        e1[b] = a[1:].to_owned()
+        if go(lrem, rrem, e1, depth + 1) is Some(ans) {
+          return Some(ans)
+        }
+      }
+    }
+    None
+  }
+  go(lhs, rhs, assign, 0)
+}
+
+///|
+fn uses_deriv(re : RegLan) -> Bool {
+  match re {
+    ReInter(_) | ReComp(_) => true
+    ReConcat(xs) | ReUnion(xs) => {
+      for x in xs {
+        if uses_deriv(x) {
+          return true
+        }
+      }
+      false
+    }
+    ReStar(r) | RePlus(r) | ReOpt(r) => uses_deriv(r)
+    _ => false
+  }
+}
+
+///|
+/// Match an entire string against a `RegLan` using `@moonregex` (or Brzozowski derivatives for `ReInter`/`ReComp`).
 pub fn re_matches(re : RegLan, s : String) -> Bool {
-  pattern_matches(re.to_regex_pattern(), s)
+  if uses_deriv(re) {
+    re_matches_deriv(re, s)
+  } else {
+    pattern_matches(re.to_regex_pattern(), s)
+  }
 }
 
 ///|
@@ -251,6 +589,18 @@ fn sample_strings(re : RegLan, depth~ : Int32 = 0) -> Array[String] {
       }
       out
     }
+    ReInter(xs) => {
+      let out : Array[String] = []
+      for x in xs {
+        for s in sample_strings(x, depth=depth + 1) {
+          if re_matches_deriv(re, s) && !out.contains(s) {
+            out.push(s)
+          }
+        }
+      }
+      out
+    }
+    ReComp(_) => ["", "a", "b", "0", "1", "aa", "ab"]
     ReCategory(cat) => {
       let ranges = cat.ranges()
       if ranges.length() == 0 {

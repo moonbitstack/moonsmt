@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/fp"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum",
+}
+
+// Values
+pub fn fp_add_f64(Double, Double, rm? : RoundingMode) -> Double
+
+pub fn fp_eq(FpVal, FpVal) -> Bool
+
+pub fn fp_lt(FpVal, FpVal) -> Bool?
+
+pub fn is_non_assoc_witness(Double, Double, Double) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FpFormat {
+  eb : Int32
+  sb : Int32
+}
+pub fn FpFormat::f16() -> Self
+pub fn FpFormat::f32() -> Self
+pub fn FpFormat::f64() -> Self
+
+pub struct FpSolver {
+  // private fields
+}
+pub fn FpSolver::find_non_assoc_witness(Self) -> (Double, Double, Double)?
+pub fn FpSolver::format(Self) -> FpFormat
+pub fn FpSolver::new(format? : FpFormat, rm? : RoundingMode) -> Self
+pub fn FpSolver::rounding_mode(Self) -> RoundingMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FpVal {
+  NaN
+  PosInf
+  NegInf
+  PosZero
+  NegZero
+  Finite(sign~ : Bool, exp~ : Int32, sig~ : UInt64)
+}
+pub fn FpVal::of_f64(Double) -> Self
+pub fn FpVal::to_exact(Self) -> @moonnum.Fraction?
+pub fn FpVal::to_f64(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RoundingMode {
+  Rne
+  Rna
+  Rtp
+  Rtn
+  Rtz
+}
+
+// Type aliases
+
+// Traits

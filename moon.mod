@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsmt"
 
-version = "0.1.4"
+version = "0.1.5"
 
 import {
   "moonbitstack/moongraph@0.3.6",
@@ -33,7 +33,22 @@ keywords = [
   "proof-checker",
   "model-validator",
   "drat",
+  "lrat",
+  "alethe",
   "farkas",
+  "maxsat",
+  "asp",
+  "clingo",
+  "omt",
+  "ic3",
+  "pdr",
+  "nra",
+  "nia",
+  "quantifier-elimination",
+  "separation-logic",
+  "floating-point",
+  "arrays",
+  "datatypes",
   "lra",
   "lia",
   "euf",
@@ -42,7 +57,6 @@ keywords = [
   "bit-vector",
   "strings",
   "deterministic",
-  "moonbit",
 ]
 
 description = "Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/dL/LRA/LIA/BV/Strings), IPASIR-UP TheoryPropagator, ModelValidator and independent DRAT/Farkas proof checking for MoonBit."

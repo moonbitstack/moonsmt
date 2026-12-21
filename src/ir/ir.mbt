@@ -62,6 +62,10 @@ pub(all) enum Op {
   BvAdd
   BvSub
   BvMul
+  BvUdiv
+  BvUrem
+  BvSdiv
+  BvSrem
   BvAnd
   BvOr
   BvXor

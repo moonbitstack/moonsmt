@@ -104,6 +104,7 @@
 </ul></details>
 <details open><summary>euf</summary><ul>
 <li><a href="#euf-eufsolver">EufSolver</a></li>
+<li><a href="#euf-trigger">Trigger</a></li>
 </ul></details>
 <details open><summary>dl</summary><ul>
 <li><a href="#dl-diffconstraint">DiffConstraint</a></li>
@@ -116,17 +117,30 @@
 <li><a href="#lra-lrasolver">LraSolver</a></li>
 </ul></details>
 <details open><summary>lia</summary><ul>
+<li><a href="#lia-diophantine_feasible">diophantine_feasible</a></li>
+<li><a href="#lia-gomory_cut">gomory_cut</a></li>
+<li><a href="#lia-hnf">hnf</a></li>
+<li><a href="#lia-tighten_gcd">tighten_gcd</a></li>
 <li><a href="#lia-intconstraint">IntConstraint</a></li>
+<li><a href="#lia-liapropagator">LiaPropagator</a></li>
 <li><a href="#lia-liasolver">LiaSolver</a></li>
 </ul></details>
 <details open><summary>bv</summary><ul>
+<li><a href="#bv-estimate_clauses">estimate_clauses</a></li>
+<li><a href="#bv-simplify_bv">simplify_bv</a></li>
 <li><a href="#bv-bvencoder">BvEncoder</a></li>
+<li><a href="#bv-spaceestimate">SpaceEstimate</a></li>
 </ul></details>
 <details open><summary>str</summary><ul>
 <li><a href="#str-is_smt_digit">is_smt_digit</a></li>
 <li><a href="#str-is_unicode_digit">is_unicode_digit</a></li>
 <li><a href="#str-pattern_matches">pattern_matches</a></li>
+<li><a href="#str-re_deriv">re_deriv</a></li>
+<li><a href="#str-re_is_empty">re_is_empty</a></li>
 <li><a href="#str-re_matches">re_matches</a></li>
+<li><a href="#str-re_matches_deriv">re_matches_deriv</a></li>
+<li><a href="#str-re_nullable">re_nullable</a></li>
+<li><a href="#str-solve_word_eq">solve_word_eq</a></li>
 <li><a href="#str-str_from_code">str_from_code</a></li>
 <li><a href="#str-str_to_code">str_to_code</a></li>
 <li><a href="#str-unicode_case_fold">unicode_case_fold</a></li>
@@ -137,7 +151,106 @@
 <details open><summary>proof</summary><ul>
 <li><a href="#proof-eval_term">eval_term</a></li>
 <li><a href="#proof-validate_model">validate_model</a></li>
+<li><a href="#proof-verify_alethe">verify_alethe</a></li>
 <li><a href="#proof-verify_drat_empty_clause">verify_drat_empty_clause</a></li>
+<li><a href="#proof-verify_lrat">verify_lrat</a></li>
+<li><a href="#proof-verify_sos_cert">verify_sos_cert</a></li>
+<li><a href="#proof-aletherule">AletheRule</a></li>
+<li><a href="#proof-alethestep">AletheStep</a></li>
+<li><a href="#proof-lratstep">LratStep</a></li>
+<li><a href="#proof-polyterms">PolyTerms</a></li>
+<li><a href="#proof-positivstellensatzcert">PositivstellensatzCert</a></li>
+</ul></details>
+<details open><summary>pre</summary><ul>
+<li><a href="#pre-preprocess">preprocess</a></li>
+<li><a href="#pre-modelconverter">ModelConverter</a></li>
+<li><a href="#pre-preprocessresult">PreprocessResult</a></li>
+<li><a href="#pre-undostep">UndoStep</a></li>
+</ul></details>
+<details open><summary>maxsat</summary><ul>
+<li><a href="#maxsat-maxsatresult">MaxSatResult</a></li>
+<li><a href="#maxsat-maxsatsolver">MaxSatSolver</a></li>
+<li><a href="#maxsat-softclause">SoftClause</a></li>
+</ul></details>
+<details open><summary>asp</summary><ul>
+<li><a href="#asp-is_stable_model">is_stable_model</a></li>
+<li><a href="#asp-parse_aspif">parse_aspif</a></li>
+<li><a href="#asp-solve_stable_models">solve_stable_models</a></li>
+<li><a href="#asp-aspprogram">AspProgram</a></li>
+<li><a href="#asp-asprule">AspRule</a></li>
+</ul></details>
+<details open><summary>fp</summary><ul>
+<li><a href="#fp-fp_add_f64">fp_add_f64</a></li>
+<li><a href="#fp-fp_eq">fp_eq</a></li>
+<li><a href="#fp-fp_lt">fp_lt</a></li>
+<li><a href="#fp-is_non_assoc_witness">is_non_assoc_witness</a></li>
+<li><a href="#fp-fpformat">FpFormat</a></li>
+<li><a href="#fp-fpsolver">FpSolver</a></li>
+<li><a href="#fp-fpval">FpVal</a></li>
+<li><a href="#fp-roundingmode">RoundingMode</a></li>
+</ul></details>
+<details open><summary>arr</summary><ul>
+<li><a href="#arr-arrconstraint">ArrConstraint</a></li>
+<li><a href="#arr-arrexpr">ArrExpr</a></li>
+<li><a href="#arr-arrresult">ArrResult</a></li>
+<li><a href="#arr-arrsolver">ArrSolver</a></li>
+</ul></details>
+<details open><summary>dt</summary><ul>
+<li><a href="#dt-dtresult">DtResult</a></li>
+<li><a href="#dt-dtsolver">DtSolver</a></li>
+<li><a href="#dt-dtterm">DtTerm</a></li>
+</ul></details>
+<details open><summary>icp</summary><ul>
+<li><a href="#icp-icpresult">IcpResult</a></li>
+<li><a href="#icp-icpsolver">IcpSolver</a></li>
+<li><a href="#icp-interval">Interval</a></li>
+<li><a href="#icp-polyconstraint">PolyConstraint</a></li>
+<li><a href="#icp-polyexpr">PolyExpr</a></li>
+<li><a href="#icp-reasonedbox">ReasonedBox</a></li>
+</ul></details>
+<details open><summary>nra</summary><ul>
+<li><a href="#nra-count_real_roots">count_real_roots</a></li>
+<li><a href="#nra-poly_rem">poly_rem</a></li>
+<li><a href="#nra-sturm_sequence">sturm_sequence</a></li>
+<li><a href="#nra-nracmp">NraCmp</a></li>
+<li><a href="#nra-nrasolver">NraSolver</a></li>
+<li><a href="#nra-uniconstraint">UniConstraint</a></li>
+<li><a href="#nra-unipoly">UniPoly</a></li>
+</ul></details>
+<details open><summary>nia</summary><ul>
+<li><a href="#nia-eval_nia_constraint">eval_nia_constraint</a></li>
+<li><a href="#nia-niaconstraint">NiaConstraint</a></li>
+<li><a href="#nia-niamonomial">NiaMonomial</a></li>
+<li><a href="#nia-niasolver">NiaSolver</a></li>
+</ul></details>
+<details open><summary>qe</summary><ul>
+<li><a href="#qe-qe_presburger_exists">qe_presburger_exists</a></li>
+<li><a href="#qe-qe_qbf">qe_qbf</a></li>
+<li><a href="#qe-qe_real_quadratic_exists">qe_real_quadratic_exists</a></li>
+<li><a href="#qe-intatom">IntAtom</a></li>
+<li><a href="#qe-qbfprefix">QbfPrefix</a></li>
+</ul></details>
+<details open><summary>omt</summary><ul>
+<li><a href="#omt-count_models">count_models</a></li>
+<li><a href="#omt-objective">Objective</a></li>
+<li><a href="#omt-omtmode">OmtMode</a></li>
+<li><a href="#omt-omtresult">OmtResult</a></li>
+<li><a href="#omt-omtsolver">OmtSolver</a></li>
+<li><a href="#omt-optdir">OptDir</a></li>
+</ul></details>
+<details open><summary>verify</summary><ul>
+<li><a href="#verify-bmc">bmc</a></li>
+<li><a href="#verify-ic3_pdr">ic3_pdr</a></li>
+<li><a href="#verify-k_induction">k_induction</a></li>
+<li><a href="#verify-verify_inductive_invariant">verify_inductive_invariant</a></li>
+<li><a href="#verify-transsystem">TransSystem</a></li>
+<li><a href="#verify-verifyresult">VerifyResult</a></li>
+</ul></details>
+<details open><summary>sl</summary><ul>
+<li><a href="#sl-heapatom">HeapAtom</a></li>
+<li><a href="#sl-pureatom">PureAtom</a></li>
+<li><a href="#sl-slsolver">SlSolver</a></li>
+<li><a href="#sl-symbolicheap">SymbolicHeap</a></li>
 </ul></details>
 <details open><summary>laws</summary><ul>
 <li><a href="#laws-budget_remaining">budget_remaining</a></li>
@@ -202,7 +315,8 @@
 <div class="api-entry-head"><span class="kind">re-export</span><h3>SmtContext</h3></div>
 <pre class="sig">pub using @smtlib {type SmtContext}</pre>
 <p class="reexport">Re-exported from <a href="#smtlib-smtcontext">@smtlib</a>.</p>
-<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>.</p></div>
+<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>,
+named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</code>), and Nelson-Oppen equality sharing.</p></div>
 </article>
 <article class="api-entry" id="moonsmt-smterror">
 <div class="api-entry-head"><span class="kind">re-export</span><h3>SmtError</h3></div>
@@ -293,7 +407,7 @@
 <article class="api-entry" id="ir-op">
 <div class="api-entry-head"><span class="kind">enum</span><h3>Op</h3></div>
 <pre class="sig">pub(all) enum Op {</pre>
-<ul class="variants"><li><code>Not</code></li><li><code>And</code></li><li><code>Or</code></li><li><code>Xor</code></li><li><code>Implies</code></li><li><code>Eq</code></li><li><code>Add</code></li><li><code>Sub</code></li><li><code>Mul</code></li><li><code>Div</code></li><li><code>Mod</code></li><li><code>Neg</code></li><li><code>Lt</code></li><li><code>Le</code></li><li><code>Gt</code></li><li><code>Ge</code></li><li><code>BvAdd</code></li><li><code>BvSub</code></li><li><code>BvMul</code></li><li><code>BvAnd</code></li><li><code>BvOr</code></li><li><code>BvXor</code></li><li><code>BvNot</code></li><li><code>BvShl</code></li><li><code>BvLshr</code></li><li><code>BvAshr</code></li><li><code>BvUlt</code></li><li><code>BvUle</code></li><li><code>BvSlt</code></li><li><code>BvSle</code></li><li><code>BvConcat</code></li><li><code>BvExtract(hi~ : Int32, lo~ : Int32)</code></li><li><code>StrLen</code></li><li><code>StrConcat</code></li><li><code>StrContains</code></li><li><code>StrPrefixOf</code></li><li><code>StrSuffixOf</code></li><li><code>StrInRe(String)</code></li><li><code>StrToCode</code></li><li><code>StrFromCode</code></li><li><code>StrIsDigit</code></li><li><code>Uf(String)</code></li></ul>
+<ul class="variants"><li><code>Not</code></li><li><code>And</code></li><li><code>Or</code></li><li><code>Xor</code></li><li><code>Implies</code></li><li><code>Eq</code></li><li><code>Add</code></li><li><code>Sub</code></li><li><code>Mul</code></li><li><code>Div</code></li><li><code>Mod</code></li><li><code>Neg</code></li><li><code>Lt</code></li><li><code>Le</code></li><li><code>Gt</code></li><li><code>Ge</code></li><li><code>BvAdd</code></li><li><code>BvSub</code></li><li><code>BvMul</code></li><li><code>BvUdiv</code></li><li><code>BvUrem</code></li><li><code>BvSdiv</code></li><li><code>BvSrem</code></li><li><code>BvAnd</code></li><li><code>BvOr</code></li><li><code>BvXor</code></li><li><code>BvNot</code></li><li><code>BvShl</code></li><li><code>BvLshr</code></li><li><code>BvAshr</code></li><li><code>BvUlt</code></li><li><code>BvUle</code></li><li><code>BvSlt</code></li><li><code>BvSle</code></li><li><code>BvConcat</code></li><li><code>BvExtract(hi~ : Int32, lo~ : Int32)</code></li><li><code>StrLen</code></li><li><code>StrConcat</code></li><li><code>StrContains</code></li><li><code>StrPrefixOf</code></li><li><code>StrSuffixOf</code></li><li><code>StrInRe(String)</code></li><li><code>StrToCode</code></li><li><code>StrFromCode</code></li><li><code>StrIsDigit</code></li><li><code>Uf(String)</code></li></ul>
 <p class="traits">The type derives <code>Compare</code>, <code>Eq</code>, <code>Hash</code>, <code>Debug</code>.</p>
 <div class="doc"><p>Operator of an application term node.</p></div>
 </article>
@@ -458,7 +572,8 @@
 <pre class="sig">pub struct SmtContext {
   pool : @ir.TermPool
 }</pre>
-<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>.</p></div>
+<div class="doc"><p>Stateful DPLL(T) SMT solver context supporting SMT-LIB v2.6 incremental <code>push</code>/<code>pop</code>,
+named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</code>), and Nelson-Oppen equality sharing.</p></div>
 <div class="member" id="smtlib-smtcontext-assert_term">
 <pre class="sig">pub fn SmtContext::assert_term(Self, Int32) -&gt; Unit</pre>
 <div class="doc"><p>Assert a pooled term in the current scope.</p></div></div>
@@ -483,12 +598,18 @@
 <div class="member" id="smtlib-smtcontext-pop">
 <pre class="sig">pub fn SmtContext::pop(Self, levels? : Int32) -&gt; Unit</pre>
 <div class="doc"><p>Close <code>levels</code> incremental scopes, dropping scoped declarations and assertions.</p></div></div>
+<div class="member" id="smtlib-smtcontext-proof_text">
+<pre class="sig">pub fn SmtContext::proof_text(Self) -&gt; String</pre>
+<div class="doc"><p>Return the recorded proof trace text from the most recent unsatisfiable check.</p></div></div>
 <div class="member" id="smtlib-smtcontext-push">
 <pre class="sig">pub fn SmtContext::push(Self) -&gt; Unit</pre>
 <div class="doc"><p>Open an incremental scope that can be restored with <code>pop</code>.</p></div></div>
 <div class="member" id="smtlib-smtcontext-reset">
 <pre class="sig">pub fn SmtContext::reset(Self) -&gt; Unit</pre>
 <div class="doc"><p>Clear declarations, assertions, scopes, and the cached model.</p></div></div>
+<div class="member" id="smtlib-smtcontext-unsat_core">
+<pre class="sig">pub fn SmtContext::unsat_core(Self) -&gt; Array[String]</pre>
+<div class="doc"><p>Return the names of assertions participating in the most recent unsatisfiable core.</p></div></div>
 </article>
 </div>
 </section>
@@ -587,7 +708,9 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <article class="api-entry" id="euf-eufsolver">
 <div class="api-entry-head"><span class="kind">struct</span><h3>EufSolver</h3></div>
 <pre class="sig">pub struct EufSolver</pre>
-<div class="doc"><p>Congruence closure engine for quantifier-free uninterpreted functions (<code>QF_UF</code>).</p></div>
+<div class="doc"><p>Congruence closure engine for quantifier-free uninterpreted functions (<code>QF_UF</code>).
+Includes backtrackable <code>push</code>/<code>pop</code>, a proof forest for minimal equality explanations,
+and basic E-matching trigger instantiation.</p></div>
 <div class="member" id="euf-eufsolver-assert_eq">
 <pre class="sig">pub fn EufSolver::assert_eq(Self, Int32, Int32) -&gt; Unit</pre>
 <div class="doc"><p>Record equality between two pooled terms.</p></div></div>
@@ -600,15 +723,38 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <div class="member" id="euf-eufsolver-conflict_reason">
 <pre class="sig">pub fn EufSolver::conflict_reason(Self) -&gt; String?</pre>
 <div class="doc"><p>Return the congruence conflict message from the last failed check.</p></div></div>
+<div class="member" id="euf-eufsolver-ematch_instances">
+<pre class="sig">pub fn EufSolver::ematch_instances(Self, Trigger) -&gt; Array[Map[String, Int32]]</pre>
+<div class="doc"><p>Instantiate ground variable bindings matching <code>trigger</code> against registered UF terms.</p></div></div>
+<div class="member" id="euf-eufsolver-explain_eq">
+<pre class="sig">pub fn EufSolver::explain_eq(Self, Int32, Int32) -&gt; Array[(Int32, Int32)]</pre>
+<div class="doc"><p>Return the shortest equality explanation path between <code>a</code> and <code>b</code> in the proof forest.</p></div></div>
+<div class="member" id="euf-eufsolver-minimal_conflict">
+<pre class="sig">pub fn EufSolver::minimal_conflict(Self) -&gt; Array[(Int32, Int32)]</pre>
+<div class="doc"><p>Return the minimal equality chain explaining the most recent conflict, or <code>[]</code>.</p></div></div>
 <div class="member" id="euf-eufsolver-new">
 <pre class="sig">pub fn EufSolver::new() -&gt; Self</pre>
 <div class="doc"><p>Create an empty congruence-closure engine.</p></div></div>
+<div class="member" id="euf-eufsolver-pop">
+<pre class="sig">pub fn EufSolver::pop(Self, levels? : Int32) -&gt; Unit</pre>
+<div class="doc"><p>Restore <code>levels</code> scopes back by truncating logs and rebuilding the proof forest.</p></div></div>
+<div class="member" id="euf-eufsolver-push">
+<pre class="sig">pub fn EufSolver::push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Save the current equality, disequality, and term state for backtracking.</p></div></div>
 <div class="member" id="euf-eufsolver-register_term">
 <pre class="sig">pub fn EufSolver::register_term(Self, @ir.TermPool, Int32) -&gt; Unit</pre>
 <div class="doc"><p>Register all UF application terms from the pool so congruence closure can propagate.</p></div></div>
 <div class="member" id="euf-eufsolver-rep">
 <pre class="sig">pub fn EufSolver::rep(Self, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Return equivalence class representative id for a term (used to build Uninterpreted model values).</p></div></div>
+</article>
+<article class="api-entry" id="euf-trigger">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Trigger</h3></div>
+<pre class="sig">pub(all) struct Trigger {
+  fn_name : String
+  var_args : Array[String]
+}</pre>
+<div class="doc"><p>Quantifier pattern trigger for E-matching ground instantiation.</p></div>
 </article>
 </div>
 </section>
@@ -700,6 +846,29 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <section class="pkg-section" id="pkg-lia">
 <div class="pkg-head"><h2>lia</h2><span class="route">moonbitstack/moonsmt/lia</span></div>
 <p class="pkg-intro lang-en">Branch-and-bound integer linear arithmetic built on the rational core.</p><p class="pkg-intro lang-zh" lang="zh-CN">构建于有理数核之上的分支定界整数线性算术。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="lia-diophantine_feasible">
+<div class="api-entry-head"><span class="kind">fn</span><h3>diophantine_feasible</h3></div>
+<pre class="sig">pub fn diophantine_feasible(Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Bool</pre>
+<div class="doc"><p>Compute integer GCD screening on a single linear Diophantine equality <code>sum(a_i * x_i) = rhs</code>.
+Returns <code>false</code> when <code>gcd(a_1, ..., a_n)</code> does not divide <code>rhs</code>.</p></div>
+</article>
+<article class="api-entry" id="lia-gomory_cut">
+<div class="api-entry-head"><span class="kind">fn</span><h3>gomory_cut</h3></div>
+<pre class="sig">pub fn gomory_cut(Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -&gt; IntConstraint</pre>
+<div class="doc"><p>Generate a Gomory fractional cut <code>sum(floor(a_i) * x_i) &lt;= floor(rhs)</code> from a rational row.</p></div>
+</article>
+<article class="api-entry" id="lia-hnf">
+<div class="api-entry-head"><span class="kind">fn</span><h3>hnf</h3></div>
+<pre class="sig">pub fn hnf(Array[Array[@bigint.BigInt]]) -&gt; Array[Array[@bigint.BigInt]]</pre>
+<div class="doc"><p>Compute a column-reduced Hermite Normal Form (HNF) copy of an integer matrix.</p></div>
+</article>
+<article class="api-entry" id="lia-tighten_gcd">
+<div class="api-entry-head"><span class="kind">fn</span><h3>tighten_gcd</h3></div>
+<pre class="sig">pub fn tighten_gcd(IntConstraint) -&gt; IntConstraint</pre>
+<div class="doc"><p>Tighten an integer inequality by dividing all coefficients by their GCD and flooring the RHS.</p></div>
+</article>
+</div>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="lia-intconstraint">
 <div class="api-entry-head"><span class="kind">struct</span><h3>IntConstraint</h3></div>
@@ -709,10 +878,22 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 }</pre>
 <div class="doc"><p>Linear integer constraint <code>sum(a_i * x_i) &lt;= rhs</code> (with integer coefficients and rhs).</p></div>
 </article>
+<article class="api-entry" id="lia-liapropagator">
+<div class="api-entry-head"><span class="kind">struct</span><h3>LiaPropagator</h3></div>
+<pre class="sig">pub struct LiaPropagator</pre>
+<div class="doc"><p>CDCL(T) <code>TheoryPropagator</code> adapter coupling integer constraints directly to <code>@sat.CdclSolver</code>.</p></div>
+<div class="member" id="lia-liapropagator-bind_lit">
+<pre class="sig">pub fn LiaPropagator::bind_lit(Self, Int32, IntConstraint) -&gt; Unit</pre>
+<div class="doc"><p>Bind DIMACS literal <code>lit</code> (and its negation) to integer inequality <code>constraint</code>.</p></div></div>
+<div class="member" id="lia-liapropagator-new">
+<pre class="sig">pub fn LiaPropagator::new(Array[String]) -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>LiaPropagator</code> over the declared integer variable names.</p></div></div>
+</article>
 <article class="api-entry" id="lia-liasolver">
 <div class="api-entry-head"><span class="kind">struct</span><h3>LiaSolver</h3></div>
 <pre class="sig">pub struct LiaSolver</pre>
-<div class="doc"><p>Branch-and-bound solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>.</p></div>
+<div class="doc"><p>Branch-and-bound solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>, with GCD/HNF
+Diophantine feasibility screening and Gomory fractional cut generation.</p></div>
 <div class="member" id="lia-liasolver-add_eq">
 <pre class="sig">pub fn LiaSolver::add_eq(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
 <div class="doc"><p>Add equality <code>sum(a_i * x_i) == rhs</code>.</p></div></div>
@@ -734,6 +915,18 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <section class="pkg-section" id="pkg-bv">
 <div class="pkg-head"><h2>bv</h2><span class="route">moonbitstack/moonsmt/bv</span></div>
 <p class="pkg-intro lang-en">Bit-blasting encoder and decoder from fixed-width bit-vectors into CDCL clauses.</p><p class="pkg-intro lang-zh" lang="zh-CN">定宽位向量到 CDCL 子句的位爆破编码与解码。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="bv-estimate_clauses">
+<div class="api-entry-head"><span class="kind">fn</span><h3>estimate_clauses</h3></div>
+<pre class="sig">pub fn estimate_clauses(@ir.TermPool, Int32, lazy_threshold? : Int32) -&gt; SpaceEstimate</pre>
+<div class="doc"><p>Estimate the number of CNF clauses required to bit-blast <code>tid</code>.</p></div>
+</article>
+<article class="api-entry" id="bv-simplify_bv">
+<div class="api-entry-head"><span class="kind">fn</span><h3>simplify_bv</h3></div>
+<pre class="sig">pub fn simplify_bv(@ir.TermPool, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Word-level algebraic simplifier reducing bit-vector terms before bit-blasting.</p></div>
+</article>
+</div>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="bv-bvencoder">
 <div class="api-entry-head"><span class="kind">struct</span><h3>BvEncoder</h3></div>
@@ -753,6 +946,14 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <div class="member" id="bv-bvencoder-new">
 <pre class="sig">pub fn BvEncoder::new(@sat.CdclSolver) -&gt; Self</pre>
 <div class="doc"><p>Create an encoder bound to a CDCL solver, initializing its constant literals.</p></div></div>
+</article>
+<article class="api-entry" id="bv-spaceestimate">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SpaceEstimate</h3></div>
+<pre class="sig">pub(all) struct SpaceEstimate {
+  clauses : Int32
+  prefer_lazy : Bool
+}</pre>
+<div class="doc"><p>Estimated clause budget report guiding eager vs. lazy bit-blasting.</p></div>
 </article>
 </div>
 </section>
@@ -775,10 +976,36 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <pre class="sig">pub fn pattern_matches(String, String) -&gt; Bool</pre>
 <div class="doc"><p>Match an entire string against a pre-compiled <code>@moonregex</code> pattern string.</p></div>
 </article>
+<article class="api-entry" id="str-re_deriv">
+<div class="api-entry-head"><span class="kind">fn</span><h3>re_deriv</h3></div>
+<pre class="sig">pub fn re_deriv(RegLan, Char) -&gt; RegLan</pre>
+<div class="doc"><p>Compute the Brzozowski derivative of <code>re</code> with respect to character <code>c</code>.</p></div>
+</article>
+<article class="api-entry" id="str-re_is_empty">
+<div class="api-entry-head"><span class="kind">fn</span><h3>re_is_empty</h3></div>
+<pre class="sig">pub fn re_is_empty(RegLan, alphabet? : String) -&gt; Bool</pre>
+<div class="doc"><p>Check whether <code>re</code> is empty over a bounded sample alphabet via derivative BFS.</p></div>
+</article>
 <article class="api-entry" id="str-re_matches">
 <div class="api-entry-head"><span class="kind">fn</span><h3>re_matches</h3></div>
 <pre class="sig">pub fn re_matches(RegLan, String) -&gt; Bool</pre>
-<div class="doc"><p>Match an entire string against a <code>RegLan</code> using <code>@moonregex</code> (dotall + unicode).</p></div>
+<div class="doc"><p>Match an entire string against a <code>RegLan</code> using <code>@moonregex</code> (or Brzozowski derivatives for <code>ReInter</code>/<code>ReComp</code>).</p></div>
+</article>
+<article class="api-entry" id="str-re_matches_deriv">
+<div class="api-entry-head"><span class="kind">fn</span><h3>re_matches_deriv</h3></div>
+<pre class="sig">pub fn re_matches_deriv(RegLan, String) -&gt; Bool</pre>
+<div class="doc"><p>Match an entire string against a <code>RegLan</code> using Brzozowski derivatives (supports <code>ReInter</code> and <code>ReComp</code>).</p></div>
+</article>
+<article class="api-entry" id="str-re_nullable">
+<div class="api-entry-head"><span class="kind">fn</span><h3>re_nullable</h3></div>
+<pre class="sig">pub fn re_nullable(RegLan) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when the regular language accepts the empty string (Brzozowski nullability).</p></div>
+</article>
+<article class="api-entry" id="str-solve_word_eq">
+<div class="api-entry-head"><span class="kind">fn</span><h3>solve_word_eq</h3></div>
+<pre class="sig">pub fn solve_word_eq(Array[String], Array[String], Map[String, String], max_depth? : Int32) -&gt; Map[String, String]?</pre>
+<div class="doc"><p>Solve a single word equation <code>lhs == rhs</code> of string variables and literals
+using bounded Nielsen prefix-splitting branch search.</p></div>
 </article>
 <article class="api-entry" id="str-str_from_code">
 <div class="api-entry-head"><span class="kind">fn</span><h3>str_from_code</h3></div>
@@ -805,7 +1032,7 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <article class="api-entry" id="str-reglan">
 <div class="api-entry-head"><span class="kind">enum</span><h3>RegLan</h3></div>
 <pre class="sig">pub(all) enum RegLan {</pre>
-<ul class="variants"><li><code>ReNone</code></li><li><code>ReAllChar</code></li><li><code>ReAll</code></li><li><code>ReStr(String)</code></li><li><code>ReRange(Char, Char)</code></li><li><code>ReConcat(Array[RegLan])</code></li><li><code>ReUnion(Array[RegLan])</code></li><li><code>ReStar(RegLan)</code></li><li><code>RePlus(RegLan)</code></li><li><code>ReOpt(RegLan)</code></li><li><code>ReCategory(@moonucd.Category)</code></li></ul>
+<ul class="variants"><li><code>ReNone</code></li><li><code>ReAllChar</code></li><li><code>ReAll</code></li><li><code>ReStr(String)</code></li><li><code>ReRange(Char, Char)</code></li><li><code>ReConcat(Array[RegLan])</code></li><li><code>ReUnion(Array[RegLan])</code></li><li><code>ReStar(RegLan)</code></li><li><code>RePlus(RegLan)</code></li><li><code>ReOpt(RegLan)</code></li><li><code>ReInter(Array[RegLan])</code></li><li><code>ReComp(RegLan)</code></li><li><code>ReCategory(@moonucd.Category)</code></li></ul>
 <p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
 <div class="doc"><p>Regular language AST (<code>QF_S</code> / <code>QF_SLIA</code> regex terms).</p></div>
 <div class="member" id="str-reglan-to_regex_pattern">
@@ -863,7 +1090,7 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 </section>
 <section class="pkg-section" id="pkg-proof">
 <div class="pkg-head"><h2>proof</h2><span class="route">moonbitstack/moonsmt/proof</span></div>
-<p class="pkg-intro lang-en">Independent term evaluation, model validation and DRAT empty-clause checking.</p><p class="pkg-intro lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT 空子句检查。</p>
+<p class="pkg-intro lang-en">Independent term evaluation, model validation and DRAT/LRAT/Alethe/SOS proof checking.</p><p class="pkg-intro lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT/LRAT/Alethe/SOS 证书检查。</p>
 <div class="api-group"><div class="api-group-title">Functions</div>
 <article class="api-entry" id="proof-eval_term">
 <div class="api-entry-head"><span class="kind">fn</span><h3>eval_term</h3></div>
@@ -876,10 +1103,745 @@ Used by <code>ModelValidator</code> as the zero-false-answer gate before returni
 <pre class="sig">pub fn validate_model(@ir.TermPool, Array[Int32], @ir.Model) -&gt; Bool</pre>
 <div class="doc"><p>Validate that every original unsimplified assertion evaluates to <code>true</code> under <code>model</code>.</p></div>
 </article>
+<article class="api-entry" id="proof-verify_alethe">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_alethe</h3></div>
+<pre class="sig">pub fn verify_alethe(Array[AletheStep]) -&gt; Bool</pre>
+<div class="doc"><p>Verify an Alethe proof trace derives the empty clause via valid resolution/equality steps.</p></div>
+</article>
 <article class="api-entry" id="proof-verify_drat_empty_clause">
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_drat_empty_clause</h3></div>
 <pre class="sig">pub fn verify_drat_empty_clause(Array[Array[Int32]]) -&gt; Bool</pre>
 <div class="doc"><p>Verify that a DRAT proof trace ends with an empty conflict clause <code>[]</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-verify_lrat">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_lrat</h3></div>
+<pre class="sig">pub fn verify_lrat(Array[Array[Int32]], Array[LratStep]) -&gt; Bool</pre>
+<div class="doc"><p>Verify an LRAT unsatisfiability proof against initial 1-based CNF clauses in linear time.</p></div>
+</article>
+<article class="api-entry" id="proof-verify_sos_cert">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_sos_cert</h3></div>
+<pre class="sig">pub fn verify_sos_cert(PositivstellensatzCert) -&gt; Bool</pre>
+<div class="doc"><p>Verify a Positivstellensatz SOS certificate by exact rational polynomial identity <code>sum(w_i * p_i^2) + residual == -1</code> with <code>w_i &gt;= 0</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="proof-aletherule">
+<div class="api-entry-head"><span class="kind">enum</span><h3>AletheRule</h3></div>
+<pre class="sig">pub(all) enum AletheRule {</pre>
+<ul class="variants"><li><code>Assume(clause~ : Array[Int32])</code></li><li><code>Tautology(clause~ : Array[Int32])</code></li><li><code>Resolution(p1~ : Int32, p2~ : Int32, pivot~ : Int32, conclusion~ : Array[Int32])</code></li><li><code>Transitivity(lhs~ : String, mid~ : String, rhs~ : String)</code></li><li><code>Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])</code></li></ul>
+<div class="doc"><p>A single inference rule step in an Alethe first-order proof trace.</p></div>
+</article>
+<article class="api-entry" id="proof-alethestep">
+<div class="api-entry-head"><span class="kind">struct</span><h3>AletheStep</h3></div>
+<pre class="sig">pub(all) struct AletheStep {
+  id : Int32
+  rule : AletheRule
+}</pre>
+<div class="doc"><p>One numbered step of an Alethe proof.</p></div>
+</article>
+<article class="api-entry" id="proof-lratstep">
+<div class="api-entry-head"><span class="kind">enum</span><h3>LratStep</h3></div>
+<pre class="sig">pub(all) enum LratStep {</pre>
+<ul class="variants"><li><code>Add(id~ : Int32, clause~ : Array[Int32], hints~ : Array[Int32])</code></li><li><code>Delete(ids~ : Array[Int32])</code></li></ul>
+<div class="doc"><p>A single step in an LRAT unsatisfiability proof.</p></div>
+</article>
+<article class="api-entry" id="proof-polyterms">
+<div class="api-entry-head"><span class="kind">struct</span><h3>PolyTerms</h3></div>
+<pre class="sig">pub(all) struct PolyTerms {
+  terms : Array[(String, @moonnum.Fraction)]
+}</pre>
+<div class="doc"><p>Sparse rational multivariate polynomial represented as <code>(exponent_key -&gt; coeff)</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-positivstellensatzcert">
+<div class="api-entry-head"><span class="kind">struct</span><h3>PositivstellensatzCert</h3></div>
+<pre class="sig">pub(all) struct PositivstellensatzCert {
+  weights : Array[@moonnum.Fraction]
+  squares : Array[PolyTerms]
+  residual : PolyTerms
+}</pre>
+<div class="doc"><p>Sum-of-squares Positivstellensatz certificate proving <code>sum(w_i * p_i^2) + const == -1</code>.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-pre">
+<div class="pkg-head"><h2>pre</h2><span class="route">moonbitstack/moonsmt/pre</span></div>
+<p class="pkg-intro lang-en">Reversible preprocessing with ModelConverter undo stack.</p><p class="pkg-intro lang-zh" lang="zh-CN">带 ModelConverter 逆变换栈的可逆预处理器。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="pre-preprocess">
+<div class="api-entry-head"><span class="kind">fn</span><h3>preprocess</h3></div>
+<pre class="sig">pub fn preprocess(@ir.TermPool, Array[Int32]) -&gt; PreprocessResult</pre>
+<div class="doc"><p>Apply reversible equality variable elimination, Ackermannization helpers,
+and constant folding, returning reduced assertions and a <code>ModelConverter</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="pre-modelconverter">
+<div class="api-entry-head"><span class="kind">struct</span><h3>ModelConverter</h3></div>
+<pre class="sig">pub struct ModelConverter</pre>
+<div class="doc"><p>Reversible undo stack reconstructing original-variable models after preprocessing.</p></div>
+<div class="member" id="pre-modelconverter-length">
+<pre class="sig">pub fn ModelConverter::length(Self) -&gt; Int32</pre>
+<div class="doc"><p>Return the number of recorded undo steps.</p></div></div>
+<div class="member" id="pre-modelconverter-new">
+<pre class="sig">pub fn ModelConverter::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>ModelConverter</code>.</p></div></div>
+<div class="member" id="pre-modelconverter-push_elim">
+<pre class="sig">pub fn ModelConverter::push_elim(Self, String, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Record a variable elimination substitution <code>name := expr</code>.</p></div></div>
+<div class="member" id="pre-modelconverter-push_ite">
+<pre class="sig">pub fn ModelConverter::push_ite(Self, String, Int32, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Record an <code>ite</code> lifting auxiliary definition.</p></div></div>
+<div class="member" id="pre-modelconverter-restore">
+<pre class="sig">pub fn ModelConverter::restore(Self, @ir.TermPool, @ir.Model) -&gt; @ir.Model</pre>
+<div class="doc"><p>Restore eliminated variables into <code>model</code> in reverse transformation order.</p></div></div>
+</article>
+<article class="api-entry" id="pre-preprocessresult">
+<div class="api-entry-head"><span class="kind">struct</span><h3>PreprocessResult</h3></div>
+<pre class="sig">pub(all) struct PreprocessResult {
+  assertions : Array[Int32]
+  converter : ModelConverter
+}</pre>
+<div class="doc"><p>Output of <code>preprocess</code>: simplified assertions plus the reversible <code>ModelConverter</code>.</p></div>
+</article>
+<article class="api-entry" id="pre-undostep">
+<div class="api-entry-head"><span class="kind">enum</span><h3>UndoStep</h3></div>
+<pre class="sig">pub(all) enum UndoStep {</pre>
+<ul class="variants"><li><code>ElimVar(name~ : String, expr~ : Int32)</code></li><li><code>DefSubst(name~ : String, expr~ : Int32)</code></li><li><code>IteLift(aux_name~ : String, cond~ : Int32, then_br~ : Int32, else_br~ : Int32)</code></li></ul>
+<div class="doc"><p>A single reversible transformation recorded during preprocessing.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-maxsat">
+<div class="pkg-head"><h2>maxsat</h2><span class="route">moonbitstack/moonsmt/maxsat</span></div>
+<p class="pkg-intro lang-en">Weighted partial MaxSAT solver over CDCL with relaxation counters.</p><p class="pkg-intro lang-zh" lang="zh-CN">基于 CDCL 的加权部分 MaxSAT 求解器。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="maxsat-maxsatresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>MaxSatResult</h3></div>
+<pre class="sig">pub(all) enum MaxSatResult {</pre>
+<ul class="variants"><li><code>Optimal(cost~ : Int64, model~ : Array[Bool])</code></li><li><code>Unsat</code></li></ul>
+<div class="doc"><p>Outcome of <code>MaxSatSolver::solve</code>.</p></div>
+</article>
+<article class="api-entry" id="maxsat-maxsatsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>MaxSatSolver</h3></div>
+<pre class="sig">pub struct MaxSatSolver</pre>
+<div class="doc"><p>Weighted partial MaxSAT solver using core-guided relaxation over <code>@sat.CdclSolver</code>.</p></div>
+<div class="member" id="maxsat-maxsatsolver-add_hard">
+<pre class="sig">pub fn MaxSatSolver::add_hard(Self, Array[Int32]) -&gt; Unit</pre>
+<div class="doc"><p>Add a hard clause that must be satisfied.</p></div></div>
+<div class="member" id="maxsat-maxsatsolver-add_soft">
+<pre class="sig">pub fn MaxSatSolver::add_soft(Self, Array[Int32], weight? : Int64) -&gt; Unit</pre>
+<div class="doc"><p>Add a soft clause with non-negative <code>weight</code> incurred when falsified.</p></div></div>
+<div class="member" id="maxsat-maxsatsolver-ensure_vars">
+<pre class="sig">pub fn MaxSatSolver::ensure_vars(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Ensure at least <code>n</code> Boolean variables exist.</p></div></div>
+<div class="member" id="maxsat-maxsatsolver-new">
+<pre class="sig">pub fn MaxSatSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty MaxSAT solver.</p></div></div>
+<div class="member" id="maxsat-maxsatsolver-solve">
+<pre class="sig">pub fn MaxSatSolver::solve(Self) -&gt; MaxSatResult</pre>
+<div class="doc"><p>Solve the weighted partial MaxSAT instance and return the minimum falsified soft weight and model.</p></div></div>
+</article>
+<article class="api-entry" id="maxsat-softclause">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SoftClause</h3></div>
+<pre class="sig">pub(all) struct SoftClause {
+  lits : Array[Int32]
+  weight : Int64
+}</pre>
+<div class="doc"><p>A weighted soft clause in a partial weighted MaxSAT instance.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-asp">
+<div class="pkg-head"><h2>asp</h2><span class="route">moonbitstack/moonsmt/asp</span></div>
+<p class="pkg-intro lang-en">Answer Set Programming (ASPIF) stable model solver via Clark completion and reduct check.</p><p class="pkg-intro lang-zh" lang="zh-CN">基于 Clark 完备与约简核验的回答集编程（ASPIF）稳定模型求解器。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="asp-is_stable_model">
+<div class="api-entry-head"><span class="kind">fn</span><h3>is_stable_model</h3></div>
+<pre class="sig">pub fn is_stable_model(AspProgram, Array[Bool]) -&gt; Bool</pre>
+<div class="doc"><p>Verify whether candidate model <code>model</code> is a stable model (Gelfond-Lifschitz reduct least fixpoint).</p></div>
+</article>
+<article class="api-entry" id="asp-parse_aspif">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_aspif</h3></div>
+<pre class="sig">pub fn parse_aspif(StringView) -&gt; AspProgram</pre>
+<div class="doc"><p>Parse a minimal ASPIF v1 program text into an <code>AspProgram</code>.</p></div>
+</article>
+<article class="api-entry" id="asp-solve_stable_models">
+<div class="api-entry-head"><span class="kind">fn</span><h3>solve_stable_models</h3></div>
+<pre class="sig">pub fn solve_stable_models(AspProgram, limit? : Int32) -&gt; Array[Array[Int32]]</pre>
+<div class="doc"><p>Enumerate stable models of <code>prog</code> (up to <code>limit</code>) via Clark completion + loop-formula blocking.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="asp-aspprogram">
+<div class="api-entry-head"><span class="kind">struct</span><h3>AspProgram</h3></div>
+<pre class="sig">pub(all) struct AspProgram {
+  num_atoms : Int32
+  rules : Array[AspRule]
+}</pre>
+<div class="doc"><p>An answer-set program represented by integer atom IDs <code>1..=num_atoms</code>.</p></div>
+</article>
+<article class="api-entry" id="asp-asprule">
+<div class="api-entry-head"><span class="kind">struct</span><h3>AspRule</h3></div>
+<pre class="sig">pub(all) struct AspRule {
+  head : Int32
+  pos : Array[Int32]
+  neg : Array[Int32]
+}</pre>
+<div class="doc"><p>A normal ASP rule <code>head :- pos_body, not neg_body.</code> (<code>head = 0</code> encodes an integrity constraint).</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-fp">
+<div class="pkg-head"><h2>fp</h2><span class="route">moonbitstack/moonsmt/fp</span></div>
+<p class="pkg-intro lang-en">IEEE-754 floating-point theory values, exact conversion and non-associativity witnesses.</p><p class="pkg-intro lang-zh" lang="zh-CN">IEEE-754 浮点理论值、精确有理转换与结合律失效反例构造。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="fp-fp_add_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_add_f64</h3></div>
+<pre class="sig">pub fn fp_add_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Round a <code>Double</code> to binary32 precision under the specified IEEE-754 rounding mode.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_eq">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_eq</h3></div>
+<pre class="sig">pub fn fp_eq(FpVal, FpVal) -&gt; Bool</pre>
+<div class="doc"><p>Bit-exact IEEE-754 equality (treating <code>+0.0 == -0.0</code> and <code>NaN != NaN</code> per SMT-LIB <code>fp.eq</code>).</p></div>
+</article>
+<article class="api-entry" id="fp-fp_lt">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_lt</h3></div>
+<pre class="sig">pub fn fp_lt(FpVal, FpVal) -&gt; Bool?</pre>
+<div class="doc"><p>IEEE-754 total ordering comparison on exact <code>FpVal</code> values, or <code>None</code> when either operand is <code>NaN</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-is_non_assoc_witness">
+<div class="api-entry-head"><span class="kind">fn</span><h3>is_non_assoc_witness</h3></div>
+<pre class="sig">pub fn is_non_assoc_witness(Double, Double, Double) -&gt; Bool</pre>
+<div class="doc"><p>Check whether three concrete binary64 values witness floating-point addition non-associativity:
+<code>(a + b) + c != a + (b + c)</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="fp-fpformat">
+<div class="api-entry-head"><span class="kind">struct</span><h3>FpFormat</h3></div>
+<pre class="sig">pub(all) struct FpFormat {
+  eb : Int32
+  sb : Int32
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>IEEE-754 floating-point format parameters (exponent and significand bit widths).</p></div>
+<div class="member" id="fp-fpformat-f16">
+<pre class="sig">pub fn FpFormat::f16() -&gt; Self</pre>
+<div class="doc"><p>Standard IEEE-754 binary16 format.</p></div></div>
+<div class="member" id="fp-fpformat-f32">
+<pre class="sig">pub fn FpFormat::f32() -&gt; Self</pre>
+<div class="doc"><p>Standard IEEE-754 binary32 format.</p></div></div>
+<div class="member" id="fp-fpformat-f64">
+<pre class="sig">pub fn FpFormat::f64() -&gt; Self</pre>
+<div class="doc"><p>Standard IEEE-754 binary64 format.</p></div></div>
+</article>
+<article class="api-entry" id="fp-fpsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>FpSolver</h3></div>
+<pre class="sig">pub struct FpSolver</pre>
+<div class="doc"><p>Floating-point constraint solver searching candidate IEEE-754 values with exact verification.</p></div>
+<div class="member" id="fp-fpsolver-find_non_assoc_witness">
+<pre class="sig">pub fn FpSolver::find_non_assoc_witness(Self) -&gt; (Double, Double, Double)?</pre>
+<div class="doc"><p>Construct a verified binary64 witness <code>(a, b, c)</code> showing <code>(a + b) + c != a + (b + c)</code>.</p></div></div>
+<div class="member" id="fp-fpsolver-format">
+<pre class="sig">pub fn FpSolver::format(Self) -&gt; FpFormat</pre>
+<div class="doc"><p>Return the configured floating-point format.</p></div></div>
+<div class="member" id="fp-fpsolver-new">
+<pre class="sig">pub fn FpSolver::new(format? : FpFormat, rm? : RoundingMode) -&gt; Self</pre>
+<div class="doc"><p>Create a new <code>FpSolver</code> for <code>format</code> and rounding mode <code>rm</code>.</p></div></div>
+<div class="member" id="fp-fpsolver-rounding_mode">
+<pre class="sig">pub fn FpSolver::rounding_mode(Self) -&gt; RoundingMode</pre>
+<div class="doc"><p>Return the configured IEEE-754 rounding mode.</p></div></div>
+</article>
+<article class="api-entry" id="fp-fpval">
+<div class="api-entry-head"><span class="kind">enum</span><h3>FpVal</h3></div>
+<pre class="sig">pub(all) enum FpVal {</pre>
+<ul class="variants"><li><code>NaN</code></li><li><code>PosInf</code></li><li><code>NegInf</code></li><li><code>PosZero</code></li><li><code>NegZero</code></li><li><code>Finite(sign~ : Bool, exp~ : Int32, sig~ : UInt64)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Exact symbolic IEEE-754 floating-point value representation.</p></div>
+<div class="member" id="fp-fpval-of_f64">
+<pre class="sig">pub fn FpVal::of_f64(Double) -&gt; Self</pre>
+<div class="doc"><p>Classify an IEEE-754 binary64 <code>Double</code> into an exact <code>FpVal</code>.</p></div></div>
+<div class="member" id="fp-fpval-to_exact">
+<pre class="sig">pub fn FpVal::to_exact(Self) -&gt; @moonnum.Fraction?</pre>
+<div class="doc"><p>Return the exact rational value of a finite or zero <code>FpVal</code>, or <code>None</code> for NaN/Inf.</p></div></div>
+<div class="member" id="fp-fpval-to_f64">
+<pre class="sig">pub fn FpVal::to_f64(Self) -&gt; Double</pre>
+<div class="doc"><p>Convert an <code>FpVal</code> back to a <code>Double</code> (exact for binary64 values).</p></div></div>
+</article>
+<article class="api-entry" id="fp-roundingmode">
+<div class="api-entry-head"><span class="kind">enum</span><h3>RoundingMode</h3></div>
+<pre class="sig">pub(all) enum RoundingMode {</pre>
+<ul class="variants"><li><code>Rne</code></li><li><code>Rna</code></li><li><code>Rtp</code></li><li><code>Rtn</code></li><li><code>Rtz</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>IEEE-754 rounding modes.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-arr">
+<div class="pkg-head"><h2>arr</h2><span class="route">moonbitstack/moonsmt/arr</span></div>
+<p class="pkg-intro lang-en">Extensional array theory solver (QF_AX) with McCarthy read-over-write rules.</p><p class="pkg-intro lang-zh" lang="zh-CN">外延数组理论（QF_AX）与 McCarthy 读写公理求解器。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="arr-arrconstraint">
+<div class="api-entry-head"><span class="kind">enum</span><h3>ArrConstraint</h3></div>
+<pre class="sig">pub(all) enum ArrConstraint {</pre>
+<ul class="variants"><li><code>ArrEq(ArrExpr, ArrExpr)</code></li><li><code>ArrNeq(ArrExpr, ArrExpr)</code></li><li><code>SelectEq(ArrExpr, Int32, Int32)</code></li><li><code>SelectNeq(ArrExpr, Int32, Int32)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Constraint over symbolic array expressions and integer index/value IDs.</p></div>
+</article>
+<article class="api-entry" id="arr-arrexpr">
+<div class="api-entry-head"><span class="kind">enum</span><h3>ArrExpr</h3></div>
+<pre class="sig">pub(all) enum ArrExpr {</pre>
+<ul class="variants"><li><code>Var(String)</code></li><li><code>Const(Int32)</code></li><li><code>Store(ArrExpr, Int32, Int32)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Symbolic array expression in McCarthy's theory of extensional arrays (<code>QF_AX</code>).</p></div>
+</article>
+<article class="api-entry" id="arr-arrresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>ArrResult</h3></div>
+<pre class="sig">pub(all) enum ArrResult {</pre>
+<ul class="variants"><li><code>Sat(Map[String, Map[Int32, Int32]])</code></li><li><code>Unsat</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Outcome of <code>ArrSolver::check</code>.</p></div>
+</article>
+<article class="api-entry" id="arr-arrsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>ArrSolver</h3></div>
+<pre class="sig">pub struct ArrSolver</pre>
+<div class="doc"><p>Decision procedure for quantifier-free extensional arrays (<code>QF_AX</code>) implementing
+McCarthy read-over-write axioms (same-index / diff-index case splits) and extensionality.</p></div>
+<div class="member" id="arr-arrsolver-add">
+<pre class="sig">pub fn ArrSolver::add(Self, ArrConstraint) -&gt; Unit</pre>
+<div class="doc"><p>Assert an array equality, disequality, or <code>select</code> constraint.</p></div></div>
+<div class="member" id="arr-arrsolver-check">
+<pre class="sig">pub fn ArrSolver::check(Self) -&gt; ArrResult</pre>
+<div class="doc"><p>Check satisfiability using read-over-write reduction and extensionality checking.</p></div></div>
+<div class="member" id="arr-arrsolver-new">
+<pre class="sig">pub fn ArrSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty array-theory solver.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-dt">
+<div class="pkg-head"><h2>dt</h2><span class="route">moonbitstack/moonsmt/dt</span></div>
+<p class="pkg-intro lang-en">Algebraic datatype solver (QF_DT) with injectivity, disjointness and occurs-check.</p><p class="pkg-intro lang-zh" lang="zh-CN">代数数据类型（QF_DT）单射、互斥与无环检查求解器。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="dt-dtresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>DtResult</h3></div>
+<pre class="sig">pub(all) enum DtResult {</pre>
+<ul class="variants"><li><code>Sat</code></li><li><code>Unsat(reason~ : String)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Outcome of <code>DtSolver::check</code>.</p></div>
+</article>
+<article class="api-entry" id="dt-dtsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>DtSolver</h3></div>
+<pre class="sig">pub struct DtSolver</pre>
+<div class="doc"><p>Decision procedure for algebraic datatypes (<code>QF_DT</code>) enforcing constructor injectivity,
+constructor disjointness, and acyclicity (occurs-check).</p></div>
+<div class="member" id="dt-dtsolver-assert_eq">
+<pre class="sig">pub fn DtSolver::assert_eq(Self, DtTerm, DtTerm) -&gt; Unit</pre>
+<div class="doc"><p>Assert equality between two datatype terms.</p></div></div>
+<div class="member" id="dt-dtsolver-assert_is">
+<pre class="sig">pub fn DtSolver::assert_is(Self, DtTerm, String, positive? : Bool) -&gt; Unit</pre>
+<div class="doc"><p>Assert tester predicate <code>is_&lt;ctor&gt;(term)</code> (or its negation when <code>positive = false</code>).</p></div></div>
+<div class="member" id="dt-dtsolver-assert_neq">
+<pre class="sig">pub fn DtSolver::assert_neq(Self, DtTerm, DtTerm) -&gt; Unit</pre>
+<div class="doc"><p>Assert disequality between two datatype terms.</p></div></div>
+<div class="member" id="dt-dtsolver-check">
+<pre class="sig">pub fn DtSolver::check(Self) -&gt; DtResult</pre>
+<div class="doc"><p>Check satisfiability of asserted datatype equalities, disequalities, and testers.</p></div></div>
+<div class="member" id="dt-dtsolver-new">
+<pre class="sig">pub fn DtSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty algebraic datatype solver.</p></div></div>
+</article>
+<article class="api-entry" id="dt-dtterm">
+<div class="api-entry-head"><span class="kind">enum</span><h3>DtTerm</h3></div>
+<pre class="sig">pub(all) enum DtTerm {</pre>
+<ul class="variants"><li><code>Var(String)</code></li><li><code>Ctor(name~ : String, args~ : Array[DtTerm])</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Algebraic datatype term node (variable or constructor application).</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-icp">
+<div class="pkg-head"><h2>icp</h2><span class="route">moonbitstack/moonsmt/icp</span></div>
+<p class="pkg-intro lang-en">Interval constraint propagation with ReasonedBox premise tracking.</p><p class="pkg-intro lang-zh" lang="zh-CN">带前提文字解释的区间约束传播器 ReasonedBox。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="icp-icpresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>IcpResult</h3></div>
+<pre class="sig">pub(all) enum IcpResult {</pre>
+<ul class="variants"><li><code>Contracted</code></li><li><code>Conflict(Array[Int32])</code></li></ul>
+<div class="doc"><p>Result of running HC4-Revise interval contraction.</p></div>
+</article>
+<article class="api-entry" id="icp-icpsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>IcpSolver</h3></div>
+<pre class="sig">pub struct IcpSolver</pre>
+<div class="doc"><p>Interval constraint propagation solver using HC4-style contraction with premise explanations.</p></div>
+<div class="member" id="icp-icpsolver-add_constraint">
+<pre class="sig">pub fn IcpSolver::add_constraint(Self, Int32, PolyExpr, @moonnum.Fraction) -&gt; Unit</pre>
+<div class="doc"><p>Register a polynomial inequality constraint <code>lhs &lt;= rhs</code> with premise ID <code>id</code>.</p></div></div>
+<div class="member" id="icp-icpsolver-new">
+<pre class="sig">pub fn IcpSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>IcpSolver</code>.</p></div></div>
+<div class="member" id="icp-icpsolver-propagate">
+<pre class="sig">pub fn IcpSolver::propagate(Self, ReasonedBox, max_rounds? : Int32) -&gt; IcpResult</pre>
+<div class="doc"><p>Propagate all constraints over <code>box</code>, returning <code>Conflict(premises)</code> when an empty box is proven.</p></div></div>
+</article>
+<article class="api-entry" id="icp-interval">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Interval</h3></div>
+<pre class="sig">pub(all) struct Interval {
+  lo : @moonnum.Fraction
+  hi : @moonnum.Fraction
+}</pre>
+<p class="traits">The type derives <code>Eq</code>.</p>
+<div class="doc"><p>Exact rational closed interval <code>[lo, hi]</code> with outward-rounded operations.</p></div>
+<div class="member" id="icp-interval-add">
+<pre class="sig">pub fn Interval::add(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Interval addition <code>[a.lo + b.lo, a.hi + b.hi]</code>.</p></div></div>
+<div class="member" id="icp-interval-intersect">
+<pre class="sig">pub fn Interval::intersect(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Intersect two intervals.</p></div></div>
+<div class="member" id="icp-interval-is_empty">
+<pre class="sig">pub fn Interval::is_empty(Self) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when the interval is empty (<code>lo &gt; hi</code>).</p></div></div>
+<div class="member" id="icp-interval-mul">
+<pre class="sig">pub fn Interval::mul(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Interval multiplication over all four endpoint products.</p></div></div>
+<div class="member" id="icp-interval-sub">
+<pre class="sig">pub fn Interval::sub(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Interval subtraction <code>[a.lo - b.hi, a.hi - b.lo]</code>.</p></div></div>
+</article>
+<article class="api-entry" id="icp-polyconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>PolyConstraint</h3></div>
+<pre class="sig">pub(all) struct PolyConstraint {
+  id : Int32
+  lhs : PolyExpr
+  rhs : @moonnum.Fraction
+}</pre>
+<div class="doc"><p>Nonlinear inequality constraint <code>lhs &lt;= rhs</code> tagged with a premise ID.</p></div>
+</article>
+<article class="api-entry" id="icp-polyexpr">
+<div class="api-entry-head"><span class="kind">enum</span><h3>PolyExpr</h3></div>
+<pre class="sig">pub(all) enum PolyExpr {</pre>
+<ul class="variants"><li><code>Const(@moonnum.Fraction)</code></li><li><code>Var(String)</code></li><li><code>Add(PolyExpr, PolyExpr)</code></li><li><code>Sub(PolyExpr, PolyExpr)</code></li><li><code>Mul(PolyExpr, PolyExpr)</code></li></ul>
+<div class="doc"><p>Polynomial expression AST for interval constraint propagation.</p></div>
+</article>
+<article class="api-entry" id="icp-reasonedbox">
+<div class="api-entry-head"><span class="kind">struct</span><h3>ReasonedBox</h3></div>
+<pre class="sig">pub struct ReasonedBox</pre>
+<div class="doc"><p>Variable domain box tracking the premise constraint IDs that justified each tightening.</p></div>
+<div class="member" id="icp-reasonedbox-get">
+<pre class="sig">pub fn ReasonedBox::get(Self, String) -&gt; Interval?</pre>
+<div class="doc"><p>Retrieve the current interval for variable <code>name</code>.</p></div></div>
+<div class="member" id="icp-reasonedbox-new">
+<pre class="sig">pub fn ReasonedBox::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty reasoned interval box.</p></div></div>
+<div class="member" id="icp-reasonedbox-premises_for">
+<pre class="sig">pub fn ReasonedBox::premises_for(Self, String) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Retrieve the premise IDs justifying the bounds on <code>name</code>.</p></div></div>
+<div class="member" id="icp-reasonedbox-tighten">
+<pre class="sig">pub fn ReasonedBox::tighten(Self, String, Interval, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Set or tighten variable <code>name</code>'s interval justified by premise literal <code>premise</code>.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-nra">
+<div class="pkg-head"><h2>nra</h2><span class="route">moonbitstack/moonsmt/nra</span></div>
+<p class="pkg-intro lang-en">Nonlinear real arithmetic core with Sturm sequences and root isolation.</p><p class="pkg-intro lang-zh" lang="zh-CN">非线性实数算术核心：Sturm 序列与实根隔离。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="nra-count_real_roots">
+<div class="api-entry-head"><span class="kind">fn</span><h3>count_real_roots</h3></div>
+<pre class="sig">pub fn count_real_roots(UniPoly, @moonnum.Fraction, @moonnum.Fraction) -&gt; Int32</pre>
+<div class="doc"><p>Count distinct real roots of square-free <code>p</code> inside the half-open interval <code>(lo, hi]</code> using Sturm's theorem.</p></div>
+</article>
+<article class="api-entry" id="nra-poly_rem">
+<div class="api-entry-head"><span class="kind">fn</span><h3>poly_rem</h3></div>
+<pre class="sig">pub fn poly_rem(UniPoly, UniPoly) -&gt; UniPoly</pre>
+<div class="doc"><p>Polynomial remainder <code>a mod b</code> over exact rationals.</p></div>
+</article>
+<article class="api-entry" id="nra-sturm_sequence">
+<div class="api-entry-head"><span class="kind">fn</span><h3>sturm_sequence</h3></div>
+<pre class="sig">pub fn sturm_sequence(UniPoly) -&gt; Array[UniPoly]</pre>
+<div class="doc"><p>Compute the Sturm sequence <code>[p, p', -rem(p, p'), ...]</code> for exact real-root counting.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="nra-nracmp">
+<div class="api-entry-head"><span class="kind">enum</span><h3>NraCmp</h3></div>
+<pre class="sig">pub(all) enum NraCmp {</pre>
+<ul class="variants"><li><code>Lt</code></li><li><code>Le</code></li><li><code>Eq</code></li><li><code>Ge</code></li><li><code>Gt</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Comparison operator for nonlinear real polynomial constraints.</p></div>
+</article>
+<article class="api-entry" id="nra-nrasolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>NraSolver</h3></div>
+<pre class="sig">pub struct NraSolver</pre>
+<div class="doc"><p>Conflict-driven cylindrical algebraic covering solver (<code>QF_NRA</code> univariate/cell-covering core).</p></div>
+<div class="member" id="nra-nrasolver-add">
+<pre class="sig">pub fn NraSolver::add(Self, UniPoly, NraCmp) -&gt; Unit</pre>
+<div class="doc"><p>Add a polynomial sign constraint <code>poly &lt;cmp&gt; 0</code>.</p></div></div>
+<div class="member" id="nra-nrasolver-check">
+<pre class="sig">pub fn NraSolver::check(Self) -&gt; @moonnum.Fraction?</pre>
+<div class="doc"><p>Search for a rational sample point satisfying all constraints using Sturm cell isolation.</p></div></div>
+<div class="member" id="nra-nrasolver-new">
+<pre class="sig">pub fn NraSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>NraSolver</code>.</p></div></div>
+</article>
+<article class="api-entry" id="nra-uniconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>UniConstraint</h3></div>
+<pre class="sig">pub(all) struct UniConstraint {
+  poly : UniPoly
+  cmp : NraCmp
+}</pre>
+<div class="doc"><p>Univariate polynomial constraint <code>poly &lt;cmp&gt; 0</code>.</p></div>
+</article>
+<article class="api-entry" id="nra-unipoly">
+<div class="api-entry-head"><span class="kind">struct</span><h3>UniPoly</h3></div>
+<pre class="sig">pub(all) struct UniPoly {
+  coeffs : Array[@moonnum.Fraction]
+}</pre>
+<div class="doc"><p>Univariate polynomial with exact rational coefficients <code>[c0, c1, ..., cd]</code> representing <code>sum c_i x^i</code>.</p></div>
+<div class="member" id="nra-unipoly-deriv">
+<pre class="sig">pub fn UniPoly::deriv(Self) -&gt; Self</pre>
+<div class="doc"><p>Formal derivative of a univariate polynomial.</p></div></div>
+<div class="member" id="nra-unipoly-eval">
+<pre class="sig">pub fn UniPoly::eval(Self, @moonnum.Fraction) -&gt; @moonnum.Fraction</pre>
+<div class="doc"><p>Evaluate a univariate polynomial at exact rational <code>x</code>.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-nia">
+<div class="pkg-head"><h2>nia</h2><span class="route">moonbitstack/moonsmt/nia</span></div>
+<p class="pkg-intro lang-en">Nonlinear integer arithmetic solver combining linear screening and exact search.</p><p class="pkg-intro lang-zh" lang="zh-CN">非线性整数算术求解器：线性初筛与精确搜索。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="nia-eval_nia_constraint">
+<div class="api-entry-head"><span class="kind">fn</span><h3>eval_nia_constraint</h3></div>
+<pre class="sig">pub fn eval_nia_constraint(NiaConstraint, Map[String, @bigint.BigInt]) -&gt; Bool</pre>
+<div class="doc"><p>Evaluate a nonlinear integer constraint under concrete assignment <code>env</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="nia-niaconstraint">
+<div class="api-entry-head"><span class="kind">struct</span><h3>NiaConstraint</h3></div>
+<pre class="sig">pub(all) struct NiaConstraint {
+  terms : Array[NiaMonomial]
+  rhs : @bigint.BigInt
+  is_eq : Bool
+}</pre>
+<div class="doc"><p>Nonlinear integer polynomial constraint <code>sum(monomials) &lt;= rhs</code> (or <code>==</code> when <code>is_eq = true</code>).</p></div>
+</article>
+<article class="api-entry" id="nia-niamonomial">
+<div class="api-entry-head"><span class="kind">struct</span><h3>NiaMonomial</h3></div>
+<pre class="sig">pub(all) struct NiaMonomial {
+  coeff : @bigint.BigInt
+  vars : Array[String]
+}</pre>
+<div class="doc"><p>A nonlinear integer monomial product <code>coeff * prod(vars)</code>.</p></div>
+</article>
+<article class="api-entry" id="nia-niasolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>NiaSolver</h3></div>
+<pre class="sig">pub struct NiaSolver</pre>
+<div class="doc"><p>Nonlinear integer arithmetic solver combining linear relaxation cuts via <code>@lia.LiaSolver</code>
+and bounded integer local search with exact validation.</p></div>
+<div class="member" id="nia-niasolver-add">
+<pre class="sig">pub fn NiaSolver::add(Self, NiaConstraint) -&gt; Unit</pre>
+<div class="doc"><p>Assert a nonlinear integer inequality or equality constraint.</p></div></div>
+<div class="member" id="nia-niasolver-check">
+<pre class="sig">pub fn NiaSolver::check(Self, search_radius? : Int32) -&gt; Map[String, @bigint.BigInt]?</pre>
+<div class="doc"><p>Search for an exact integer assignment satisfying all nonlinear constraints.</p></div></div>
+<div class="member" id="nia-niasolver-new">
+<pre class="sig">pub fn NiaSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>NiaSolver</code>.</p></div></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-qe">
+<div class="pkg-head"><h2>qe</h2><span class="route">moonbitstack/moonsmt/qe</span></div>
+<p class="pkg-intro lang-en">Quantifier elimination for Presburger arithmetic, real quadratics and QBF.</p><p class="pkg-intro lang-zh" lang="zh-CN">Presburger 算术、实二次型与 QBF 量词消去。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="qe-qe_presburger_exists">
+<div class="api-entry-head"><span class="kind">fn</span><h3>qe_presburger_exists</h3></div>
+<pre class="sig">pub fn qe_presburger_exists(Array[IntAtom]) -&gt; Bool</pre>
+<div class="doc"><p>Eliminate an existentially quantified integer variable from a conjunction of bounds
+<code>L &lt;= coeff * x &lt;= U</code> using Cooper-style Presburger projection.</p></div>
+</article>
+<article class="api-entry" id="qe-qe_qbf">
+<div class="api-entry-head"><span class="kind">fn</span><h3>qe_qbf</h3></div>
+<pre class="sig">pub fn qe_qbf(Array[QbfPrefix], Array[Array[Int32]]) -&gt; Bool</pre>
+<div class="doc"><p>Decide truth of a prenex Quantified Boolean Formula (QBF) by Shannon expansion over <code>@sat.CdclSolver</code>.</p></div>
+</article>
+<article class="api-entry" id="qe-qe_real_quadratic_exists">
+<div class="api-entry-head"><span class="kind">fn</span><h3>qe_real_quadratic_exists</h3></div>
+<pre class="sig">pub fn qe_real_quadratic_exists(Double, Double, Double) -&gt; Bool</pre>
+<div class="doc"><p>Quantifier-free equivalent check for real quadratic <code>exists x. a*x^2 + b*x + c == 0</code>
+via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code>a != 0</code>).</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="qe-intatom">
+<div class="api-entry-head"><span class="kind">struct</span><h3>IntAtom</h3></div>
+<pre class="sig">pub(all) struct IntAtom {
+  is_lower : Bool
+  bound : @bigint.BigInt
+  coeff : @bigint.BigInt
+}</pre>
+<div class="doc"><p>Linear integer bound <code>coeff * x + rest &lt;= rhs</code> (with <code>coeff != 0</code>).</p></div>
+</article>
+<article class="api-entry" id="qe-qbfprefix">
+<div class="api-entry-head"><span class="kind">struct</span><h3>QbfPrefix</h3></div>
+<pre class="sig">pub(all) struct QbfPrefix {
+  is_forall : Bool
+  vars : Array[Int32]
+}</pre>
+<div class="doc"><p>Quantifier block for a prenex QBF formula (<code>is_forall</code>, variable IDs).</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-omt">
+<div class="pkg-head"><h2>omt</h2><span class="route">moonbitstack/moonsmt/omt</span></div>
+<p class="pkg-intro lang-en">Optimization Modulo Theories over integer linear arithmetic and bounded model counting.</p><p class="pkg-intro lang-zh" lang="zh-CN">模理论优化（OMT）与有界整数模型计数。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="omt-count_models">
+<div class="api-entry-head"><span class="kind">fn</span><h3>count_models</h3></div>
+<pre class="sig">pub fn count_models(Array[@lia.IntConstraint], Array[(String, Int32, Int32)]) -&gt; Int64</pre>
+<div class="doc"><p>Count distinct integer models within an explicit axis-aligned box <code>[lo, hi]</code> for each variable.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="omt-objective">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Objective</h3></div>
+<pre class="sig">pub(all) struct Objective {
+  dir : OptDir
+  terms : Array[(String, @bigint.BigInt)]
+}</pre>
+<div class="doc"><p>Linear integer objective <code>sum(a_i * x_i)</code>.</p></div>
+</article>
+<article class="api-entry" id="omt-omtmode">
+<div class="api-entry-head"><span class="kind">enum</span><h3>OmtMode</h3></div>
+<pre class="sig">pub(all) enum OmtMode {</pre>
+<ul class="variants"><li><code>Single</code></li><li><code>Lexicographic</code></li><li><code>Pareto</code></li><li><code>Box</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Multi-objective combination strategy for <code>OmtSolver</code>.</p></div>
+</article>
+<article class="api-entry" id="omt-omtresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>OmtResult</h3></div>
+<pre class="sig">pub(all) enum OmtResult {</pre>
+<ul class="variants"><li><code>Optimal(value~ : @bigint.BigInt, model~ : Map[String, @bigint.BigInt])</code></li><li><code>Unsat</code></li><li><code>Unbounded</code></li></ul>
+<div class="doc"><p>Result of solving an OMT problem.</p></div>
+</article>
+<article class="api-entry" id="omt-omtsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>OmtSolver</h3></div>
+<pre class="sig">pub struct OmtSolver</pre>
+<div class="doc"><p>Optimization Modulo Theories (OMT) solver over exact integer linear arithmetic (<code>@lia.LiaSolver</code>).</p></div>
+<div class="member" id="omt-omtsolver-add_le">
+<pre class="sig">pub fn OmtSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
+<div class="doc"><p>Add an integer inequality <code>sum(a_i * x_i) &lt;= rhs</code>.</p></div></div>
+<div class="member" id="omt-omtsolver-add_objective">
+<pre class="sig">pub fn OmtSolver::add_objective(Self, Objective) -&gt; Unit</pre>
+<div class="doc"><p>Add a linear optimization objective.</p></div></div>
+<div class="member" id="omt-omtsolver-new">
+<pre class="sig">pub fn OmtSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>OmtSolver</code>.</p></div></div>
+<div class="member" id="omt-omtsolver-solve">
+<pre class="sig">pub fn OmtSolver::solve(Self, mode? : OmtMode, max_iters? : Int32) -&gt; OmtResult</pre>
+<div class="doc"><p>Optimize the first registered objective using iterative bound tightening over <code>LiaSolver</code>.</p></div></div>
+</article>
+<article class="api-entry" id="omt-optdir">
+<div class="api-entry-head"><span class="kind">enum</span><h3>OptDir</h3></div>
+<pre class="sig">pub(all) enum OptDir {</pre>
+<ul class="variants"><li><code>Minimize</code></li><li><code>Maximize</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Optimization direction for an OMT linear integer objective.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-verify">
+<div class="pkg-head"><h2>verify</h2><span class="route">moonbitstack/moonsmt/verify</span></div>
+<p class="pkg-intro lang-en">Bounded model checking, k-induction and IC3/PDR inductive invariant synthesis.</p><p class="pkg-intro lang-zh" lang="zh-CN">有界模型检验、k-归纳与 IC3/PDR 归纳不变量合成。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="verify-bmc">
+<div class="api-entry-head"><span class="kind">fn</span><h3>bmc</h3></div>
+<pre class="sig">pub fn bmc(TransSystem, Int32) -&gt; VerifyResult</pre>
+<div class="doc"><p>Bounded Model Checking (BMC) searching for a counterexample trace of length up to <code>bound</code>.</p></div>
+</article>
+<article class="api-entry" id="verify-ic3_pdr">
+<div class="api-entry-head"><span class="kind">fn</span><h3>ic3_pdr</h3></div>
+<pre class="sig">pub fn ic3_pdr(TransSystem, max_frames? : Int32) -&gt; VerifyResult</pre>
+<div class="doc"><p>IC3 / PDR property-directed reachability invariant synthesizer.
+Candidate inductive invariants are independently checked via <code>verify_inductive_invariant</code>.</p></div>
+</article>
+<article class="api-entry" id="verify-k_induction">
+<div class="api-entry-head"><span class="kind">fn</span><h3>k_induction</h3></div>
+<pre class="sig">pub fn k_induction(TransSystem, Int32) -&gt; VerifyResult</pre>
+<div class="doc"><p>Check safety using k-induction (base check up to <code>k - 1</code> + inductive step).</p></div>
+</article>
+<article class="api-entry" id="verify-verify_inductive_invariant">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_inductive_invariant</h3></div>
+<pre class="sig">pub fn verify_inductive_invariant(TransSystem, Array[Array[Int32]]) -&gt; Bool</pre>
+<div class="doc"><p>Independently verify that <code>inv</code> is an inductive safe invariant:
+(1) Initiation: <code>init =&gt; inv</code>, (2) Consecution: <code>inv &amp;&amp; trans =&gt; inv'</code>, (3) Safety: <code>inv =&gt; !bad</code>.</p></div>
+</article>
+</div>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="verify-transsystem">
+<div class="api-entry-head"><span class="kind">struct</span><h3>TransSystem</h3></div>
+<pre class="sig">pub(all) struct TransSystem {
+  num_vars : Int32
+  init : Array[Array[Int32]]
+  trans : Array[Array[Int32]]
+  bad : Array[Array[Int32]]
+}</pre>
+<div class="doc"><p>Symbolic finite-state transition system defined over Boolean state variables <code>1..=num_vars</code>.
+<code>init</code> constrains step 0; <code>trans</code> relates current state <code>v</code> to next state <code>v + num_vars</code>;
+<code>bad</code> encodes states violating the safety property (safe iff <code>bad</code> is unreachable).</p></div>
+</article>
+<article class="api-entry" id="verify-verifyresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>VerifyResult</h3></div>
+<pre class="sig">pub(all) enum VerifyResult {</pre>
+<ul class="variants"><li><code>Safe(invariant~ : Array[Array[Int32]])</code></li><li><code>Unsafe(trace~ : Array[Array[Bool]])</code></li><li><code>Unknown</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Result of verifying a safety property on a <code>TransSystem</code>.</p></div>
+</article>
+</div>
+</section>
+<section class="pkg-section" id="pkg-sl">
+<div class="pkg-head"><h2>sl</h2><span class="route">moonbitstack/moonsmt/sl</span></div>
+<p class="pkg-intro lang-en">Symbolic heap separation logic satisfiability and entailment solver.</p><p class="pkg-intro lang-zh" lang="zh-CN">符号堆分离逻辑可满足性与蕴含求解器。</p>
+<div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="sl-heapatom">
+<div class="api-entry-head"><span class="kind">enum</span><h3>HeapAtom</h3></div>
+<pre class="sig">pub(all) enum HeapAtom {</pre>
+<ul class="variants"><li><code>Emp</code></li><li><code>PointsTo(loc~ : String, val~ : String)</code></li><li><code>Lseg(src~ : String, dst~ : String)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Spatial heap atom in inductive separation logic (<code>QF_SHID</code>).</p></div>
+</article>
+<article class="api-entry" id="sl-pureatom">
+<div class="api-entry-head"><span class="kind">enum</span><h3>PureAtom</h3></div>
+<pre class="sig">pub(all) enum PureAtom {</pre>
+<ul class="variants"><li><code>Eq(String, String)</code></li><li><code>Neq(String, String)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Pure equality or disequality between pointer variables.</p></div>
+</article>
+<article class="api-entry" id="sl-slsolver">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SlSolver</h3></div>
+<pre class="sig">pub struct SlSolver</pre>
+<div class="doc"><p>Separation logic solver for symbolic heaps with aliasing and dangling-pointer detection.</p></div>
+<div class="member" id="sl-slsolver-check_entailment">
+<pre class="sig">pub fn SlSolver::check_entailment(Self, SymbolicHeap, SymbolicHeap) -&gt; Bool</pre>
+<div class="doc"><p>Check whether symbolic heap <code>lhs</code> entails <code>rhs</code> (<code>lhs |= rhs</code>).</p></div></div>
+<div class="member" id="sl-slsolver-check_sat">
+<pre class="sig">pub fn SlSolver::check_sat(Self, SymbolicHeap) -&gt; Bool</pre>
+<div class="doc"><p>Check satisfiability of a symbolic heap <code>pure /\ spatial</code>.
+Rejects <code>nil |-&gt; v</code>, <code>x |-&gt; v * y |-&gt; w</code> when <code>x = y</code>, and inconsistent pure equalities.</p></div></div>
+<div class="member" id="sl-slsolver-new">
+<pre class="sig">pub fn SlSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create a new <code>SlSolver</code>.</p></div></div>
+</article>
+<article class="api-entry" id="sl-symbolicheap">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SymbolicHeap</h3></div>
+<pre class="sig">pub(all) struct SymbolicHeap {
+  pure : Array[PureAtom]
+  spatial : Array[HeapAtom]
+}</pre>
+<div class="doc"><p>Symbolic heap formula <code>pure /\ spatial</code> (where <code>spatial</code> is a separating conjunction <code>*</code>).</p></div>
 </article>
 </div>
 </section>

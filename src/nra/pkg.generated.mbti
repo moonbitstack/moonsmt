@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/nra"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnum",
+}
+
+// Values
+pub fn count_real_roots(UniPoly, @moonnum.Fraction, @moonnum.Fraction) -> Int32
+
+pub fn poly_rem(UniPoly, UniPoly) -> UniPoly
+
+pub fn sturm_sequence(UniPoly) -> Array[UniPoly]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum NraCmp {
+  Lt
+  Le
+  Eq
+  Ge
+  Gt
+}
+
+pub struct NraSolver {
+  // private fields
+}
+pub fn NraSolver::add(Self, UniPoly, NraCmp) -> Unit
+pub fn NraSolver::check(Self) -> @moonnum.Fraction?
+pub fn NraSolver::new() -> Self
+
+pub(all) struct UniConstraint {
+  poly : UniPoly
+  cmp : NraCmp
+}
+
+pub(all) struct UniPoly {
+  coeffs : Array[@moonnum.Fraction]
+}
+pub fn UniPoly::deriv(Self) -> Self
+pub fn UniPoly::eval(Self, @moonnum.Fraction) -> @moonnum.Fraction
+
+// Type aliases
+
+// Traits

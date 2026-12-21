@@ -37,6 +37,21 @@ fn main {
     (
       "qf_s_unsat", "(set-logic QF_S)(declare-const x String)(assert (= x \"ab1\"))(assert (str.in_re x (re.+ (re.range \"a\" \"z\"))))(check-sat)",
     ),
+    (
+      "qf_lia_let_define", "(set-logic QF_LIA)(declare-const x Int)(declare-const y Int)(define-fun inc ((v Int)) Int (+ v 1))(assert (= (let ((x 10) (y x)) (+ x y)) 15))(assert (= (inc x) 6))(assert (= y 0))(check-sat)",
+    ),
+    (
+      "qf_uflia_sat", "(set-logic QF_UFLIA)(declare-sort U 0)(declare-fun f (U) U)(declare-const a U)(declare-const b U)(declare-const x Int)(declare-const y Int)(assert (= x 3))(assert (= y 3))(assert (= a b))(assert (= (f a) (f b)))(check-sat)",
+    ),
+    (
+      "qf_bv_udiv_sat", "(set-logic QF_BV)(declare-const x (_ BitVec 8))(assert (= (bvudiv x #x02) #x04))(check-sat)",
+    ),
+    (
+      "qf_bv_sdiv_unsat", "(set-logic QF_BV)(declare-const x (_ BitVec 8))(assert (= x #x06))(assert (= (bvsdiv x #x02) #x04))(check-sat)",
+    ),
+    (
+      "qf_s_re_inter_sat", "(set-logic QF_S)(declare-const x String)(assert (= x \"ab\"))(assert (str.in_re x (re.inter (re.+ (re.range \"a\" \"z\")) (re.comp (str.to_re \"cd\")))))(check-sat)",
+    ),
   ]
   for item in cases {
     let (name, script) = item

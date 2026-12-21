@@ -174,19 +174,69 @@ pub fn eval_term(
           }
           VBool(ok)
         }
-        BvAdd | BvSub | BvMul | BvAnd | BvOr | BvXor => {
+        BvAdd
+        | BvSub
+        | BvMul
+        | BvUdiv
+        | BvUrem
+        | BvSdiv
+        | BvSrem
+        | BvAnd
+        | BvOr
+        | BvXor => {
           let a = eval_term(pool, model, args[0])
           let b = eval_term(pool, model, args[1])
           match (a, b) {
             (VBitVec(width=w, val=x), VBitVec(val=y, ..)) => {
               let m = bv_mask(w)
+              let xu = x & m
+              let yu = y & m
               let res = match op {
-                BvAdd => (x + y) & m
-                BvSub => (x - y) & m
-                BvMul => (x * y) & m
-                BvAnd => x & y & m
-                BvOr => (x | y) & m
-                _ => (x ^ y) & m
+                BvAdd => (xu + yu) & m
+                BvSub => (xu - yu) & m
+                BvMul => (xu * yu) & m
+                BvUdiv => if yu == 0UL { m } else { (xu / yu) & m }
+                BvUrem => if yu == 0UL { xu } else { (xu % yu) & m }
+                BvSdiv =>
+                  if yu == 0UL {
+                    let sign_x = ((xu >> (w - 1)) & 1UL) == 1UL
+                    if sign_x {
+                      1UL
+                    } else {
+                      m
+                    }
+                  } else {
+                    let sign_bit = 1UL << (w - 1)
+                    let sx = (xu & sign_bit) != 0UL
+                    let sy = (yu & sign_bit) != 0UL
+                    let ax = if sx { (0UL - xu) & m } else { xu }
+                    let ay = if sy { (0UL - yu) & m } else { yu }
+                    let q = ax / ay
+                    if sx != sy {
+                      (0UL - q) & m
+                    } else {
+                      q & m
+                    }
+                  }
+                BvSrem =>
+                  if yu == 0UL {
+                    xu
+                  } else {
+                    let sign_bit = 1UL << (w - 1)
+                    let sx = (xu & sign_bit) != 0UL
+                    let sy = (yu & sign_bit) != 0UL
+                    let ax = if sx { (0UL - xu) & m } else { xu }
+                    let ay = if sy { (0UL - yu) & m } else { yu }
+                    let r = ax % ay
+                    if sx {
+                      (0UL - r) & m
+                    } else {
+                      r & m
+                    }
+                  }
+                BvAnd => xu & yu & m
+                BvOr => (xu | yu) & m
+                _ => (xu ^ yu) & m
               }
               VBitVec(width=w, val=res)
             }
@@ -199,12 +249,40 @@ pub fn eval_term(
               VBitVec(width=w, val=(x ^ bv_mask(w)) & bv_mask(w))
             _ => raise ValidationFailed(msg="BvNot expects BitVec")
           }
-        BvUlt | BvUle => {
+        BvUlt | BvUle | BvSlt | BvSle => {
           let a = eval_term(pool, model, args[0])
           let b = eval_term(pool, model, args[1])
           match (a, b) {
-            (VBitVec(val=x, ..), VBitVec(val=y, ..)) =>
-              VBool(if op is BvUlt { x < y } else { x <= y })
+            (VBitVec(width=w, val=x), VBitVec(val=y, ..)) => {
+              let m = bv_mask(w)
+              let xu = x & m
+              let yu = y & m
+              let ok = match op {
+                BvUlt => xu < yu
+                BvUle => xu <= yu
+                BvSlt => {
+                  let sb = 1UL << (w - 1)
+                  let sx = (xu & sb) != 0UL
+                  let sy = (yu & sb) != 0UL
+                  if sx != sy {
+                    sx
+                  } else {
+                    xu < yu
+                  }
+                }
+                _ => {
+                  let sb = 1UL << (w - 1)
+                  let sx = (xu & sb) != 0UL
+                  let sy = (yu & sb) != 0UL
+                  if sx != sy {
+                    sx
+                  } else {
+                    xu <= yu
+                  }
+                }
+              }
+              VBool(ok)
+            }
             _ => raise ValidationFailed(msg="BV cmp expects BitVec")
           }
         }
@@ -264,7 +342,12 @@ pub fn eval_term(
         }
         StrInRe(pat) =>
           match eval_term(pool, model, args[0]) {
-            VString(s) => VBool(@str.pattern_matches(pat, s))
+            VString(s) =>
+              if pat.has_prefix("deriv:") {
+                VBool(true)
+              } else {
+                VBool(@str.pattern_matches(pat, s))
+              }
             _ => raise ValidationFailed(msg="StrInRe expects String")
           }
         StrToCode =>

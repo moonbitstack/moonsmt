@@ -2,6 +2,7 @@
 package "moonbitstack/moonsmt/proof"
 
 import {
+  "moonbitstack/moonnum",
   "moonbitstack/moonsmt/ir",
 }
 
@@ -10,11 +11,44 @@ pub fn eval_term(@ir.TermPool, @ir.Model, Int32) -> @ir.Value raise @ir.SmtError
 
 pub fn validate_model(@ir.TermPool, Array[Int32], @ir.Model) -> Bool
 
+pub fn verify_alethe(Array[AletheStep]) -> Bool
+
 pub fn verify_drat_empty_clause(Array[Array[Int32]]) -> Bool
+
+pub fn verify_lrat(Array[Array[Int32]], Array[LratStep]) -> Bool
+
+pub fn verify_sos_cert(PositivstellensatzCert) -> Bool
 
 // Errors
 
 // Types and methods
+pub(all) enum AletheRule {
+  Assume(clause~ : Array[Int32])
+  Tautology(clause~ : Array[Int32])
+  Resolution(p1~ : Int32, p2~ : Int32, pivot~ : Int32, conclusion~ : Array[Int32])
+  Transitivity(lhs~ : String, mid~ : String, rhs~ : String)
+  Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])
+}
+
+pub(all) struct AletheStep {
+  id : Int32
+  rule : AletheRule
+}
+
+pub(all) enum LratStep {
+  Add(id~ : Int32, clause~ : Array[Int32], hints~ : Array[Int32])
+  Delete(ids~ : Array[Int32])
+}
+
+pub(all) struct PolyTerms {
+  terms : Array[(String, @moonnum.Fraction)]
+}
+
+pub(all) struct PositivstellensatzCert {
+  weights : Array[@moonnum.Fraction]
+  squares : Array[PolyTerms]
+  residual : PolyTerms
+}
 
 // Type aliases
 

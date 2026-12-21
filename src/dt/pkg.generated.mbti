@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/dt"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum DtResult {
+  Sat
+  Unsat(reason~ : String)
+}
+
+pub struct DtSolver {
+  // private fields
+}
+pub fn DtSolver::assert_eq(Self, DtTerm, DtTerm) -> Unit
+pub fn DtSolver::assert_is(Self, DtTerm, String, positive? : Bool) -> Unit
+pub fn DtSolver::assert_neq(Self, DtTerm, DtTerm) -> Unit
+pub fn DtSolver::check(Self) -> DtResult
+pub fn DtSolver::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DtTerm {
+  Var(String)
+  Ctor(name~ : String, args~ : Array[DtTerm])
+}
+
+// Type aliases
+
+// Traits

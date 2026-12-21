@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/qe"
+
+import {
+  "moonbitlang/core/bigint",
+}
+
+// Values
+pub fn qe_presburger_exists(Array[IntAtom]) -> Bool
+
+pub fn qe_qbf(Array[QbfPrefix], Array[Array[Int32]]) -> Bool
+
+pub fn qe_real_quadratic_exists(Double, Double, Double) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct IntAtom {
+  is_lower : Bool
+  bound : @bigint.BigInt
+  coeff : @bigint.BigInt
+}
+
+pub(all) struct QbfPrefix {
+  is_forall : Bool
+  vars : Array[Int32]
+}
+
+// Type aliases
+
+// Traits

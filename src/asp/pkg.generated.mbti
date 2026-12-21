@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/asp"
+
+// Values
+pub fn is_stable_model(AspProgram, Array[Bool]) -> Bool
+
+pub fn parse_aspif(StringView) -> AspProgram
+
+pub fn solve_stable_models(AspProgram, limit? : Int32) -> Array[Array[Int32]]
+
+// Errors
+
+// Types and methods
+pub(all) struct AspProgram {
+  num_atoms : Int32
+  rules : Array[AspRule]
+}
+
+pub(all) struct AspRule {
+  head : Int32
+  pos : Array[Int32]
+  neg : Array[Int32]
+}
+
+// Type aliases
+
+// Traits

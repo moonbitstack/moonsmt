@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/pre"
+
+import {
+  "moonbitstack/moonsmt/ir",
+}
+
+// Values
+pub fn preprocess(@ir.TermPool, Array[Int32]) -> PreprocessResult
+
+// Errors
+
+// Types and methods
+pub struct ModelConverter {
+  // private fields
+}
+pub fn ModelConverter::length(Self) -> Int32
+pub fn ModelConverter::new() -> Self
+pub fn ModelConverter::push_elim(Self, String, Int32) -> Unit
+pub fn ModelConverter::push_ite(Self, String, Int32, Int32, Int32) -> Unit
+pub fn ModelConverter::restore(Self, @ir.TermPool, @ir.Model) -> @ir.Model
+
+pub(all) struct PreprocessResult {
+  assertions : Array[Int32]
+  converter : ModelConverter
+}
+
+pub(all) enum UndoStep {
+  ElimVar(name~ : String, expr~ : Int32)
+  DefSubst(name~ : String, expr~ : Int32)
+  IteLift(aux_name~ : String, cond~ : Int32, then_br~ : Int32, else_br~ : Int32)
+}
+
+// Type aliases
+
+// Traits

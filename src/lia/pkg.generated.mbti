@@ -3,9 +3,18 @@ package "moonbitstack/moonsmt/lia"
 
 import {
   "moonbitlang/core/bigint",
+  "moonbitstack/moonnum",
+  "moonbitstack/moonsmt/ir",
 }
 
 // Values
+pub fn diophantine_feasible(Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Bool
+
+pub fn gomory_cut(Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -> IntConstraint
+
+pub fn hnf(Array[Array[@bigint.BigInt]]) -> Array[Array[@bigint.BigInt]]
+
+pub fn tighten_gcd(IntConstraint) -> IntConstraint
 
 // Errors
 
@@ -14,6 +23,13 @@ pub(all) struct IntConstraint {
   terms : Array[(String, @bigint.BigInt)]
   rhs : @bigint.BigInt
 }
+
+pub struct LiaPropagator {
+  // private fields
+}
+pub fn LiaPropagator::bind_lit(Self, Int32, IntConstraint) -> Unit
+pub fn LiaPropagator::new(Array[String]) -> Self
+pub impl @ir.TheoryPropagator for LiaPropagator
 
 pub struct LiaSolver {
   // private fields

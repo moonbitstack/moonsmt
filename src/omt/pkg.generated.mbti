@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsmt/omt"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsmt/lia",
+}
+
+// Values
+pub fn count_models(Array[@lia.IntConstraint], Array[(String, Int32, Int32)]) -> Int64
+
+// Errors
+
+// Types and methods
+pub(all) struct Objective {
+  dir : OptDir
+  terms : Array[(String, @bigint.BigInt)]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OmtMode {
+  Single
+  Lexicographic
+  Pareto
+  Box
+}
+
+pub(all) enum OmtResult {
+  Optimal(value~ : @bigint.BigInt, model~ : Map[String, @bigint.BigInt])
+  Unsat
+  Unbounded
+}
+
+pub struct OmtSolver {
+  // private fields
+}
+pub fn OmtSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
+pub fn OmtSolver::add_objective(Self, Objective) -> Unit
+pub fn OmtSolver::new() -> Self
+pub fn OmtSolver::solve(Self, mode? : OmtMode, max_iters? : Int32) -> OmtResult
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OptDir {
+  Minimize
+  Maximize
+}
+
+// Type aliases
+
+// Traits
