@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/fp"
 
 import {
@@ -27,9 +27,7 @@ pub fn FpFormat::f16() -> Self
 pub fn FpFormat::f32() -> Self
 pub fn FpFormat::f64() -> Self
 
-pub struct FpSolver {
-  // private fields
-}
+type FpSolver
 pub fn FpSolver::find_non_assoc_witness(Self) -> (Double, Double, Double)?
 pub fn FpSolver::format(Self) -> FpFormat
 pub fn FpSolver::new(format? : FpFormat, rm? : RoundingMode) -> Self

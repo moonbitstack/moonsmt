@@ -148,9 +148,9 @@ pub fn is_non_assoc_witness(a : Double, b : Double, c : Double) -> Bool {
 
 ///|
 /// Floating-point constraint solver searching candidate IEEE-754 values with exact verification.
-pub struct FpSolver {
-  priv format : FpFormat
-  priv rm : RoundingMode
+struct FpSolver {
+  format : FpFormat
+  rm : RoundingMode
 }
 
 ///|

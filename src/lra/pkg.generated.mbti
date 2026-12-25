@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/lra"
 
 import {
@@ -17,9 +17,7 @@ pub(all) struct LinearConstraint {
   strict : Bool
 }
 
-pub struct LraSolver {
-  // private fields
-}
+type LraSolver
 pub fn LraSolver::add_eq(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -> Unit
 pub fn LraSolver::add_le(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction, strict? : Bool) -> Unit
 pub fn LraSolver::check(Self, max_iters? : Int32) -> Map[String, @moonnum.Fraction]?

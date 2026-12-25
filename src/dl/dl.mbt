@@ -17,10 +17,10 @@ pub(all) enum DlResult {
 
 ///|
 /// Difference logic solver (`QF_IDL` / `QF_RDL`) backed by `@moongraph`.
-pub struct DlSolver {
-  priv constraints : Array[DiffConstraint]
-  priv var_ids : Map[String, Int32]
-  priv var_names : Array[String]
+struct DlSolver {
+  constraints : Array[DiffConstraint]
+  var_ids : Map[String, Int32]
+  var_names : Array[String]
 }
 
 ///|

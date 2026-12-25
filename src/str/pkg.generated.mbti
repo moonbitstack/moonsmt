@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/str"
 
 import {
@@ -54,9 +54,7 @@ pub(all) enum RegLan {
 }
 pub fn RegLan::to_regex_pattern(Self) -> String
 
-pub struct StrSolver {
-  // private fields
-}
+type StrSolver
 pub fn StrSolver::add_var(Self, String) -> Unit
 pub fn StrSolver::assert_concat(Self, String, Array[String]) -> Unit
 pub fn StrSolver::assert_contains(Self, String, String, polarity? : Bool) -> Unit

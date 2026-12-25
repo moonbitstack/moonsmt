@@ -17,10 +17,10 @@ pub(all) enum DtResult {
 ///|
 /// Decision procedure for algebraic datatypes (`QF_DT`) enforcing constructor injectivity,
 /// constructor disjointness, and acyclicity (occurs-check).
-pub struct DtSolver {
-  priv eqs : Array[(DtTerm, DtTerm)]
-  priv neqs : Array[(DtTerm, DtTerm)]
-  priv testers : Array[(DtTerm, String, Bool)]
+struct DtSolver {
+  eqs : Array[(DtTerm, DtTerm)]
+  neqs : Array[(DtTerm, DtTerm)]
+  testers : Array[(DtTerm, String, Bool)]
 }
 
 ///|

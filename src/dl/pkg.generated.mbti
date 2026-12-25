@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/dl"
 
 import {
@@ -23,9 +23,7 @@ pub(all) enum DlResult {
   NegativeCycle(Array[String])
 }
 
-pub struct DlSolver {
-  // private fields
-}
+type DlSolver
 pub fn DlSolver::add_diff(Self, String, String, Double) -> Unit
 pub fn DlSolver::add_lower(Self, String, Double) -> Unit
 pub fn DlSolver::add_upper(Self, String, Double) -> Unit

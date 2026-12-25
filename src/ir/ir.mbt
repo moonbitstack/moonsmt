@@ -112,10 +112,10 @@ pub(all) enum TermNode {
 
 ///|
 /// Hash-consed term DAG pool backed by `@stlseq.Arena`.
-pub struct TermPool {
-  priv nodes : @stlseq.Arena[TermNode]
-  priv sorts : Array[Sort]
-  priv index : Map[String, TermId]
+struct TermPool {
+  nodes : @stlseq.Arena[TermNode]
+  sorts : Array[Sort]
+  index : Map[String, TermId]
 }
 
 ///|

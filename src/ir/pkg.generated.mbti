@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/ir"
 
 import {
@@ -127,9 +127,7 @@ pub(all) enum TermNode {
   Distinct(args~ : Array[Int32])
 }
 
-pub struct TermPool {
-  // private fields
-}
+type TermPool
 pub fn TermPool::app(Self, Op, Array[Int32], Sort) -> Int32
 pub fn TermPool::bool_lit(Self, Bool) -> Int32
 pub fn TermPool::bv_lit(Self, Int32, UInt64) -> Int32

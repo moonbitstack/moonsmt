@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/lia"
 
 import {
@@ -24,16 +24,12 @@ pub(all) struct IntConstraint {
   rhs : @bigint.BigInt
 }
 
-pub struct LiaPropagator {
-  // private fields
-}
+type LiaPropagator
 pub fn LiaPropagator::bind_lit(Self, Int32, IntConstraint) -> Unit
 pub fn LiaPropagator::new(Array[String]) -> Self
 pub impl @ir.TheoryPropagator for LiaPropagator
 
-pub struct LiaSolver {
-  // private fields
-}
+type LiaSolver
 pub fn LiaSolver::add_eq(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
 pub fn LiaSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
 pub fn LiaSolver::add_lt(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit

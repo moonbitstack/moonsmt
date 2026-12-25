@@ -28,8 +28,8 @@ pub(all) enum ArrResult {
 ///|
 /// Decision procedure for quantifier-free extensional arrays (`QF_AX`) implementing
 /// McCarthy read-over-write axioms (same-index / diff-index case splits) and extensionality.
-pub struct ArrSolver {
-  priv constraints : Array[ArrConstraint]
+struct ArrSolver {
+  constraints : Array[ArrConstraint]
 }
 
 ///|

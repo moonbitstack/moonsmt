@@ -1,16 +1,16 @@
 name = "moonbitstack/moonsmt"
 
-version = "0.1.5"
+version = "0.1.6"
 
 import {
-  "moonbitstack/moongraph@0.3.6",
-  "moonbitstack/moonknob@0.3.1",
-  "moonbitstack/moonnum@0.4.3",
-  "moonbitstack/moonpsec@0.3.1",
-  "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonregex@0.2.2",
-  "moonbitstack/moonstl@0.6.1",
-  "moonbitstack/moonucd@0.2.2",
+  "moonbitstack/moongraph@0.4.1",
+  "moonbitstack/moonknob@0.4.0",
+  "moonbitstack/moonnum@0.5.0",
+  "moonbitstack/moonpsec@0.4.0",
+  "moonbitstack/moonrand@0.3.1",
+  "moonbitstack/moonregex@0.3.0",
+  "moonbitstack/moonstl@0.7.1",
+  "moonbitstack/moonucd@0.3.0",
 }
 
 readme = "README.md"

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/dt"
 
 import {
@@ -16,9 +16,7 @@ pub(all) enum DtResult {
   Unsat(reason~ : String)
 }
 
-pub struct DtSolver {
-  // private fields
-}
+type DtSolver
 pub fn DtSolver::assert_eq(Self, DtTerm, DtTerm) -> Unit
 pub fn DtSolver::assert_is(Self, DtTerm, String, positive? : Bool) -> Unit
 pub fn DtSolver::assert_neq(Self, DtTerm, DtTerm) -> Unit

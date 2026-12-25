@@ -629,18 +629,18 @@ priv struct ReConstraint {
 
 ///|
 /// String & regular-language theory solver (`QF_S` / `QF_SLIA`).
-pub struct StrSolver {
-  priv dsu : @stltree.DisjointSet
-  priv var_ids : Map[String, Int32]
-  priv var_names : Array[String]
-  priv concrete : Map[Int32, String]
-  priv disequalities : Array[(String, String)]
-  priv concats : Array[(String, Array[String])] // z = parts[0] ++ parts[1] ++ ...
-  priv sub_atoms : Array[StrAtom]
-  priv re_atoms : Array[ReConstraint]
-  priv len_eq : Map[String, Int32]
-  priv len_min : Map[String, Int32]
-  priv len_max : Map[String, Int32]
+struct StrSolver {
+  dsu : @stltree.DisjointSet
+  var_ids : Map[String, Int32]
+  var_names : Array[String]
+  concrete : Map[Int32, String]
+  disequalities : Array[(String, String)]
+  concats : Array[(String, Array[String])] // z = parts[0] ++ parts[1] ++ ...
+  sub_atoms : Array[StrAtom]
+  re_atoms : Array[ReConstraint]
+  len_eq : Map[String, Int32]
+  len_min : Map[String, Int32]
+  len_max : Map[String, Int32]
 }
 
 ///|

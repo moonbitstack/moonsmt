@@ -54,9 +54,9 @@ pub fn Interval::mul(self : Interval, other : Interval) -> Interval {
 
 ///|
 /// Variable domain box tracking the premise constraint IDs that justified each tightening.
-pub struct ReasonedBox {
-  priv bounds : Map[String, Interval]
-  priv reasons : Map[String, Array[Int32]]
+struct ReasonedBox {
+  bounds : Map[String, Interval]
+  reasons : Map[String, Array[Int32]]
 }
 
 ///|
@@ -169,8 +169,8 @@ fn collect_expr_vars(expr : PolyExpr, out : Array[String]) -> Unit {
 
 ///|
 /// Interval constraint propagation solver using HC4-style contraction with premise explanations.
-pub struct IcpSolver {
-  priv constraints : Array[PolyConstraint]
+struct IcpSolver {
+  constraints : Array[PolyConstraint]
 }
 
 ///|

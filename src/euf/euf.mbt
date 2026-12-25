@@ -25,15 +25,15 @@ pub(all) struct Trigger {
 /// Congruence closure engine for quantifier-free uninterpreted functions (`QF_UF`).
 /// Includes backtrackable `push`/`pop`, a proof forest for minimal equality explanations,
 /// and basic E-matching trigger instantiation.
-pub struct EufSolver {
-  priv mut dsu : @stltree.DisjointSet
-  priv uf_apps : Array[(Int32, String, Array[Int32])]
-  priv eq_log : Array[(Int32, Int32)]
-  priv disequalities : Array[(Int32, Int32)]
-  priv forest : Map[Int32, Array[ProofEdge]]
-  priv frames : Array[EufFrame]
-  priv mut conflict : String?
-  priv mut conflict_pair : (Int32, Int32)?
+struct EufSolver {
+  mut dsu : @stltree.DisjointSet
+  uf_apps : Array[(Int32, String, Array[Int32])]
+  eq_log : Array[(Int32, Int32)]
+  disequalities : Array[(Int32, Int32)]
+  forest : Map[Int32, Array[ProofEdge]]
+  frames : Array[EufFrame]
+  mut conflict : String?
+  mut conflict_pair : (Int32, Int32)?
 }
 
 ///|

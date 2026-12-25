@@ -169,8 +169,8 @@ fn cmp_holds(val : @moonnum.Fraction, cmp : NraCmp) -> Bool {
 
 ///|
 /// Conflict-driven cylindrical algebraic covering solver (`QF_NRA` univariate/cell-covering core).
-pub struct NraSolver {
-  priv constraints : Array[UniConstraint]
+struct NraSolver {
+  constraints : Array[UniConstraint]
 }
 
 ///|

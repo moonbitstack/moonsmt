@@ -55,8 +55,8 @@ fn build_dsu(
 
 ///|
 /// Separation logic solver for symbolic heaps with aliasing and dangling-pointer detection.
-pub struct SlSolver {
-  priv tag : Int32
+struct SlSolver {
+  tag : Int32
 }
 
 ///|

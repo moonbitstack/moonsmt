@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/icp"
 
 import {
@@ -15,9 +15,7 @@ pub(all) enum IcpResult {
   Conflict(Array[Int32])
 }
 
-pub struct IcpSolver {
-  // private fields
-}
+type IcpSolver
 pub fn IcpSolver::add_constraint(Self, Int32, PolyExpr, @moonnum.Fraction) -> Unit
 pub fn IcpSolver::new() -> Self
 pub fn IcpSolver::propagate(Self, ReasonedBox, max_rounds? : Int32) -> IcpResult
@@ -47,9 +45,7 @@ pub(all) enum PolyExpr {
   Mul(PolyExpr, PolyExpr)
 }
 
-pub struct ReasonedBox {
-  // private fields
-}
+type ReasonedBox
 pub fn ReasonedBox::get(Self, String) -> Interval?
 pub fn ReasonedBox::new() -> Self
 pub fn ReasonedBox::premises_for(Self, String) -> Array[Int32]

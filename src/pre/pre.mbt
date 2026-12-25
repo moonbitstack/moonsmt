@@ -13,8 +13,8 @@ pub(all) enum UndoStep {
 
 ///|
 /// Reversible undo stack reconstructing original-variable models after preprocessing.
-pub struct ModelConverter {
-  priv steps : Array[UndoStep]
+struct ModelConverter {
+  steps : Array[UndoStep]
 }
 
 ///|

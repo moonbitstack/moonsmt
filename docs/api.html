@@ -465,8 +465,8 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="doc"><p>Hash-consed term node stored in a <code>TermPool</code>.</p></div>
 </article>
 <article class="api-entry" id="ir-termpool">
-<div class="api-entry-head"><span class="kind">struct</span><h3>TermPool</h3></div>
-<pre class="sig">pub struct TermPool</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>TermPool</h3></div>
+<pre class="sig">type TermPool</pre>
 <div class="doc"><p>Hash-consed term DAG pool backed by <code>@stlseq.Arena</code>.</p></div>
 <div class="member" id="ir-termpool-app">
 <pre class="sig">pub fn TermPool::app(Self, Op, Array[Int32], Sort) -&gt; Int32</pre>
@@ -655,8 +655,8 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="sat-cdclsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>CdclSolver</h3></div>
-<pre class="sig">pub struct CdclSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>CdclSolver</h3></div>
+<pre class="sig">type CdclSolver</pre>
 <div class="doc"><p>Modern CDCL SAT solver with two-watched literals, 1-UIP conflict learning,
 incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator hook.</p></div>
 <div class="member" id="sat-cdclsolver-add_clause_dimacs">
@@ -706,8 +706,8 @@ incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator 
 <p class="pkg-intro lang-en">Congruence closure for quantifier-free uninterpreted functions and sorts.</p><p class="pkg-intro lang-zh" lang="zh-CN">面向无量词未解释函数与排序的同余闭包。</p>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="euf-eufsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>EufSolver</h3></div>
-<pre class="sig">pub struct EufSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>EufSolver</h3></div>
+<pre class="sig">type EufSolver</pre>
 <div class="doc"><p>Congruence closure engine for quantifier-free uninterpreted functions (<code>QF_UF</code>).
 Includes backtrackable <code>push</code>/<code>pop</code>, a proof forest for minimal equality explanations,
 and basic E-matching trigger instantiation.</p></div>
@@ -780,8 +780,8 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="doc"><p>Result of checking a difference logic system via <code>@moongraph/path.bellman_ford</code>.</p></div>
 </article>
 <article class="api-entry" id="dl-dlsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>DlSolver</h3></div>
-<pre class="sig">pub struct DlSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>DlSolver</h3></div>
+<pre class="sig">type DlSolver</pre>
 <div class="doc"><p>Difference logic solver (<code>QF_IDL</code> / <code>QF_RDL</code>) backed by <code>@moongraph</code>.</p></div>
 <div class="member" id="dl-dlsolver-add_diff">
 <pre class="sig">pub fn DlSolver::add_diff(Self, String, String, Double) -&gt; Unit</pre>
@@ -825,8 +825,8 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="doc"><p>Linear constraint <code>sum(coeffs[i] * x[vars[i]]) &lt;= rhs</code> (or <code>&lt;</code> when <code>strict = true</code>).</p></div>
 </article>
 <article class="api-entry" id="lra-lrasolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>LraSolver</h3></div>
-<pre class="sig">pub struct LraSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>LraSolver</h3></div>
+<pre class="sig">type LraSolver</pre>
 <div class="doc"><p>Exact Simplex solver over <code>@moonnum.DeltaRational</code> for <code>QF_LRA</code>.</p></div>
 <div class="member" id="lra-lrasolver-add_eq">
 <pre class="sig">pub fn LraSolver::add_eq(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -&gt; Unit</pre>
@@ -879,8 +879,8 @@ Returns <code>false</code> when <code>gcd(a_1, ..., a_n)</code> does not divide 
 <div class="doc"><p>Linear integer constraint <code>sum(a_i * x_i) &lt;= rhs</code> (with integer coefficients and rhs).</p></div>
 </article>
 <article class="api-entry" id="lia-liapropagator">
-<div class="api-entry-head"><span class="kind">struct</span><h3>LiaPropagator</h3></div>
-<pre class="sig">pub struct LiaPropagator</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>LiaPropagator</h3></div>
+<pre class="sig">type LiaPropagator</pre>
 <div class="doc"><p>CDCL(T) <code>TheoryPropagator</code> adapter coupling integer constraints directly to <code>@sat.CdclSolver</code>.</p></div>
 <div class="member" id="lia-liapropagator-bind_lit">
 <pre class="sig">pub fn LiaPropagator::bind_lit(Self, Int32, IntConstraint) -&gt; Unit</pre>
@@ -890,8 +890,8 @@ Returns <code>false</code> when <code>gcd(a_1, ..., a_n)</code> does not divide 
 <div class="doc"><p>Create an empty <code>LiaPropagator</code> over the declared integer variable names.</p></div></div>
 </article>
 <article class="api-entry" id="lia-liasolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>LiaSolver</h3></div>
-<pre class="sig">pub struct LiaSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>LiaSolver</h3></div>
+<pre class="sig">type LiaSolver</pre>
 <div class="doc"><p>Branch-and-bound solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>, with GCD/HNF
 Diophantine feasibility screening and Gomory fractional cut generation.</p></div>
 <div class="member" id="lia-liasolver-add_eq">
@@ -1040,8 +1040,8 @@ using bounded Nielsen prefix-splitting branch search.</p></div>
 <div class="doc"><p>Compile a <code>RegLan</code> expression into a <code>@moonregex</code> pattern string.</p></div></div>
 </article>
 <article class="api-entry" id="str-strsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>StrSolver</h3></div>
-<pre class="sig">pub struct StrSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>StrSolver</h3></div>
+<pre class="sig">type StrSolver</pre>
 <div class="doc"><p>String &amp; regular-language theory solver (<code>QF_S</code> / <code>QF_SLIA</code>).</p></div>
 <div class="member" id="str-strsolver-add_var">
 <pre class="sig">pub fn StrSolver::add_var(Self, String) -&gt; Unit</pre>
@@ -1176,8 +1176,8 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="pre-modelconverter">
-<div class="api-entry-head"><span class="kind">struct</span><h3>ModelConverter</h3></div>
-<pre class="sig">pub struct ModelConverter</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>ModelConverter</h3></div>
+<pre class="sig">type ModelConverter</pre>
 <div class="doc"><p>Reversible undo stack reconstructing original-variable models after preprocessing.</p></div>
 <div class="member" id="pre-modelconverter-length">
 <pre class="sig">pub fn ModelConverter::length(Self) -&gt; Int32</pre>
@@ -1222,8 +1222,8 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <div class="doc"><p>Outcome of <code>MaxSatSolver::solve</code>.</p></div>
 </article>
 <article class="api-entry" id="maxsat-maxsatsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>MaxSatSolver</h3></div>
-<pre class="sig">pub struct MaxSatSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>MaxSatSolver</h3></div>
+<pre class="sig">type MaxSatSolver</pre>
 <div class="doc"><p>Weighted partial MaxSAT solver using core-guided relaxation over <code>@sat.CdclSolver</code>.</p></div>
 <div class="member" id="maxsat-maxsatsolver-add_hard">
 <pre class="sig">pub fn MaxSatSolver::add_hard(Self, Array[Int32]) -&gt; Unit</pre>
@@ -1337,8 +1337,8 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <div class="doc"><p>Standard IEEE-754 binary64 format.</p></div></div>
 </article>
 <article class="api-entry" id="fp-fpsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>FpSolver</h3></div>
-<pre class="sig">pub struct FpSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>FpSolver</h3></div>
+<pre class="sig">type FpSolver</pre>
 <div class="doc"><p>Floating-point constraint solver searching candidate IEEE-754 values with exact verification.</p></div>
 <div class="member" id="fp-fpsolver-find_non_assoc_witness">
 <pre class="sig">pub fn FpSolver::find_non_assoc_witness(Self) -&gt; (Double, Double, Double)?</pre>
@@ -1404,8 +1404,8 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <div class="doc"><p>Outcome of <code>ArrSolver::check</code>.</p></div>
 </article>
 <article class="api-entry" id="arr-arrsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>ArrSolver</h3></div>
-<pre class="sig">pub struct ArrSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>ArrSolver</h3></div>
+<pre class="sig">type ArrSolver</pre>
 <div class="doc"><p>Decision procedure for quantifier-free extensional arrays (<code>QF_AX</code>) implementing
 McCarthy read-over-write axioms (same-index / diff-index case splits) and extensionality.</p></div>
 <div class="member" id="arr-arrsolver-add">
@@ -1432,8 +1432,8 @@ McCarthy read-over-write axioms (same-index / diff-index case splits) and extens
 <div class="doc"><p>Outcome of <code>DtSolver::check</code>.</p></div>
 </article>
 <article class="api-entry" id="dt-dtsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>DtSolver</h3></div>
-<pre class="sig">pub struct DtSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>DtSolver</h3></div>
+<pre class="sig">type DtSolver</pre>
 <div class="doc"><p>Decision procedure for algebraic datatypes (<code>QF_DT</code>) enforcing constructor injectivity,
 constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="member" id="dt-dtsolver-assert_eq">
@@ -1472,8 +1472,8 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="doc"><p>Result of running HC4-Revise interval contraction.</p></div>
 </article>
 <article class="api-entry" id="icp-icpsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>IcpSolver</h3></div>
-<pre class="sig">pub struct IcpSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>IcpSolver</h3></div>
+<pre class="sig">type IcpSolver</pre>
 <div class="doc"><p>Interval constraint propagation solver using HC4-style contraction with premise explanations.</p></div>
 <div class="member" id="icp-icpsolver-add_constraint">
 <pre class="sig">pub fn IcpSolver::add_constraint(Self, Int32, PolyExpr, @moonnum.Fraction) -&gt; Unit</pre>
@@ -1525,8 +1525,8 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="doc"><p>Polynomial expression AST for interval constraint propagation.</p></div>
 </article>
 <article class="api-entry" id="icp-reasonedbox">
-<div class="api-entry-head"><span class="kind">struct</span><h3>ReasonedBox</h3></div>
-<pre class="sig">pub struct ReasonedBox</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>ReasonedBox</h3></div>
+<pre class="sig">type ReasonedBox</pre>
 <div class="doc"><p>Variable domain box tracking the premise constraint IDs that justified each tightening.</p></div>
 <div class="member" id="icp-reasonedbox-get">
 <pre class="sig">pub fn ReasonedBox::get(Self, String) -&gt; Interval?</pre>
@@ -1572,8 +1572,8 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="doc"><p>Comparison operator for nonlinear real polynomial constraints.</p></div>
 </article>
 <article class="api-entry" id="nra-nrasolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>NraSolver</h3></div>
-<pre class="sig">pub struct NraSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>NraSolver</h3></div>
+<pre class="sig">type NraSolver</pre>
 <div class="doc"><p>Conflict-driven cylindrical algebraic covering solver (<code>QF_NRA</code> univariate/cell-covering core).</p></div>
 <div class="member" id="nra-nrasolver-add">
 <pre class="sig">pub fn NraSolver::add(Self, UniPoly, NraCmp) -&gt; Unit</pre>
@@ -1637,8 +1637,8 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="doc"><p>A nonlinear integer monomial product <code>coeff * prod(vars)</code>.</p></div>
 </article>
 <article class="api-entry" id="nia-niasolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>NiaSolver</h3></div>
-<pre class="sig">pub struct NiaSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>NiaSolver</h3></div>
+<pre class="sig">type NiaSolver</pre>
 <div class="doc"><p>Nonlinear integer arithmetic solver combining linear relaxation cuts via <code>@lia.LiaSolver</code>
 and bounded integer local search with exact validation.</p></div>
 <div class="member" id="nia-niasolver-add">
@@ -1728,8 +1728,8 @@ via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code
 <div class="doc"><p>Result of solving an OMT problem.</p></div>
 </article>
 <article class="api-entry" id="omt-omtsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>OmtSolver</h3></div>
-<pre class="sig">pub struct OmtSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>OmtSolver</h3></div>
+<pre class="sig">type OmtSolver</pre>
 <div class="doc"><p>Optimization Modulo Theories (OMT) solver over exact integer linear arithmetic (<code>@lia.LiaSolver</code>).</p></div>
 <div class="member" id="omt-omtsolver-add_le">
 <pre class="sig">pub fn OmtSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
@@ -1821,8 +1821,8 @@ Candidate inductive invariants are independently checked via <code>verify_induct
 <div class="doc"><p>Pure equality or disequality between pointer variables.</p></div>
 </article>
 <article class="api-entry" id="sl-slsolver">
-<div class="api-entry-head"><span class="kind">struct</span><h3>SlSolver</h3></div>
-<pre class="sig">pub struct SlSolver</pre>
+<div class="api-entry-head"><span class="kind">type</span><h3>SlSolver</h3></div>
+<pre class="sig">type SlSolver</pre>
 <div class="doc"><p>Separation logic solver for symbolic heaps with aliasing and dangling-pointer detection.</p></div>
 <div class="member" id="sl-slsolver-check_entailment">
 <pre class="sig">pub fn SlSolver::check_entailment(Self, SymbolicHeap, SymbolicHeap) -&gt; Bool</pre>

@@ -38,14 +38,14 @@ fn delta_zero() -> @moonnum.DeltaRational {
 
 ///|
 /// Exact Simplex solver over `@moonnum.DeltaRational` for `QF_LRA`.
-pub struct LraSolver {
-  priv var_ids : Map[String, Int32]
-  priv var_names : Array[String]
-  priv lower : Array[@moonnum.DeltaRational?]
-  priv upper : Array[@moonnum.DeltaRational?]
-  priv val : Array[@moonnum.DeltaRational]
-  priv basic_rows : Array[(Int32, Array[(Int32, @moonnum.Fraction)])]
-  priv constraints : Array[LinearConstraint]
+struct LraSolver {
+  var_ids : Map[String, Int32]
+  var_names : Array[String]
+  lower : Array[@moonnum.DeltaRational?]
+  upper : Array[@moonnum.DeltaRational?]
+  val : Array[@moonnum.DeltaRational]
+  basic_rows : Array[(Int32, Array[(Int32, @moonnum.Fraction)])]
+  constraints : Array[LinearConstraint]
 }
 
 ///|

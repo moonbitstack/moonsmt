@@ -40,12 +40,12 @@ pub fn eval_nia_constraint(
 ///|
 /// Nonlinear integer arithmetic solver combining linear relaxation cuts via `@lia.LiaSolver`
 /// and bounded integer local search with exact validation.
-pub struct NiaSolver {
-  priv constraints : Array[NiaConstraint]
-  priv vars : Array[String]
-  priv var_set : Map[String, Bool]
-  priv lo_bounds : Map[String, @bigint.BigInt]
-  priv hi_bounds : Map[String, @bigint.BigInt]
+struct NiaSolver {
+  constraints : Array[NiaConstraint]
+  vars : Array[String]
+  var_set : Map[String, Bool]
+  lo_bounds : Map[String, @bigint.BigInt]
+  hi_bounds : Map[String, @bigint.BigInt]
 }
 
 ///|

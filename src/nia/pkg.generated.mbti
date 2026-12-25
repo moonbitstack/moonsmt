@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/nia"
 
 import {
@@ -22,9 +22,7 @@ pub(all) struct NiaMonomial {
   vars : Array[String]
 }
 
-pub struct NiaSolver {
-  // private fields
-}
+type NiaSolver
 pub fn NiaSolver::add(Self, NiaConstraint) -> Unit
 pub fn NiaSolver::check(Self, search_radius? : Int32) -> Map[String, @bigint.BigInt]?
 pub fn NiaSolver::new() -> Self

@@ -46,9 +46,9 @@ fn eval_obj(
 
 ///|
 /// Optimization Modulo Theories (OMT) solver over exact integer linear arithmetic (`@lia.LiaSolver`).
-pub struct OmtSolver {
-  priv constraints : Array[@lia.IntConstraint]
-  priv objectives : Array[Objective]
+struct OmtSolver {
+  constraints : Array[@lia.IntConstraint]
+  objectives : Array[Objective]
 }
 
 ///|

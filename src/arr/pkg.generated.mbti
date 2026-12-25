@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/arr"
 
 import {
@@ -31,9 +31,7 @@ pub(all) enum ArrResult {
   Unsat
 }
 
-pub struct ArrSolver {
-  // private fields
-}
+type ArrSolver
 pub fn ArrSolver::add(Self, ArrConstraint) -> Unit
 pub fn ArrSolver::check(Self) -> ArrResult
 pub fn ArrSolver::new() -> Self

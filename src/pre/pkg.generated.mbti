@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/pre"
 
 import {
@@ -11,9 +11,7 @@ pub fn preprocess(@ir.TermPool, Array[Int32]) -> PreprocessResult
 // Errors
 
 // Types and methods
-pub struct ModelConverter {
-  // private fields
-}
+type ModelConverter
 pub fn ModelConverter::length(Self) -> Int32
 pub fn ModelConverter::new() -> Self
 pub fn ModelConverter::push_elim(Self, String, Int32) -> Unit

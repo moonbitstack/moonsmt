@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/sat"
 
 import {
@@ -24,9 +24,7 @@ pub fn pos_lit(Int32) -> Int32
 // Errors
 
 // Types and methods
-pub struct CdclSolver {
-  // private fields
-}
+type CdclSolver
 pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -> Bool
 pub fn CdclSolver::drat_clauses(Self) -> Array[Array[Int32]]
 pub fn CdclSolver::ensure_vars(Self, Int32) -> Unit

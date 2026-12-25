@@ -8,11 +8,11 @@ pub(all) struct IntConstraint {
 ///|
 /// Branch-and-bound solver over `@lra.LraSolver` for `QF_LIA`, with GCD/HNF
 /// Diophantine feasibility screening and Gomory fractional cut generation.
-pub struct LiaSolver {
-  priv constraints : Array[IntConstraint]
-  priv equalities : Array[IntConstraint]
-  priv vars : Array[String]
-  priv var_set : Map[String, Bool]
+struct LiaSolver {
+  constraints : Array[IntConstraint]
+  equalities : Array[IntConstraint]
+  vars : Array[String]
+  var_set : Map[String, Bool]
 }
 
 ///|
@@ -268,11 +268,11 @@ pub fn LiaSolver::check(self : LiaSolver) -> Map[String, @bigint.BigInt]? {
 
 ///|
 /// CDCL(T) `TheoryPropagator` adapter coupling integer constraints directly to `@sat.CdclSolver`.
-pub struct LiaPropagator {
-  priv lit_map : Map[Int32, (IntConstraint, Bool)]
-  priv active : Array[Int32]
-  priv marks : Array[Int32]
-  priv vars : Array[String]
+struct LiaPropagator {
+  lit_map : Map[Int32, (IntConstraint, Bool)]
+  active : Array[Int32]
+  marks : Array[Int32]
+  vars : Array[String]
 }
 
 ///|

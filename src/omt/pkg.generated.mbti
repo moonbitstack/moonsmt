@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/omt"
 
 import {
@@ -32,9 +32,7 @@ pub(all) enum OmtResult {
   Unbounded
 }
 
-pub struct OmtSolver {
-  // private fields
-}
+type OmtSolver
 pub fn OmtSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -> Unit
 pub fn OmtSolver::add_objective(Self, Objective) -> Unit
 pub fn OmtSolver::new() -> Self

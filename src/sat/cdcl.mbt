@@ -70,25 +70,25 @@ priv struct Clause {
 ///|
 /// Modern CDCL SAT solver with two-watched literals, 1-UIP conflict learning,
 /// incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator hook.
-pub struct CdclSolver {
-  priv mut num_vars : Int32
-  priv clauses : Array[Clause]
-  priv watches : Array[Array[Int32]] // indexed by Lit
-  priv assigns : Array[Int32] // 0 = unassigned, 1 = true, -1 = false
-  priv level : Array[Int32]
-  priv reason : Array[Int32] // clause index or -1
-  priv trail : Array[Lit]
-  priv trail_lim : Array[Int32]
-  priv mut qhead : Int32
-  priv activity : Array[Double]
-  priv mut var_inc : Double
-  priv drat_log : Array[Array[Int32]]
-  priv record_drat : Bool
-  priv scope_marks : Array[Int32] // clause count per push
-  priv saved_phase : Array[Bool]
-  priv phase_saving : Bool
-  priv rng : @splitmix.SplitMix64
-  priv random_branch_prob : Double
+struct CdclSolver {
+  mut num_vars : Int32
+  clauses : Array[Clause]
+  watches : Array[Array[Int32]] // indexed by Lit
+  assigns : Array[Int32] // 0 = unassigned, 1 = true, -1 = false
+  level : Array[Int32]
+  reason : Array[Int32] // clause index or -1
+  trail : Array[Lit]
+  trail_lim : Array[Int32]
+  mut qhead : Int32
+  activity : Array[Double]
+  mut var_inc : Double
+  drat_log : Array[Array[Int32]]
+  record_drat : Bool
+  scope_marks : Array[Int32] // clause count per push
+  saved_phase : Array[Bool]
+  phase_saving : Bool
+  rng : @splitmix.SplitMix64
+  random_branch_prob : Double
 }
 
 ///|

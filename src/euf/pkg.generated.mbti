@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/euf"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct EufSolver {
-  // private fields
-}
+type EufSolver
 pub fn EufSolver::assert_eq(Self, Int32, Int32) -> Unit
 pub fn EufSolver::assert_neq(Self, Int32, Int32) -> Unit
 pub fn EufSolver::check(Self) -> Bool

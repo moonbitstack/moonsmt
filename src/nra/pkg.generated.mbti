@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/nra"
 
 import {
@@ -25,9 +25,7 @@ pub(all) enum NraCmp {
   Gt
 }
 
-pub struct NraSolver {
-  // private fields
-}
+type NraSolver
 pub fn NraSolver::add(Self, UniPoly, NraCmp) -> Unit
 pub fn NraSolver::check(Self) -> @moonnum.Fraction?
 pub fn NraSolver::new() -> Self

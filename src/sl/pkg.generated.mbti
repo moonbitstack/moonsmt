@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/sl"
 
 import {
@@ -23,9 +23,7 @@ pub(all) enum PureAtom {
   Neq(String, String)
 }
 
-pub struct SlSolver {
-  // private fields
-}
+type SlSolver
 pub fn SlSolver::check_entailment(Self, SymbolicHeap, SymbolicHeap) -> Bool
 pub fn SlSolver::check_sat(Self, SymbolicHeap) -> Bool
 pub fn SlSolver::new() -> Self

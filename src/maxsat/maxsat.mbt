@@ -14,10 +14,10 @@ pub(all) enum MaxSatResult {
 
 ///|
 /// Weighted partial MaxSAT solver using core-guided relaxation over `@sat.CdclSolver`.
-pub struct MaxSatSolver {
-  priv mut num_vars : Int32
-  priv hard : Array[Array[Int32]]
-  priv soft : Array[SoftClause]
+struct MaxSatSolver {
+  mut num_vars : Int32
+  hard : Array[Array[Int32]]
+  soft : Array[SoftClause]
 }
 
 ///|

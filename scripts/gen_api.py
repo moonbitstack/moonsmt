@@ -208,7 +208,7 @@ def docs_of(folder):
             match = DECL.match(line)
             if match:
                 kind, name = match.group(1), match.group(2)
-                if line.startswith("pub") or line.lstrip().startswith("pub"):
+                if line.startswith("pub") or line.lstrip().startswith("pub") or kind == "struct":
                     text = "\n".join(pending).strip()
                     if text:
                         out[name] = text
@@ -320,7 +320,7 @@ def parse_mbti(folder, docs):
             pending_attrs = []
             derives = []
             continue
-        match = re.match(r"pub type\s+(\w+)\s*(?:=(.*))?$", line)
+        match = re.match(r"(?:pub\s+)?type\s+(\w+)(?:\[[^\]]*\])?\s*(?:=(.*))?$", line)
         if match:
             item = Item("type", match.group(1), line, pending_attrs)
             item.derives = derives
