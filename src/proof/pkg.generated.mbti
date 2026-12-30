@@ -42,6 +42,7 @@ pub(all) enum AletheRule {
   Resolution(p1~ : Int32, p2~ : Int32, pivot~ : Int32, conclusion~ : Array[Int32])
   Transitivity(lhs~ : String, mid~ : String, rhs~ : String)
   Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])
+  LaGeneric(coeffs~ : Array[@moonnum.Fraction], rhs~ : Array[@moonnum.Fraction], conclusion~ : Array[Int32])
 }
 
 pub(all) struct AletheStep {

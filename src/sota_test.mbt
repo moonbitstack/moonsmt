@@ -153,8 +153,10 @@ test "CombinationBus propagates EUF equalities via TheorySolver trait" {
   bus.push()
   bus.broadcast_neq(fa, fb)
   assert_false(bus.check())
+  assert_eq(bus.conflict_theory(), Some("euf"))
   bus.pop()
   assert_true(bus.check())
+  assert_eq(bus.conflict_theory(), None)
 }
 
 ///|
@@ -211,4 +213,68 @@ test "NraSolver isolates irrational root sqrt(2) for x^2 - 2 = 0" {
   assert_eq(roots.length(), 1)
   assert_true(roots[0].lo < @moonnum.Fraction::new(3N, 2N))
   assert_true(roots[0].hi > @moonnum.Fraction::new(4N, 3N))
+  assert_eq(roots[0].compare_frac(@moonnum.Fraction::of_int(1N)), 1)
+  assert_eq(roots[0].compare_frac(@moonnum.Fraction::of_int(2N)), -1)
+}
+
+///|
+test "EufSolver Egglog congruence closure agrees with DisjointSet" {
+  let pool = @ir.TermPool::new()
+  let u = @ir.Sort::Uninterpreted("U")
+  let a = pool.var_("a", u)
+  let b = pool.var_("b", u)
+  let fa = pool.app(@ir.Op::Uf("f"), [a], u)
+  let fb = pool.app(@ir.Op::Uf("f"), [b], u)
+  let euf = @euf.EufSolver::new()
+  euf.register_term(pool, fa)
+  euf.register_term(pool, fb)
+  assert_false(euf.egglog_equiv(fa, fb))
+  euf.assert_eq(a, b)
+  assert_true(euf.check())
+  assert_true(euf.egglog_equiv(fa, fb))
+  assert_true(euf.to_egglog().class_count() > 0)
+}
+
+///|
+test "Alethe LaGeneric verifies valid Farkas contradiction and rejects bad one" {
+  let one = @moonnum.Fraction::of_int(1N)
+  let neg_one = @moonnum.Fraction::of_int(-1N)
+  let valid : Array[@proof.AletheStep] = [
+    {
+      id: 1,
+      rule: @proof.LaGeneric(
+        coeffs=[one, one],
+        rhs=[one, @moonnum.Fraction::of_int(-2N)],
+        conclusion=[],
+      ),
+    },
+  ]
+  assert_true(@proof.verify_alethe(valid))
+  let bad_rhs : Array[@proof.AletheStep] = [
+    {
+      id: 1,
+      rule: @proof.LaGeneric(coeffs=[one, one], rhs=[one, one], conclusion=[]),
+    },
+  ]
+  assert_false(@proof.verify_alethe(bad_rhs))
+  let bad_neg_coeff : Array[@proof.AletheStep] = [
+    {
+      id: 1,
+      rule: @proof.LaGeneric(coeffs=[neg_one], rhs=[one], conclusion=[]),
+    },
+  ]
+  assert_false(@proof.verify_alethe(bad_neg_coeff))
+}
+
+///|
+test "CdclSolver emits LRAT proof entries and passes vivification on unsat" {
+  let s = @sat.CdclSolver::new(record_drat=true)
+  let _ = s.add_clause_dimacs([1, 2])
+  let _ = s.add_clause_dimacs([-1, 2])
+  let _ = s.add_clause_dimacs([1, -2])
+  let _ = s.add_clause_dimacs([-1, -2])
+  assert_true(s.solve() is @sat.Unsat)
+  assert_true(s.lrat_entries().length() > 0)
+  assert_true(s.emit_lrat().length() > 0)
+  assert_true(@proof.verify_drat_empty_clause(s.drat_clauses()))
 }

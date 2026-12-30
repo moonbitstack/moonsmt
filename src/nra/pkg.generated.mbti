@@ -21,6 +21,7 @@ pub(all) struct AlgRoot {
   lo : @moonnum.Fraction
   hi : @moonnum.Fraction
 }
+pub fn AlgRoot::compare_frac(Self, @moonnum.Fraction) -> Int32
 pub fn AlgRoot::midpoint(Self) -> @moonnum.Fraction
 pub fn AlgRoot::refine(Self, steps? : Int32) -> Self
 pub fn AlgRoot::width(Self) -> @moonnum.Fraction

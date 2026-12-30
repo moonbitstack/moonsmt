@@ -1,4 +1,5 @@
 import {
   "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonstl/egraph" @stlegraph,
   "moonbitstack/moonstl/tree" @stltree,
 }

@@ -5,12 +5,19 @@ struct CombinationBus {
   theories : Array[&@ir.TheorySolver]
   shared_eqs : Array[(@ir.TermId, @ir.TermId)]
   scope_marks : Array[Int32]
+  mut conflict_source : String?
 }
 
 ///|
 /// Create an empty multi-theory combination bus.
 pub fn CombinationBus::new() -> CombinationBus {
-  { theories: [], shared_eqs: [], scope_marks: [], }
+  { theories: [], shared_eqs: [], scope_marks: [], conflict_source: None, }
+}
+
+///|
+/// Return the name of the theory solver that reported the last conflict, if any.
+pub fn CombinationBus::conflict_theory(self : CombinationBus) -> String? {
+  self.conflict_source
 }
 
 ///|
@@ -80,6 +87,7 @@ pub fn CombinationBus::check(
   self : CombinationBus,
   max_rounds~ : Int32 = 32,
 ) -> Bool {
+  self.conflict_source = None
   let seen : Map[String, Bool] = Map([])
   for pair in self.shared_eqs {
     seen["\{pair.0}:\{pair.1}"] = true
@@ -89,6 +97,7 @@ pub fn CombinationBus::check(
     let mut propagated = false
     for t in self.theories {
       if !t.check() {
+        self.conflict_source = Some(t.name())
         return false
       }
       for eq in t.deduced_equalities() {

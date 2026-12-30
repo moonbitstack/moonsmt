@@ -197,7 +197,9 @@ fn revise_le(
   box : ReasonedBox,
   premise : Int32,
 ) -> Bool {
+  let zero = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(0))
   match expr {
+    Const(c) => c <= target_hi
     Var(name) =>
       match box.get(name) {
         Some(cur) => {
@@ -220,15 +222,34 @@ fn revise_le(
           revise_ge(b, ia.lo.sub(target_hi), box, premise)
         _ => true
       }
-    Mul(Var(n1), Var(n2)) if n1 == n2 => {
-      // x^2 <= target_hi
-      let zero = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(0))
-      if target_hi < zero {
-        return false
+    Mul(Var(n1), Var(n2)) if n1 == n2 => target_hi >= zero
+    Mul(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) => {
+          let ok_a = if ib.lo > zero {
+            let q = target_hi.divide(ib.lo) catch { _ => return true }
+            revise_le(a, q, box, premise)
+          } else if ib.hi < zero {
+            let q = target_hi.divide(ib.hi) catch { _ => return true }
+            revise_ge(a, q, box, premise)
+          } else {
+            true
+          }
+          if !ok_a {
+            return false
+          }
+          if ia.lo > zero {
+            let q = target_hi.divide(ia.lo) catch { _ => return true }
+            revise_le(b, q, box, premise)
+          } else if ia.hi < zero {
+            let q = target_hi.divide(ia.hi) catch { _ => return true }
+            revise_ge(b, q, box, premise)
+          } else {
+            true
+          }
+        }
+        _ => true
       }
-      true
-    }
-    _ => true
   }
 }
 
@@ -239,7 +260,9 @@ fn revise_ge(
   box : ReasonedBox,
   premise : Int32,
 ) -> Bool {
+  let zero = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(0))
   match expr {
+    Const(c) => c >= target_lo
     Var(name) =>
       match box.get(name) {
         Some(cur) => {
@@ -262,7 +285,33 @@ fn revise_ge(
           revise_le(b, ia.hi.sub(target_lo), box, premise)
         _ => true
       }
-    _ => true
+    Mul(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) => {
+          let ok_a = if ib.lo > zero {
+            let q = target_lo.divide(ib.lo) catch { _ => return true }
+            revise_ge(a, q, box, premise)
+          } else if ib.hi < zero {
+            let q = target_lo.divide(ib.hi) catch { _ => return true }
+            revise_le(a, q, box, premise)
+          } else {
+            true
+          }
+          if !ok_a {
+            return false
+          }
+          if ia.lo > zero {
+            let q = target_lo.divide(ia.lo) catch { _ => return true }
+            revise_ge(b, q, box, premise)
+          } else if ia.hi < zero {
+            let q = target_lo.divide(ia.hi) catch { _ => return true }
+            revise_le(b, q, box, premise)
+          } else {
+            true
+          }
+        }
+        _ => true
+      }
   }
 }
 

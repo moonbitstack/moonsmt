@@ -69,6 +69,26 @@ pub fn AlgRoot::width(self : AlgRoot) -> @moonnum.Fraction {
 }
 
 ///|
+/// Compare an isolated real algebraic root against an exact rational `q`:
+/// returns `-1` if `root < q`, `0` if `root == q`, and `1` if `root > q`.
+pub fn AlgRoot::compare_frac(self : AlgRoot, q : @moonnum.Fraction) -> Int32 {
+  if q <= self.lo {
+    return 1
+  }
+  if q > self.hi {
+    return -1
+  }
+  if self.poly.eval(q) == frac0() {
+    return 0
+  }
+  if count_real_roots(self.poly, self.lo, q) > 0 {
+    -1
+  } else {
+    1
+  }
+}
+
+///|
 /// Search for an exact algebraic real root `AlgRoot` satisfying all constraints
 /// (handles irrational roots such as `x^2 - 2 = 0` via Sturm isolation).
 pub fn NraSolver::check_exact(

@@ -3,6 +3,7 @@ package "moonbitstack/moonsmt/euf"
 
 import {
   "moonbitstack/moonsmt/ir",
+  "moonbitstack/moonstl/egraph",
 }
 
 // Values
@@ -15,6 +16,7 @@ pub fn EufSolver::assert_eq(Self, Int32, Int32) -> Unit
 pub fn EufSolver::assert_neq(Self, Int32, Int32) -> Unit
 pub fn EufSolver::check(Self) -> Bool
 pub fn EufSolver::conflict_reason(Self) -> String?
+pub fn EufSolver::egglog_equiv(Self, Int32, Int32) -> Bool
 pub fn EufSolver::ematch_instances(Self, Trigger) -> Array[Map[String, Int32]]
 pub fn EufSolver::ematch_multi(Self, Array[Trigger]) -> Array[Map[String, Int32]]
 pub fn EufSolver::explain_eq(Self, Int32, Int32) -> Array[(Int32, Int32)]
@@ -24,6 +26,7 @@ pub fn EufSolver::pop(Self, levels? : Int32) -> Unit
 pub fn EufSolver::push(Self) -> Unit
 pub fn EufSolver::register_term(Self, @ir.TermPool, Int32) -> Unit
 pub fn EufSolver::rep(Self, Int32) -> Int32
+pub fn EufSolver::to_egglog(Self) -> @egraph.Egglog
 pub impl @ir.TheorySolver for EufSolver
 
 pub(all) struct Trigger {

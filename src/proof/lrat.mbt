@@ -124,6 +124,11 @@ pub(all) enum AletheRule {
   )
   Transitivity(lhs~ : String, mid~ : String, rhs~ : String)
   Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])
+  LaGeneric(
+    coeffs~ : Array[@moonnum.Fraction],
+    rhs~ : Array[@moonnum.Fraction],
+    conclusion~ : Array[Int32],
+  )
 }
 
 ///|
@@ -225,6 +230,26 @@ pub fn verify_alethe(steps : Array[AletheStep]) -> Bool {
         let ls = arg_eqs.map(p => p.0).join(",")
         let rs = arg_eqs.map(p => p.1).join(",")
         eq_facts["\{fn_name}(\{ls})=\{fn_name}(\{rs})"] = true
+      }
+      LaGeneric(coeffs~, rhs~, conclusion~) => {
+        if coeffs.length() == 0 || coeffs.length() != rhs.length() {
+          return false
+        }
+        let zero = frac_z()
+        let mut sum = zero
+        for i = 0; i < coeffs.length(); i = i + 1 {
+          if coeffs[i] < zero {
+            return false
+          }
+          sum = sum.add(coeffs[i].mul(rhs[i]))
+        }
+        if !(sum < zero) {
+          return false
+        }
+        derived[s.id] = conclusion
+        if conclusion.length() == 0 {
+          empty_derived = true
+        }
       }
     }
   }

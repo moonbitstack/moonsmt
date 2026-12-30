@@ -826,6 +826,9 @@ equality propagation across registered <code>@ir.TheorySolver</code> instances.<
 <pre class="sig">pub fn CombinationBus::check(Self, max_rounds? : Int32) -&gt; Bool</pre>
 <div class="doc"><p>Run Nelson-Oppen fixpoint propagation across all registered theories.
 Returns <code>false</code> if any theory detects a conflict.</p></div></div>
+<div class="member" id="smtlib-combinationbus-conflict_theory">
+<pre class="sig">pub fn CombinationBus::conflict_theory(Self) -&gt; String?</pre>
+<div class="doc"><p>Return the name of the theory solver that reported the last conflict, if any.</p></div></div>
 <div class="member" id="smtlib-combinationbus-new">
 <pre class="sig">pub fn CombinationBus::new() -&gt; Self</pre>
 <div class="doc"><p>Create an empty multi-theory combination bus.</p></div></div>
@@ -1033,6 +1036,9 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="member" id="euf-eufsolver-conflict_reason">
 <pre class="sig">pub fn EufSolver::conflict_reason(Self) -&gt; String?</pre>
 <div class="doc"><p>Return the congruence conflict message from the last failed check.</p></div></div>
+<div class="member" id="euf-eufsolver-egglog_equiv">
+<pre class="sig">pub fn EufSolver::egglog_equiv(Self, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Check whether two terms are congruent via <code>@moonstl/egraph.Egglog</code> saturation.</p></div></div>
 <div class="member" id="euf-eufsolver-ematch_instances">
 <pre class="sig">pub fn EufSolver::ematch_instances(Self, Trigger) -&gt; Array[Map[String, Int32]]</pre>
 <div class="doc"><p>Instantiate ground variable bindings matching <code>trigger</code> against registered UF terms.</p></div></div>
@@ -1060,6 +1066,10 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="member" id="euf-eufsolver-rep">
 <pre class="sig">pub fn EufSolver::rep(Self, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Return equivalence class representative id for a term (used to build Uninterpreted model values).</p></div></div>
+<div class="member" id="euf-eufsolver-to_egglog">
+<pre class="sig">pub fn EufSolver::to_egglog(Self) -&gt; @egraph.Egglog</pre>
+<div class="doc"><p>Build a <code>@moonstl/egraph.Egglog</code> relational congruence closure mirroring this
+solver's registered UF applications and asserted equalities.</p></div></div>
 </article>
 <article class="api-entry" id="euf-trigger">
 <div class="api-entry-head"><span class="kind">struct</span><h3>Trigger</h3></div>
@@ -1584,7 +1594,7 @@ for small shared/local variable counts: <code>vars(I) subseteq shared</code>, <c
 <article class="api-entry" id="proof-aletherule">
 <div class="api-entry-head"><span class="kind">enum</span><h3>AletheRule</h3></div>
 <pre class="sig">pub(all) enum AletheRule {</pre>
-<ul class="variants"><li><code>Assume(clause~ : Array[Int32])</code></li><li><code>Tautology(clause~ : Array[Int32])</code></li><li><code>Resolution(p1~ : Int32, p2~ : Int32, pivot~ : Int32, conclusion~ : Array[Int32])</code></li><li><code>Transitivity(lhs~ : String, mid~ : String, rhs~ : String)</code></li><li><code>Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])</code></li></ul>
+<ul class="variants"><li><code>Assume(clause~ : Array[Int32])</code></li><li><code>Tautology(clause~ : Array[Int32])</code></li><li><code>Resolution(p1~ : Int32, p2~ : Int32, pivot~ : Int32, conclusion~ : Array[Int32])</code></li><li><code>Transitivity(lhs~ : String, mid~ : String, rhs~ : String)</code></li><li><code>Congruence(fn_name~ : String, arg_eqs~ : Array[(String, String)])</code></li><li><code>LaGeneric(coeffs~ : Array[@moonnum.Fraction], rhs~ : Array[@moonnum.Fraction], conclusion~ : Array[Int32])</code></li></ul>
 <div class="doc"><p>A single inference rule step in an Alethe first-order proof trace.</p></div>
 </article>
 <article class="api-entry" id="proof-alethestep">
@@ -2188,6 +2198,10 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 }</pre>
 <div class="doc"><p>Exact real algebraic root represented by its defining square-free polynomial
 and a strictly isolating rational interval <code>(lo, hi]</code>.</p></div>
+<div class="member" id="nra-algroot-compare_frac">
+<pre class="sig">pub fn AlgRoot::compare_frac(Self, @moonnum.Fraction) -&gt; Int32</pre>
+<div class="doc"><p>Compare an isolated real algebraic root against an exact rational <code>q</code>:
+returns <code>-1</code> if <code>root &lt; q</code>, <code>0</code> if <code>root == q</code>, and <code>1</code> if <code>root &gt; q</code>.</p></div></div>
 <div class="member" id="nra-algroot-midpoint">
 <pre class="sig">pub fn AlgRoot::midpoint(Self) -&gt; @moonnum.Fraction</pre>
 <div class="doc"><p>Return the exact rational midpoint of an isolating interval.</p></div></div>

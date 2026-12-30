@@ -29,6 +29,7 @@ type CombinationBus
 pub fn CombinationBus::broadcast_eq(Self, Int32, Int32) -> Unit
 pub fn CombinationBus::broadcast_neq(Self, Int32, Int32) -> Unit
 pub fn CombinationBus::check(Self, max_rounds? : Int32) -> Bool
+pub fn CombinationBus::conflict_theory(Self) -> String?
 pub fn CombinationBus::new() -> Self
 pub fn CombinationBus::pop(Self, levels? : Int32) -> Unit
 pub fn CombinationBus::push(Self) -> Unit
