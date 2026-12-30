@@ -51,6 +51,59 @@ pub fn AlgRoot::refine(self : AlgRoot, steps~ : Int32 = 24) -> AlgRoot {
 }
 
 ///|
+/// Return the exact rational midpoint of an isolating interval.
+pub fn AlgRoot::midpoint(self : AlgRoot) -> @moonnum.Fraction {
+  let half = @moonnum.Fraction::new(
+    @bigint.BigInt::from_int(1),
+    @bigint.BigInt::from_int(2),
+  ) catch {
+    _ => frac1()
+  }
+  self.lo.add(self.hi).mul(half)
+}
+
+///|
+/// Return the width `hi - lo` of an isolating interval.
+pub fn AlgRoot::width(self : AlgRoot) -> @moonnum.Fraction {
+  self.hi.sub(self.lo)
+}
+
+///|
+/// Search for an exact algebraic real root `AlgRoot` satisfying all constraints
+/// (handles irrational roots such as `x^2 - 2 = 0` via Sturm isolation).
+pub fn NraSolver::check_exact(
+  self : NraSolver,
+  lo~ : @moonnum.Fraction = @moonnum.Fraction::of_int(
+    @bigint.BigInt::from_int(-16),
+  ),
+  hi~ : @moonnum.Fraction = @moonnum.Fraction::of_int(
+    @bigint.BigInt::from_int(16),
+  ),
+) -> AlgRoot? {
+  let eq_roots = self.isolate_roots(lo, hi)
+  for r in eq_roots {
+    let refined = r.refine(steps=32)
+    let mut ok = true
+    for c in self.constraints {
+      if c.cmp is Eq {
+        if count_real_roots(c.poly, refined.lo, refined.hi) == 0 &&
+          c.poly.eval(refined.midpoint()) != frac0() {
+          ok = false
+          break
+        }
+      } else if !cmp_holds(c.poly.eval(refined.midpoint()), c.cmp) {
+        ok = false
+        break
+      }
+    }
+    if ok {
+      return Some(refined)
+    }
+  }
+  None
+}
+
+///|
 fn cmp_holds(val : @moonnum.Fraction, cmp : NraCmp) -> Bool {
   let z = frac0()
   match cmp {

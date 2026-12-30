@@ -12,6 +12,8 @@ pub fn parse_wcnf(StringView) -> (Array[Array[Int32]], Array[(Int64, Array[Int32
 
 pub fn print_model(@ir.Model) -> String
 
+pub fn print_script(@ir.TermPool, Array[Int32]) -> String
+
 pub fn print_sort(@ir.Sort) -> String
 
 pub fn print_term(@ir.TermPool, Int32) -> String

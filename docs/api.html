@@ -99,6 +99,7 @@
 <li><a href="#smtlib-parse_dimacs">parse_dimacs</a></li>
 <li><a href="#smtlib-parse_wcnf">parse_wcnf</a></li>
 <li><a href="#smtlib-print_model">print_model</a></li>
+<li><a href="#smtlib-print_script">print_script</a></li>
 <li><a href="#smtlib-print_sort">print_sort</a></li>
 <li><a href="#smtlib-print_term">print_term</a></li>
 <li><a href="#smtlib-print_value">print_value</a></li>
@@ -179,6 +180,7 @@
 </ul></details>
 <details open><summary>proof</summary><ul>
 <li><a href="#proof-compute_interpolant">compute_interpolant</a></li>
+<li><a href="#proof-compute_pudlak_interpolant">compute_pudlak_interpolant</a></li>
 <li><a href="#proof-eval_interp">eval_interp</a></li>
 <li><a href="#proof-eval_term">eval_term</a></li>
 <li><a href="#proof-extract_mus">extract_mus</a></li>
@@ -233,7 +235,12 @@
 <li><a href="#fp-fp_max">fp_max</a></li>
 <li><a href="#fp-fp_min">fp_min</a></li>
 <li><a href="#fp-fp_mul_f64">fp_mul_f64</a></li>
+<li><a href="#fp-fp_round_to_integral">fp_round_to_integral</a></li>
+<li><a href="#fp-fp_sqrt_f64">fp_sqrt_f64</a></li>
 <li><a href="#fp-fp_sub_f64">fp_sub_f64</a></li>
+<li><a href="#fp-fp_to_real">fp_to_real</a></li>
+<li><a href="#fp-fp_to_sbv">fp_to_sbv</a></li>
+<li><a href="#fp-fp_to_ubv">fp_to_ubv</a></li>
 <li><a href="#fp-is_non_assoc_witness">is_non_assoc_witness</a></li>
 <li><a href="#fp-round_exact_to_f64">round_exact_to_f64</a></li>
 <li><a href="#fp-fpformat">FpFormat</a></li>
@@ -776,6 +783,11 @@ Returns <code>(hard_clauses, soft_clauses)</code> where each soft clause is <cod
 <div class="api-entry-head"><span class="kind">fn</span><h3>print_model</h3></div>
 <pre class="sig">pub fn print_model(@ir.Model) -&gt; String</pre>
 <div class="doc"><p>Format a <code>@ir.Model</code> as an SMT-LIB v2.6 <code>get-model</code> response string.</p></div>
+</article>
+<article class="api-entry" id="smtlib-print_script">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_script</h3></div>
+<pre class="sig">pub fn print_script(@ir.TermPool, Array[Int32]) -&gt; String</pre>
+<div class="doc"><p>Format a list of asserted terms as a canonical SMT-LIB v2.6 script ending with <code>(check-sat)</code>.</p></div>
 </article>
 <article class="api-entry" id="smtlib-print_sort">
 <div class="api-entry-head"><span class="kind">fn</span><h3>print_sort</h3></div>
@@ -1501,6 +1513,14 @@ using bounded Nielsen prefix-splitting branch search.</p></div>
 <div class="doc"><p>Compute a McMillan Craig interpolant <code>I</code> from a resolution refutation of <code>A /\ B</code>.
 Guarantees <code>vars(I) subseteq vars(A) cap vars(B)</code>, <code>A =&gt; I</code>, and <code>I /\ B =&gt; false</code>.</p></div>
 </article>
+<article class="api-entry" id="proof-compute_pudlak_interpolant">
+<div class="api-entry-head"><span class="kind">fn</span><h3>compute_pudlak_interpolant</h3></div>
+<pre class="sig">pub fn compute_pudlak_interpolant(Array[ResStep], Array[Array[Int32]], Array[Array[Int32]]) -&gt; InterpFormula?</pre>
+<div class="doc"><p>Compute a symmetric Pudlák Craig interpolant <code>I</code> from a resolution refutation
+of <code>A /\ B</code>. Uses <code>(I1 \/ p) /\ (I2 \/ ~p)</code> on shared pivots, <code>I1 \/ I2</code> on
+A-local pivots, and <code>I1 /\ I2</code> on B-local pivots.
+Guarantees <code>vars(I) subseteq vars(A) cap vars(B)</code>, <code>A =&gt; I</code>, and <code>I /\ B =&gt; false</code>.</p></div>
+</article>
 <article class="api-entry" id="proof-eval_interp">
 <div class="api-entry-head"><span class="kind">fn</span><h3>eval_interp</h3></div>
 <pre class="sig">pub fn eval_interp(InterpFormula, Map[Int32, Bool]) -&gt; Bool</pre>
@@ -1859,10 +1879,39 @@ cardinality relaxation over <code>@sat.CdclSolver</code>.</p></div>
 <pre class="sig">pub fn fp_mul_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
 <div class="doc"><p>Exact-rounded binary64 multiplication under rounding mode <code>rm</code>.</p></div>
 </article>
+<article class="api-entry" id="fp-fp_round_to_integral">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_round_to_integral</h3></div>
+<pre class="sig">pub fn fp_round_to_integral(Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Round a binary64 value to an integral floating-point value under rounding mode <code>rm</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_sqrt_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_sqrt_f64</h3></div>
+<pre class="sig">pub fn fp_sqrt_f64(Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Exact-rounded binary64 square root honoring rounding mode <code>rm</code>.
+Uses Newton-Raphson in <code>Double</code> followed by exact rational residual verification
+(<code>y^2</code> vs <code>x</code>) to pick the correctly rounded neighbor under <code>rm</code>.</p></div>
+</article>
 <article class="api-entry" id="fp-fp_sub_f64">
 <div class="api-entry-head"><span class="kind">fn</span><h3>fp_sub_f64</h3></div>
 <pre class="sig">pub fn fp_sub_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
 <div class="doc"><p>Exact-rounded binary64 subtraction under rounding mode <code>rm</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_to_real">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_to_real</h3></div>
+<pre class="sig">pub fn fp_to_real(FpVal) -&gt; @moonnum.Fraction?</pre>
+<div class="doc"><p>Convert a finite <code>FpVal</code> to an exact rational value (<code>fp.to_real</code>).</p></div>
+</article>
+<article class="api-entry" id="fp-fp_to_sbv">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_to_sbv</h3></div>
+<pre class="sig">pub fn fp_to_sbv(FpVal, Int32, rm? : RoundingMode) -&gt; Int64?</pre>
+<div class="doc"><p>Convert a binary64 <code>FpVal</code> to a signed <code>width</code>-bit two's-complement integer (<code>fp.to_sbv</code>),
+returning <code>None</code> for NaN, infinities, or out-of-range values.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_to_ubv">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_to_ubv</h3></div>
+<pre class="sig">pub fn fp_to_ubv(FpVal, Int32, rm? : RoundingMode) -&gt; UInt64?</pre>
+<div class="doc"><p>Convert a binary64 <code>FpVal</code> to an unsigned <code>width</code>-bit integer (<code>fp.to_ubv</code>),
+returning <code>None</code> for NaN, infinities, negative values (other than <code>-0.0</code>), or overflow.</p></div>
 </article>
 <article class="api-entry" id="fp-is_non_assoc_witness">
 <div class="api-entry-head"><span class="kind">fn</span><h3>is_non_assoc_witness</h3></div>
@@ -1886,6 +1935,12 @@ honoring all five SMT-LIB rounding modes (<code>Rne</code>, <code>Rna</code>, <c
 }</pre>
 <p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
 <div class="doc"><p>IEEE-754 floating-point format parameters (exponent and significand bit widths).</p></div>
+<div class="member" id="fp-fpformat-bf16">
+<pre class="sig">pub fn FpFormat::bf16() -&gt; Self</pre>
+<div class="doc"><p>Standard IEEE-754 bfloat16 format (8 exponent bits, 8 significand bits incl. hidden bit).</p></div></div>
+<div class="member" id="fp-fpformat-f128">
+<pre class="sig">pub fn FpFormat::f128() -&gt; Self</pre>
+<div class="doc"><p>Standard IEEE-754 binary128 format (15 exponent bits, 113 significand bits incl. hidden bit).</p></div></div>
 <div class="member" id="fp-fpformat-f16">
 <pre class="sig">pub fn FpFormat::f16() -&gt; Self</pre>
 <div class="doc"><p>Standard IEEE-754 binary16 format.</p></div></div>
@@ -2133,9 +2188,15 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 }</pre>
 <div class="doc"><p>Exact real algebraic root represented by its defining square-free polynomial
 and a strictly isolating rational interval <code>(lo, hi]</code>.</p></div>
+<div class="member" id="nra-algroot-midpoint">
+<pre class="sig">pub fn AlgRoot::midpoint(Self) -&gt; @moonnum.Fraction</pre>
+<div class="doc"><p>Return the exact rational midpoint of an isolating interval.</p></div></div>
 <div class="member" id="nra-algroot-refine">
 <pre class="sig">pub fn AlgRoot::refine(Self, steps? : Int32) -&gt; Self</pre>
 <div class="doc"><p>Refine an isolating interval around a single real root by <code>steps</code> bisection rounds.</p></div></div>
+<div class="member" id="nra-algroot-width">
+<pre class="sig">pub fn AlgRoot::width(Self) -&gt; @moonnum.Fraction</pre>
+<div class="doc"><p>Return the width <code>hi - lo</code> of an isolating interval.</p></div></div>
 </article>
 <article class="api-entry" id="nra-nracmp">
 <div class="api-entry-head"><span class="kind">enum</span><h3>NraCmp</h3></div>
@@ -2154,6 +2215,10 @@ and a strictly isolating rational interval <code>(lo, hi]</code>.</p></div>
 <div class="member" id="nra-nrasolver-check">
 <pre class="sig">pub fn NraSolver::check(Self) -&gt; @moonnum.Fraction?</pre>
 <div class="doc"><p>Search for a rational sample point satisfying all constraints using Sturm cell isolation.</p></div></div>
+<div class="member" id="nra-nrasolver-check_exact">
+<pre class="sig">pub fn NraSolver::check_exact(Self, lo? : @moonnum.Fraction, hi? : @moonnum.Fraction) -&gt; AlgRoot?</pre>
+<div class="doc"><p>Search for an exact algebraic real root <code>AlgRoot</code> satisfying all constraints
+(handles irrational roots such as <code>x^2 - 2 = 0</code> via Sturm isolation).</p></div></div>
 <div class="member" id="nra-nrasolver-isolate_roots">
 <pre class="sig">pub fn NraSolver::isolate_roots(Self, @moonnum.Fraction, @moonnum.Fraction) -&gt; Array[AlgRoot]</pre>
 <div class="doc"><p>Isolate real roots of all constraint polynomials inside <code>(lo, hi]</code> using Sturm bisection.</p></div></div>
@@ -2366,7 +2431,8 @@ Every returned <code>Safe(invariant)</code> is independently verified via <code>
 <article class="api-entry" id="verify-verify_btor2">
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_btor2</h3></div>
 <pre class="sig">pub fn verify_btor2(Btor2System, bound? : Int32) -&gt; VerifyResult</pre>
-<div class="doc"><p>Lower a Boolean-state <code>Btor2System</code> to a <code>TransSystem</code> and verify it via BMC + IC3/PDR.</p></div>
+<div class="doc"><p>Lower a Boolean-state <code>Btor2System</code> (including combinational <code>not</code>/<code>and</code>/<code>or</code>/<code>xor</code>/<code>eq</code>/<code>ite</code>
+gates and <code>constraint</code> invariants) to a <code>TransSystem</code> and verify it via BMC + IC3/PDR.</p></div>
 </article>
 <article class="api-entry" id="verify-verify_inductive_invariant">
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_inductive_invariant</h3></div>

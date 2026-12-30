@@ -9,6 +9,8 @@ import {
 // Values
 pub fn compute_interpolant(Array[ResStep], Array[Array[Int32]], Array[Array[Int32]]) -> InterpFormula?
 
+pub fn compute_pudlak_interpolant(Array[ResStep], Array[Array[Int32]], Array[Array[Int32]]) -> InterpFormula?
+
 pub fn eval_interp(InterpFormula, Map[Int32, Bool]) -> Bool
 
 pub fn eval_term(@ir.TermPool, @ir.Model, Int32) -> @ir.Value raise @ir.SmtError

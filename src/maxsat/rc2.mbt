@@ -121,36 +121,98 @@ pub fn Rc2Solver::solve(self : Rc2Solver) -> MaxSatResult {
     }
     return Optimal(cost=best_cost, model=best_model)
   }
-  // Weighted stratification + core-guided hardening / blocking loop.
-  let blocked : Array[Array[Int32]] = []
-  let max_iters = 512
-  for _iter = 0; _iter < max_iters; _iter = _iter + 1 {
-    let solver = @sat.CdclSolver::new()
-    solver.ensure_vars(self.num_vars)
-    for h in self.hard {
-      let _ = solver.add_clause_dimacs(h)
+  // Stratified relaxation: collect distinct positive weights descending and
+  // minimize the number of falsified soft clauses at each weight stratum.
+  let strata : Array[Int64] = []
+  for s in self.soft {
+    if s.weight > 0L && !strata.contains(s.weight) {
+      strata.push(s.weight)
     }
-    for b in blocked {
-      if !solver.add_clause_dimacs(b) {
-        return Optimal(cost=best_cost, model=best_model)
+  }
+  strata.sort()
+  strata.rev_in_place()
+  let extra_hard : Array[Array[Int32]] = []
+  let locked_rels : Array[Array[Int32]] = []
+  let locked_ks : Array[Int32] = []
+  let mut next_var = self.num_vars
+  for w in strata {
+    let cur_rels : Array[Int32] = []
+    let cur_clauses : Array[Array[Int32]] = []
+    for s in self.soft {
+      if s.weight == w {
+        next_var = next_var + 1
+        let r = next_var
+        cur_rels.push(r)
+        let c = s.lits.copy()
+        c.push(r)
+        cur_clauses.push(c)
       }
     }
-    guard solver.solve() is @sat.Sat(m) else {
-      return Optimal(cost=best_cost, model=best_model)
-    }
-    let cost = eval_cost(self.soft, m)
-    if cost < best_cost {
-      best_cost = cost
-      best_model = m
-      if best_cost == 0L {
-        return Optimal(cost=0L, model=best_model)
+    let mut lo = 0
+    let mut hi = cur_rels.length()
+    while lo < hi {
+      let mid = (lo + hi) / 2
+      let solver = @sat.CdclSolver::new()
+      solver.ensure_vars(next_var)
+      let mut ok = true
+      for h in self.hard {
+        if !solver.add_clause_dimacs(h) {
+          ok = false
+          break
+        }
+      }
+      if ok {
+        for h in extra_hard {
+          if !solver.add_clause_dimacs(h) {
+            ok = false
+            break
+          }
+        }
+      }
+      if ok {
+        for i = 0; i < locked_rels.length(); i = i + 1 {
+          if !encode_at_most_k(solver, locked_rels[i], locked_ks[i]) {
+            ok = false
+            break
+          }
+        }
+      }
+      if ok {
+        for c in cur_clauses {
+          if !solver.add_clause_dimacs(c) {
+            ok = false
+            break
+          }
+        }
+      }
+      if ok && !encode_at_most_k(solver, cur_rels, mid) {
+        ok = false
+      }
+      if !ok {
+        lo = mid + 1
+        continue
+      }
+      match solver.solve() {
+        @sat.Sat(m) => {
+          let trimmed : Array[Bool] = []
+          for v = 0; v <= self.num_vars; v = v + 1 {
+            trimmed.push(if v < m.length() { m[v] } else { false })
+          }
+          let cost = eval_cost(self.soft, trimmed)
+          if cost < best_cost {
+            best_cost = cost
+            best_model = trimmed
+          }
+          hi = mid
+        }
+        _ => lo = mid + 1
       }
     }
-    let block : Array[Int32] = []
-    for v = 1; v <= self.num_vars; v = v + 1 {
-      block.push(if m[v] { -v } else { v })
+    for c in cur_clauses {
+      extra_hard.push(c)
     }
-    blocked.push(block)
+    locked_rels.push(cur_rels)
+    locked_ks.push(lo)
   }
   Optimal(cost=best_cost, model=best_model)
 }

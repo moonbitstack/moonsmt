@@ -124,6 +124,10 @@ test "Craig interpolant satisfies all three obligations and MARCO finds MUS" {
     Some(interp) => assert_true(@proof.verify_interpolant(interp, ca, cb))
     None => fail("expected Craig interpolant")
   }
+  match @proof.compute_pudlak_interpolant(steps, ca, cb) {
+    Some(interp) => assert_true(@proof.verify_interpolant(interp, ca, cb))
+    None => fail("expected Pudlak interpolant")
+  }
   let mus = @proof.extract_mus([[1], [-1], [2]])
   assert_eq(mus.length(), 2)
   let marco = @proof.marco_enumerate([[1], [-1], [2]])

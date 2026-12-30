@@ -15,3 +15,26 @@ test "IcpSolver contracts bounds and reports premise conflict" {
     Contracted => assert_true(false)
   }
 }
+
+///|
+test "IcpSolver HC4 backward contraction narrows Add and Sub" {
+  let box = @icp.ReasonedBox::new()
+  let zero = @moonnum.Fraction::of_int(0N)
+  let ten = @moonnum.Fraction::of_int(10N)
+  let four = @moonnum.Fraction::of_int(4N)
+  let three = @moonnum.Fraction::of_int(3N)
+  assert_true(box.tighten("x", { lo: zero, hi: ten, }, 1))
+  assert_true(box.tighten("y", { lo: three, hi: ten, }, 2))
+  let solver = @icp.IcpSolver::new()
+  solver.add_constraint(3, Add(Var("x"), Var("y")), four)
+  match solver.propagate(box) {
+    Contracted => {
+      guard box.get("x") is Some(ix) else {
+        assert_true(false)
+        return
+      }
+      assert_true(ix.hi <= @moonnum.Fraction::of_int(1N))
+    }
+    Conflict(_) => assert_true(false)
+  }
+}

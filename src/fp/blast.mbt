@@ -26,7 +26,31 @@ pub fn round_exact_to_f64(val : @moonnum.Fraction, rm : RoundingMode) -> Double 
       } else {
         base
       }
-    Rne => base
+    Rne => {
+      let half_step = next_up_f64(base)
+      let low_step = next_down_f64(base)
+      guard (
+          FpVal::of_f64(half_step).to_exact(),
+          FpVal::of_f64(low_step).to_exact(),
+        )
+        is (Some(exact_up), Some(exact_lo)) else {
+        return base
+      }
+      let d_cur = abs_frac(val.sub(exact_base))
+      let d_up = abs_frac(val.sub(exact_up))
+      let d_lo = abs_frac(val.sub(exact_lo))
+      if d_up < d_cur {
+        half_step
+      } else if d_lo < d_cur {
+        low_step
+      } else if d_up == d_cur && (base.reinterpret_as_uint64() & 1UL) == 1UL {
+        half_step
+      } else if d_lo == d_cur && (base.reinterpret_as_uint64() & 1UL) == 1UL {
+        low_step
+      } else {
+        base
+      }
+    }
     Rna => {
       let half_step = next_up_f64(base)
       guard FpVal::of_f64(half_step).to_exact() is Some(exact_up) else {

@@ -21,7 +21,9 @@ pub(all) struct AlgRoot {
   lo : @moonnum.Fraction
   hi : @moonnum.Fraction
 }
+pub fn AlgRoot::midpoint(Self) -> @moonnum.Fraction
 pub fn AlgRoot::refine(Self, steps? : Int32) -> Self
+pub fn AlgRoot::width(Self) -> @moonnum.Fraction
 
 #derive(Eq, @debug.Debug)
 pub(all) enum NraCmp {
@@ -35,6 +37,7 @@ pub(all) enum NraCmp {
 type NraSolver
 pub fn NraSolver::add(Self, UniPoly, NraCmp) -> Unit
 pub fn NraSolver::check(Self) -> @moonnum.Fraction?
+pub fn NraSolver::check_exact(Self, lo? : @moonnum.Fraction, hi? : @moonnum.Fraction) -> AlgRoot?
 pub fn NraSolver::isolate_roots(Self, @moonnum.Fraction, @moonnum.Fraction) -> Array[AlgRoot]
 pub fn NraSolver::new() -> Self
 

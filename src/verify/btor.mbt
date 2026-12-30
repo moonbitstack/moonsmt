@@ -103,16 +103,18 @@ pub fn parse_btor2(input : StringView) -> Btor2System {
 }
 
 ///|
-/// Lower a Boolean-state `Btor2System` to a `TransSystem` and verify it via BMC + IC3/PDR.
+/// Lower a Boolean-state `Btor2System` (including combinational `not`/`and`/`or`/`xor`/`eq`/`ite`
+/// gates and `constraint` invariants) to a `TransSystem` and verify it via BMC + IC3/PDR.
 pub fn verify_btor2(sys : Btor2System, bound~ : Int32 = 8) -> VerifyResult {
   if sys.states.length() == 0 || sys.bads.length() == 0 {
     return Safe(invariant=[])
   }
-  let state_idx : Map[Int32, Int32] = Map([])
+  let node_var : Map[Int32, Int32] = Map([])
   for i = 0; i < sys.states.length(); i = i + 1 {
-    state_idx[sys.states[i]] = i + 1
+    node_var[sys.states[i]] = i + 1
   }
-  let n = sys.states.length()
+  let n_states = sys.states.length()
+  let mut total_vars = n_states
   let const_val : Map[Int32, Bool] = Map([])
   for node in sys.nodes {
     match node.op {
@@ -121,37 +123,126 @@ pub fn verify_btor2(sys : Btor2System, bound~ : Int32 = 8) -> VerifyResult {
       _ => ()
     }
   }
+  let trans : Array[Array[Int32]] = []
+  let aux_defs : Array[Array[Int32]] = []
+  fn lit_of(id : Int32) -> Int32? {
+    let abs_id = if id < 0 { -id } else { id }
+    match node_var.get(abs_id) {
+      Some(v) => Some(if id < 0 { -v } else { v })
+      None =>
+        match const_val.get(abs_id) {
+          Some(b) => {
+            let eff = if id < 0 { !b } else { b }
+            total_vars = total_vars + 1
+            let cv = total_vars
+            aux_defs.push([if eff { cv } else { -cv }])
+            Some(cv)
+          }
+          None => None
+        }
+    }
+  }
+  for node in sys.nodes {
+    match node.op {
+      "not" if node.args.length() >= 1 => {
+        let a_id = if node.args.length() >= 2 {
+          node.args[1]
+        } else {
+          node.args[0]
+        }
+        if lit_of(a_id) is Some(la) {
+          total_vars = total_vars + 1
+          let y = total_vars
+          node_var[node.id] = y
+          aux_defs.push([-y, -la])
+          aux_defs.push([y, la])
+        }
+      }
+      "and" | "or" | "xor" | "eq" if node.args.length() >= 2 => {
+        let off = if node.args.length() >= 3 { 1 } else { 0 }
+        if (lit_of(node.args[off]), lit_of(node.args[off + 1]))
+          is (Some(la), Some(lb)) {
+          total_vars = total_vars + 1
+          let y = total_vars
+          node_var[node.id] = y
+          match node.op {
+            "and" => {
+              aux_defs.push([-y, la])
+              aux_defs.push([-y, lb])
+              aux_defs.push([y, -la, -lb])
+            }
+            "or" => {
+              aux_defs.push([y, -la])
+              aux_defs.push([y, -lb])
+              aux_defs.push([-y, la, lb])
+            }
+            "xor" => {
+              aux_defs.push([-y, -la, -lb])
+              aux_defs.push([-y, la, lb])
+              aux_defs.push([y, -la, lb])
+              aux_defs.push([y, la, -lb])
+            }
+            _ => {
+              aux_defs.push([-y, -la, lb])
+              aux_defs.push([-y, la, -lb])
+              aux_defs.push([y, la, lb])
+              aux_defs.push([y, -la, -lb])
+            }
+          }
+        }
+      }
+      "ite" if node.args.length() >= 3 => {
+        let off = if node.args.length() >= 4 { 1 } else { 0 }
+        if (
+            lit_of(node.args[off]),
+            lit_of(node.args[off + 1]),
+            lit_of(node.args[off + 2]),
+          )
+          is (Some(c), Some(t), Some(e)) {
+          total_vars = total_vars + 1
+          let y = total_vars
+          node_var[node.id] = y
+          aux_defs.push([-c, -y, t])
+          aux_defs.push([-c, y, -t])
+          aux_defs.push([c, -y, e])
+          aux_defs.push([c, y, -e])
+        }
+      }
+      _ => ()
+    }
+  }
   let init : Array[Array[Int32]] = []
+  for c in aux_defs {
+    init.push(c)
+    trans.push(c)
+  }
   for pair in sys.inits {
-    if state_idx.get(pair.0) is Some(v) && const_val.get(pair.1) is Some(b) {
+    if node_var.get(pair.0) is Some(v) && const_val.get(pair.1) is Some(b) {
       init.push([if b { v } else { -v }])
     }
   }
-  let trans : Array[Array[Int32]] = []
+  for cid in sys.constraints {
+    if lit_of(cid) is Some(lc) {
+      init.push([lc])
+      trans.push([lc])
+    }
+  }
   for pair in sys.nexts {
-    if state_idx.get(pair.0) is Some(v) {
-      let nv = v + n
-      if state_idx.get(pair.1) is Some(src) {
+    if node_var.get(pair.0) is Some(v) {
+      let nv = v + total_vars
+      if lit_of(pair.1) is Some(src) {
         trans.push([-src, nv])
         trans.push([src, -nv])
-      } else if const_val.get(pair.1) is Some(b) {
-        trans.push([if b { nv } else { -nv }])
       }
     }
   }
   let bad : Array[Array[Int32]] = []
   for bid in sys.bads {
-    let abs_b = if bid < 0 { -bid } else { bid }
-    if state_idx.get(abs_b) is Some(v) {
-      bad.push([if bid < 0 { -v } else { v }])
-    } else if const_val.get(abs_b) is Some(b) {
-      let eff = if bid < 0 { !b } else { b }
-      if eff {
-        bad.push([])
-      }
+    if lit_of(bid) is Some(lb) {
+      bad.push([lb])
     }
   }
-  let ts : TransSystem = { num_vars: n, init, trans, bad, }
+  let ts : TransSystem = { num_vars: total_vars, init, trans, bad, }
   let res = bmc(ts, bound)
   if res is Unsafe(_) {
     return res

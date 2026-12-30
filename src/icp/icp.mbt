@@ -206,6 +206,20 @@ fn revise_le(
         }
         None => true
       }
+    Add(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) =>
+          revise_le(a, target_hi.sub(ib.lo), box, premise) &&
+          revise_le(b, target_hi.sub(ia.lo), box, premise)
+        _ => true
+      }
+    Sub(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) =>
+          revise_le(a, target_hi.add(ib.hi), box, premise) &&
+          revise_ge(b, ia.lo.sub(target_hi), box, premise)
+        _ => true
+      }
     Mul(Var(n1), Var(n2)) if n1 == n2 => {
       // x^2 <= target_hi
       let zero = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(0))
@@ -214,6 +228,40 @@ fn revise_le(
       }
       true
     }
+    _ => true
+  }
+}
+
+///|
+fn revise_ge(
+  expr : PolyExpr,
+  target_lo : @moonnum.Fraction,
+  box : ReasonedBox,
+  premise : Int32,
+) -> Bool {
+  match expr {
+    Var(name) =>
+      match box.get(name) {
+        Some(cur) => {
+          let next_lo = if target_lo > cur.lo { target_lo } else { cur.lo }
+          box.tighten(name, { lo: next_lo, hi: cur.hi, }, premise)
+        }
+        None => true
+      }
+    Add(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) =>
+          revise_ge(a, target_lo.sub(ib.hi), box, premise) &&
+          revise_ge(b, target_lo.sub(ia.hi), box, premise)
+        _ => true
+      }
+    Sub(a, b) =>
+      match (eval_iv(a, box), eval_iv(b, box)) {
+        (Some(ia), Some(ib)) =>
+          revise_ge(a, target_lo.add(ib.lo), box, premise) &&
+          revise_le(b, ia.hi.sub(target_lo), box, premise)
+        _ => true
+      }
     _ => true
   }
 }

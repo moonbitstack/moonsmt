@@ -21,3 +21,23 @@ test "MaxSatSolver finds optimal unit and weighted solutions" {
     Unsat => assert_true(false)
   }
 }
+
+///|
+test "Rc2Solver solves multi-stratum weighted partial MaxSAT" {
+  let rc = @maxsat.Rc2Solver::new()
+  // Must satisfy at least one of {1, 2}, and at least one of {2, 3}.
+  rc.add_hard([1, 2])
+  rc.add_hard([2, 3])
+  rc.add_soft([-1], weight=10L)
+  rc.add_soft([-2], weight=3L)
+  rc.add_soft([-3], weight=10L)
+  match rc.solve() {
+    Optimal(cost~, model~) => {
+      assert_eq(cost, 3L)
+      assert_true(model[2])
+      assert_false(model[1])
+      assert_false(model[3])
+    }
+    Unsat => assert_true(false)
+  }
+}

@@ -140,3 +140,19 @@ pub fn print_model(model : @ir.Model) -> String {
   sb.write_string(")")
   sb.to_string()
 }
+
+///|
+/// Format a list of asserted terms as a canonical SMT-LIB v2.6 script ending with `(check-sat)`.
+pub fn print_script(
+  pool : @ir.TermPool,
+  assertions : Array[@ir.TermId],
+) -> String {
+  let sb = StringBuilder()
+  for a in assertions {
+    sb.write_string("(assert ")
+    sb.write_string(print_term(pool, a))
+    sb.write_string(")\n")
+  }
+  sb.write_string("(check-sat)\n")
+  sb.to_string()
+}

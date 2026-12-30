@@ -106,7 +106,12 @@ fn LiaSolver::solve_bnb(
   match branch_var {
     None => Some(int_sol)
     Some(bv) => {
-      let fl = branch_val.floor_big()
+      // Try MIR-rounded tightening cut before branching on fractional row.
+      let cut = mir_cut(
+        [(bv, @moonnum.Fraction::of_int(@bigint.BigInt::from_int(1)))],
+        branch_val,
+      )
+      let fl = cut.rhs
       let cl = fl + @bigint.BigInt::from_int(1)
       let left = extra.copy()
       left.push({ terms: [(bv, @bigint.BigInt::from_int(1))], rhs: fl, })

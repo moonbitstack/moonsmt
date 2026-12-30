@@ -31,7 +31,17 @@ pub fn fp_min(FpVal, FpVal) -> FpVal
 
 pub fn fp_mul_f64(Double, Double, rm? : RoundingMode) -> Double
 
+pub fn fp_round_to_integral(Double, rm? : RoundingMode) -> Double
+
+pub fn fp_sqrt_f64(Double, rm? : RoundingMode) -> Double
+
 pub fn fp_sub_f64(Double, Double, rm? : RoundingMode) -> Double
+
+pub fn fp_to_real(FpVal) -> @moonnum.Fraction?
+
+pub fn fp_to_sbv(FpVal, Int32, rm? : RoundingMode) -> Int64?
+
+pub fn fp_to_ubv(FpVal, Int32, rm? : RoundingMode) -> UInt64?
 
 pub fn is_non_assoc_witness(Double, Double, Double) -> Bool
 
@@ -45,6 +55,8 @@ pub(all) struct FpFormat {
   eb : Int32
   sb : Int32
 }
+pub fn FpFormat::bf16() -> Self
+pub fn FpFormat::f128() -> Self
 pub fn FpFormat::f16() -> Self
 pub fn FpFormat::f32() -> Self
 pub fn FpFormat::f64() -> Self
