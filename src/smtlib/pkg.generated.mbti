@@ -8,15 +8,37 @@ import {
 // Values
 pub fn parse_dimacs(StringView) -> (Int32, Array[Array[Int32]]) raise @ir.SmtError
 
+pub fn parse_wcnf(StringView) -> (Array[Array[Int32]], Array[(Int64, Array[Int32])]) raise @ir.SmtError
+
+pub fn print_model(@ir.Model) -> String
+
+pub fn print_sort(@ir.Sort) -> String
+
+pub fn print_term(@ir.TermPool, Int32) -> String
+
+pub fn print_value(@ir.Value) -> String
+
+pub fn solve_smt2(StringView) -> Array[String] raise @ir.SmtError
+
 // Errors
 
 // Types and methods
+type CombinationBus
+pub fn CombinationBus::broadcast_eq(Self, Int32, Int32) -> Unit
+pub fn CombinationBus::broadcast_neq(Self, Int32, Int32) -> Unit
+pub fn CombinationBus::check(Self, max_rounds? : Int32) -> Bool
+pub fn CombinationBus::new() -> Self
+pub fn CombinationBus::pop(Self, levels? : Int32) -> Unit
+pub fn CombinationBus::push(Self) -> Unit
+pub fn CombinationBus::register(Self, &@ir.TheorySolver) -> Unit
+
 pub struct SmtContext {
   pool : @ir.TermPool
   // private fields
 }
 pub fn SmtContext::assert_term(Self, Int32) -> Unit
 pub fn SmtContext::check_sat(Self, budget? : @ir.WorkBudget) -> @ir.SolverResult
+pub fn SmtContext::check_sat_assuming(Self, Array[Int32], budget? : @ir.WorkBudget) -> @ir.SolverResult
 pub fn SmtContext::check_sat_with(Self, @ir.SolverConfig) -> @ir.SolverResult
 pub fn SmtContext::declare_const(Self, String, @ir.Sort) -> Int32
 pub fn SmtContext::eval_script(Self, StringView) -> Array[String] raise @ir.SmtError
@@ -26,6 +48,7 @@ pub fn SmtContext::pop(Self, levels? : Int32) -> Unit
 pub fn SmtContext::proof_text(Self) -> String
 pub fn SmtContext::push(Self) -> Unit
 pub fn SmtContext::reset(Self) -> Unit
+pub fn SmtContext::unsat_assumptions(Self) -> Array[String]
 pub fn SmtContext::unsat_core(Self) -> Array[String]
 
 // Type aliases

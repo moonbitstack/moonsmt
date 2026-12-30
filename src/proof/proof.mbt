@@ -32,6 +32,11 @@ pub fn eval_term(
               VReal(@moonnum.Fraction::of_int(@bigint.BigInt::from_int(0)))
             BitVec(w) => VBitVec(width=w, val=0UL)
             Str => VString("")
+            FloatingPoint(_, _) => VBitVec(width=64, val=0UL)
+            RoundingMode => VUninterpreted("RoundingMode", 0)
+            RegLan => VString("")
+            Array(_, _) => VUninterpreted("Array", 0)
+            Datatype(s) => VUninterpreted(s, 0)
             Uninterpreted(s) => VUninterpreted(s, 0)
           }
       }

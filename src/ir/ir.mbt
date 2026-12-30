@@ -6,7 +6,12 @@ pub(all) enum Sort {
   Int
   Real
   BitVec(Int32)
+  FloatingPoint(Int32, Int32)
+  RoundingMode
   Str
+  RegLan
+  Array(Sort, Sort)
+  Datatype(String)
   Uninterpreted(String)
 }
 
@@ -145,6 +150,7 @@ fn TermPool::intern(
 
 ///|
 /// Return the node interned at `id`.
+#alias("_[_]")
 pub fn TermPool::node(self : TermPool, id : TermId) -> TermNode {
   self.nodes.at({ index: id, })
 }
@@ -243,90 +249,6 @@ pub fn TermPool::distinct(self : TermPool, args : Array[TermId]) -> TermId {
 }
 
 ///|
-/// Deterministic step budget for solver execution.
-pub(all) struct WorkBudget {
-  max_steps : Int32
-  mut used : Int32
-}
-
-///|
-/// Create a fresh step budget with `max_steps` units.
-pub fn WorkBudget::new(max_steps~ : Int32 = 100_000) -> WorkBudget {
-  { max_steps, used: 0, }
-}
-
-///|
-/// Charge `steps` units and return whether the budget stays within its limit.
-pub fn WorkBudget::consume(self : WorkBudget, steps~ : Int32 = 1) -> Bool {
-  self.used = self.used + steps
-  self.used <= self.max_steps
-}
-
-///|
-/// Deterministic solver configuration merged via `@moonknob`.
-#derive(Eq, @debug.Debug)
-pub(all) struct SolverConfig {
-  max_steps : Int32
-  seed : UInt64
-  random_branch_prob : Double
-  phase_saving : Bool
-}
-
-///|
-/// Default configuration: 100000 steps, seed 0, no random branching, phase saving enabled.
-pub fn SolverConfig::default() -> SolverConfig {
-  {
-    max_steps: 100_000,
-    seed: 0UL,
-    random_branch_prob: 0.0,
-    phase_saving: true,
-  }
-}
-
-///|
-/// Optional overrides for `SolverConfig`, merged with `@moonknob` conflict rules.
-pub(all) struct SolverConfigPatch {
-  max_steps : Int32?
-  seed : UInt64?
-  random_branch_prob : Double?
-  phase_saving : Bool?
-}
-
-///|
-/// Create a patch that overrides no field.
-pub fn SolverConfigPatch::empty() -> SolverConfigPatch {
-  { max_steps: None, seed: None, random_branch_prob: None, phase_saving: None, }
-}
-
-///|
-/// Combine this configuration with a patch using `@moonknob` conflict rules.
-pub fn SolverConfig::merge(
-  self : SolverConfig,
-  patch : SolverConfigPatch,
-  wins~ : @moonknob.Wins = Extra,
-  on_clash~ : @moonknob.OnClash[SolverConfig] = Ignore,
-) -> SolverConfig {
-  let m = @moonknob.Merge::new(wins)
-  let merged : SolverConfig = {
-    max_steps: m.pick("max_steps", self.max_steps, patch.max_steps),
-    seed: m.pick("seed", self.seed, patch.seed),
-    random_branch_prob: m.pick(
-      "random_branch_prob",
-      self.random_branch_prob,
-      patch.random_branch_prob,
-    ),
-    phase_saving: m.pick("phase_saving", self.phase_saving, patch.phase_saving),
-  }
-  m.settle(on_clash, self, merged, "SolverConfig")
-}
-
-///|
-/// Create a fresh `WorkBudget` sized to `max_steps`.
-pub fn SolverConfig::budget(self : SolverConfig) -> WorkBudget {
-  WorkBudget::new(max_steps=self.max_steps)
-}
-
-///|
 /// Satisfying assignment mapping variable names to concrete values.
 pub(all) struct Model {
   values : Map[String, Value]
@@ -354,21 +276,6 @@ pub(all) enum SolverResult {
 }
 
 ///|
-/// Error raised while parsing, sorting, or validating SMT formulas.
-#non_exhaustive
-#derive(@debug.Debug)
-pub(all) suberror SmtError {
-  InvalidSort(msg~ : String)
-  ParseError(msg~ : String)
-  ValidationFailed(msg~ : String)
-}
-
-///|
-pub impl Show for SmtError with fn output(self, logger) {
-  logger.write_string(@debug.to_string(self))
-}
-
-///|
 /// IPASIR-UP style external theory propagator hook for CDCL SAT and CP-SAT integration.
 pub(open) trait TheoryPropagator {
   /// Short identifier of the propagator.
@@ -381,4 +288,23 @@ pub(open) trait TheoryPropagator {
   fn on_assign(Self, Int32) -> Array[Array[Int32]]
   /// Return a final conflict clause when the assignment is inconsistent, or `None`.
   fn check_final(Self) -> Array[Array[Int32]]?
+}
+
+///|
+/// Nelson-Oppen / DTC interface-equality theory solver hook for multi-theory combination.
+pub(open) trait TheorySolver {
+  /// Short identifier of the theory solver.
+  fn name(Self) -> String
+  /// Save theory state for a new incremental scope.
+  fn push(Self) -> Unit
+  /// Restore theory state `count` scopes back.
+  fn pop(Self, Int32) -> Unit
+  /// Assert equality between two shared interface term IDs.
+  fn assert_eq(Self, TermId, TermId) -> Unit
+  /// Assert disequality between two shared interface term IDs.
+  fn assert_neq(Self, TermId, TermId) -> Unit
+  /// Check theory consistency; return `false` on conflict.
+  fn check(Self) -> Bool
+  /// Return newly deduced equalities among shared interface terms.
+  fn deduced_equalities(Self) -> Array[(TermId, TermId)]
 }

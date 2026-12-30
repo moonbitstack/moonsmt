@@ -16,6 +16,13 @@ pub fn sturm_sequence(UniPoly) -> Array[UniPoly]
 // Errors
 
 // Types and methods
+pub(all) struct AlgRoot {
+  poly : UniPoly
+  lo : @moonnum.Fraction
+  hi : @moonnum.Fraction
+}
+pub fn AlgRoot::refine(Self, steps? : Int32) -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) enum NraCmp {
   Lt
@@ -28,6 +35,7 @@ pub(all) enum NraCmp {
 type NraSolver
 pub fn NraSolver::add(Self, UniPoly, NraCmp) -> Unit
 pub fn NraSolver::check(Self) -> @moonnum.Fraction?
+pub fn NraSolver::isolate_roots(Self, @moonnum.Fraction, @moonnum.Fraction) -> Array[AlgRoot]
 pub fn NraSolver::new() -> Self
 
 pub(all) struct UniConstraint {

@@ -9,11 +9,33 @@ import {
 // Values
 pub fn fp_add_f64(Double, Double, rm? : RoundingMode) -> Double
 
+pub fn fp_div_f64(Double, Double, rm? : RoundingMode) -> Double
+
 pub fn fp_eq(FpVal, FpVal) -> Bool
+
+pub fn fp_fma_f64(Double, Double, Double, rm? : RoundingMode) -> Double
+
+pub fn fp_is_inf(FpVal) -> Bool
+
+pub fn fp_is_nan(FpVal) -> Bool
+
+pub fn fp_is_subnormal(FpVal) -> Bool
+
+pub fn fp_is_zero(FpVal) -> Bool
 
 pub fn fp_lt(FpVal, FpVal) -> Bool?
 
+pub fn fp_max(FpVal, FpVal) -> FpVal
+
+pub fn fp_min(FpVal, FpVal) -> FpVal
+
+pub fn fp_mul_f64(Double, Double, rm? : RoundingMode) -> Double
+
+pub fn fp_sub_f64(Double, Double, rm? : RoundingMode) -> Double
+
 pub fn is_non_assoc_witness(Double, Double, Double) -> Bool
+
+pub fn round_exact_to_f64(@moonnum.Fraction, RoundingMode) -> Double
 
 // Errors
 

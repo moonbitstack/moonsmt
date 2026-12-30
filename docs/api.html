@@ -68,15 +68,23 @@
       <p class="stamp-label" data-zh="API 索引">API index</p>
       <details open><summary>moonsmt</summary><ul>
 <li><a href="#moonsmt-parse_dimacs">parse_dimacs</a></li>
+<li><a href="#moonsmt-parse_wcnf">parse_wcnf</a></li>
+<li><a href="#moonsmt-print_model">print_model</a></li>
+<li><a href="#moonsmt-print_sort">print_sort</a></li>
+<li><a href="#moonsmt-print_term">print_term</a></li>
+<li><a href="#moonsmt-print_value">print_value</a></li>
 <li><a href="#moonsmt-solve_smt2">solve_smt2</a></li>
 <li><a href="#moonsmt-termid">TermId</a></li>
 </ul></details>
 <details open><summary>ir</summary><ul>
 <li><a href="#ir-smterror">SmtError</a></li>
+<li><a href="#ir-errorkind">ErrorKind</a></li>
 <li><a href="#ir-model">Model</a></li>
 <li><a href="#ir-op">Op</a></li>
 <li><a href="#ir-solverconfig">SolverConfig</a></li>
 <li><a href="#ir-solverconfigpatch">SolverConfigPatch</a></li>
+<li><a href="#ir-solverlimits">SolverLimits</a></li>
+<li><a href="#ir-solverlimitspatch">SolverLimitsPatch</a></li>
 <li><a href="#ir-solverresult">SolverResult</a></li>
 <li><a href="#ir-sort">Sort</a></li>
 <li><a href="#ir-termnode">TermNode</a></li>
@@ -85,20 +93,31 @@
 <li><a href="#ir-workbudget">WorkBudget</a></li>
 <li><a href="#ir-termid">TermId</a></li>
 <li><a href="#ir-theorypropagator">TheoryPropagator</a></li>
+<li><a href="#ir-theorysolver">TheorySolver</a></li>
 </ul></details>
 <details open><summary>smtlib</summary><ul>
 <li><a href="#smtlib-parse_dimacs">parse_dimacs</a></li>
+<li><a href="#smtlib-parse_wcnf">parse_wcnf</a></li>
+<li><a href="#smtlib-print_model">print_model</a></li>
+<li><a href="#smtlib-print_sort">print_sort</a></li>
+<li><a href="#smtlib-print_term">print_term</a></li>
+<li><a href="#smtlib-print_value">print_value</a></li>
+<li><a href="#smtlib-solve_smt2">solve_smt2</a></li>
+<li><a href="#smtlib-combinationbus">CombinationBus</a></li>
 <li><a href="#smtlib-smtcontext">SmtContext</a></li>
 </ul></details>
 <details open><summary>sat</summary><ul>
+<li><a href="#sat-compute_lbd">compute_lbd</a></li>
 <li><a href="#sat-lit_from_dimacs">lit_from_dimacs</a></li>
 <li><a href="#sat-lit_neg">lit_neg</a></li>
 <li><a href="#sat-lit_sign">lit_sign</a></li>
 <li><a href="#sat-lit_to_dimacs">lit_to_dimacs</a></li>
 <li><a href="#sat-lit_var">lit_var</a></li>
+<li><a href="#sat-luby">luby</a></li>
 <li><a href="#sat-neg_lit">neg_lit</a></li>
 <li><a href="#sat-pos_lit">pos_lit</a></li>
 <li><a href="#sat-cdclsolver">CdclSolver</a></li>
+<li><a href="#sat-lratentry">LratEntry</a></li>
 <li><a href="#sat-satresult">SatResult</a></li>
 <li><a href="#sat-lit">Lit</a></li>
 </ul></details>
@@ -114,12 +133,14 @@
 <details open><summary>lra</summary><ul>
 <li><a href="#lra-verify_farkas">verify_farkas</a></li>
 <li><a href="#lra-linearconstraint">LinearConstraint</a></li>
+<li><a href="#lra-lraresult">LraResult</a></li>
 <li><a href="#lra-lrasolver">LraSolver</a></li>
 </ul></details>
 <details open><summary>lia</summary><ul>
 <li><a href="#lia-diophantine_feasible">diophantine_feasible</a></li>
 <li><a href="#lia-gomory_cut">gomory_cut</a></li>
 <li><a href="#lia-hnf">hnf</a></li>
+<li><a href="#lia-mir_cut">mir_cut</a></li>
 <li><a href="#lia-tighten_gcd">tighten_gcd</a></li>
 <li><a href="#lia-intconstraint">IntConstraint</a></li>
 <li><a href="#lia-liapropagator">LiaPropagator</a></li>
@@ -128,7 +149,9 @@
 <details open><summary>bv</summary><ul>
 <li><a href="#bv-estimate_clauses">estimate_clauses</a></li>
 <li><a href="#bv-simplify_bv">simplify_bv</a></li>
+<li><a href="#bv-bvdomainpropagator">BvDomainPropagator</a></li>
 <li><a href="#bv-bvencoder">BvEncoder</a></li>
+<li><a href="#bv-knownbits">KnownBits</a></li>
 <li><a href="#bv-spaceestimate">SpaceEstimate</a></li>
 </ul></details>
 <details open><summary>str</summary><ul>
@@ -142,24 +165,39 @@
 <li><a href="#str-re_nullable">re_nullable</a></li>
 <li><a href="#str-solve_word_eq">solve_word_eq</a></li>
 <li><a href="#str-str_from_code">str_from_code</a></li>
+<li><a href="#str-str_from_int">str_from_int</a></li>
+<li><a href="#str-str_indexof">str_indexof</a></li>
+<li><a href="#str-str_replace">str_replace</a></li>
+<li><a href="#str-str_replace_all">str_replace_all</a></li>
+<li><a href="#str-str_substr">str_substr</a></li>
 <li><a href="#str-str_to_code">str_to_code</a></li>
+<li><a href="#str-str_to_int">str_to_int</a></li>
 <li><a href="#str-unicode_case_fold">unicode_case_fold</a></li>
 <li><a href="#str-unicode_category">unicode_category</a></li>
 <li><a href="#str-reglan">RegLan</a></li>
 <li><a href="#str-strsolver">StrSolver</a></li>
 </ul></details>
 <details open><summary>proof</summary><ul>
+<li><a href="#proof-compute_interpolant">compute_interpolant</a></li>
+<li><a href="#proof-eval_interp">eval_interp</a></li>
 <li><a href="#proof-eval_term">eval_term</a></li>
+<li><a href="#proof-extract_mus">extract_mus</a></li>
+<li><a href="#proof-interp_vars">interp_vars</a></li>
+<li><a href="#proof-marco_enumerate">marco_enumerate</a></li>
 <li><a href="#proof-validate_model">validate_model</a></li>
 <li><a href="#proof-verify_alethe">verify_alethe</a></li>
 <li><a href="#proof-verify_drat_empty_clause">verify_drat_empty_clause</a></li>
+<li><a href="#proof-verify_interpolant">verify_interpolant</a></li>
 <li><a href="#proof-verify_lrat">verify_lrat</a></li>
 <li><a href="#proof-verify_sos_cert">verify_sos_cert</a></li>
 <li><a href="#proof-aletherule">AletheRule</a></li>
 <li><a href="#proof-alethestep">AletheStep</a></li>
+<li><a href="#proof-interpformula">InterpFormula</a></li>
 <li><a href="#proof-lratstep">LratStep</a></li>
+<li><a href="#proof-marcoresult">MarcoResult</a></li>
 <li><a href="#proof-polyterms">PolyTerms</a></li>
 <li><a href="#proof-positivstellensatzcert">PositivstellensatzCert</a></li>
+<li><a href="#proof-resstep">ResStep</a></li>
 </ul></details>
 <details open><summary>pre</summary><ul>
 <li><a href="#pre-preprocess">preprocess</a></li>
@@ -168,8 +206,11 @@
 <li><a href="#pre-undostep">UndoStep</a></li>
 </ul></details>
 <details open><summary>maxsat</summary><ul>
+<li><a href="#maxsat-encode_at_most_k">encode_at_most_k</a></li>
+<li><a href="#maxsat-fumaliksolver">FuMalikSolver</a></li>
 <li><a href="#maxsat-maxsatresult">MaxSatResult</a></li>
 <li><a href="#maxsat-maxsatsolver">MaxSatSolver</a></li>
+<li><a href="#maxsat-rc2solver">Rc2Solver</a></li>
 <li><a href="#maxsat-softclause">SoftClause</a></li>
 </ul></details>
 <details open><summary>asp</summary><ul>
@@ -181,9 +222,20 @@
 </ul></details>
 <details open><summary>fp</summary><ul>
 <li><a href="#fp-fp_add_f64">fp_add_f64</a></li>
+<li><a href="#fp-fp_div_f64">fp_div_f64</a></li>
 <li><a href="#fp-fp_eq">fp_eq</a></li>
+<li><a href="#fp-fp_fma_f64">fp_fma_f64</a></li>
+<li><a href="#fp-fp_is_inf">fp_is_inf</a></li>
+<li><a href="#fp-fp_is_nan">fp_is_nan</a></li>
+<li><a href="#fp-fp_is_subnormal">fp_is_subnormal</a></li>
+<li><a href="#fp-fp_is_zero">fp_is_zero</a></li>
 <li><a href="#fp-fp_lt">fp_lt</a></li>
+<li><a href="#fp-fp_max">fp_max</a></li>
+<li><a href="#fp-fp_min">fp_min</a></li>
+<li><a href="#fp-fp_mul_f64">fp_mul_f64</a></li>
+<li><a href="#fp-fp_sub_f64">fp_sub_f64</a></li>
 <li><a href="#fp-is_non_assoc_witness">is_non_assoc_witness</a></li>
+<li><a href="#fp-round_exact_to_f64">round_exact_to_f64</a></li>
 <li><a href="#fp-fpformat">FpFormat</a></li>
 <li><a href="#fp-fpsolver">FpSolver</a></li>
 <li><a href="#fp-fpval">FpVal</a></li>
@@ -212,6 +264,7 @@
 <li><a href="#nra-count_real_roots">count_real_roots</a></li>
 <li><a href="#nra-poly_rem">poly_rem</a></li>
 <li><a href="#nra-sturm_sequence">sturm_sequence</a></li>
+<li><a href="#nra-algroot">AlgRoot</a></li>
 <li><a href="#nra-nracmp">NraCmp</a></li>
 <li><a href="#nra-nrasolver">NraSolver</a></li>
 <li><a href="#nra-uniconstraint">UniConstraint</a></li>
@@ -242,7 +295,11 @@
 <li><a href="#verify-bmc">bmc</a></li>
 <li><a href="#verify-ic3_pdr">ic3_pdr</a></li>
 <li><a href="#verify-k_induction">k_induction</a></li>
+<li><a href="#verify-parse_btor2">parse_btor2</a></li>
+<li><a href="#verify-verify_btor2">verify_btor2</a></li>
 <li><a href="#verify-verify_inductive_invariant">verify_inductive_invariant</a></li>
+<li><a href="#verify-btor2node">Btor2Node</a></li>
+<li><a href="#verify-btor2system">Btor2System</a></li>
 <li><a href="#verify-transsystem">TransSystem</a></li>
 <li><a href="#verify-verifyresult">VerifyResult</a></li>
 </ul></details>
@@ -253,9 +310,21 @@
 <li><a href="#sl-symbolicheap">SymbolicHeap</a></li>
 </ul></details>
 <details open><summary>laws</summary><ul>
+<li><a href="#laws-backtrack_level_safe">backtrack_level_safe</a></li>
 <li><a href="#laws-budget_remaining">budget_remaining</a></li>
+<li><a href="#laws-converter_stack_step">converter_stack_step</a></li>
+<li><a href="#laws-dimacs_neg_roundtrip">dimacs_neg_roundtrip</a></li>
+<li><a href="#laws-dimacs_pos_roundtrip">dimacs_pos_roundtrip</a></li>
+<li><a href="#laws-farkas_rhs_contradiction">farkas_rhs_contradiction</a></li>
+<li><a href="#laws-flip_lit">flip_lit</a></li>
+<li><a href="#laws-lbd_bounded">lbd_bounded</a></li>
+<li><a href="#laws-lit_neg_involutive">lit_neg_involutive</a></li>
+<li><a href="#laws-lit_sign_flipped">lit_sign_flipped</a></li>
+<li><a href="#laws-lit_var_preserved">lit_var_preserved</a></li>
+<li><a href="#laws-maxsat_cost_monotone">maxsat_cost_monotone</a></li>
 <li><a href="#laws-push_pop_depth">push_pop_depth</a></li>
 <li><a href="#laws-status_code">status_code</a></li>
+<li><a href="#laws-watch_indices_distinct">watch_indices_distinct</a></li>
 </ul></details>
       <div class="toc-foot">
         <a href="guide.html" data-zh="阅读指南">Read the guide</a>
@@ -278,13 +347,6 @@
       <section class="pkg-section" id="pkg-moonsmt">
 <div class="pkg-head"><h2>moonsmt</h2><span class="route">moonbitstack/moonsmt</span></div>
 <p class="pkg-intro lang-en">Root entry: run SMT-LIB scripts, parse DIMACS and reach the re-exported IR types.</p><p class="pkg-intro lang-zh" lang="zh-CN">根入口：执行 SMT-LIB 脚本、解析 DIMACS，并访问重导出的 IR 类型。</p>
-<div class="api-group"><div class="api-group-title">Functions</div>
-<article class="api-entry" id="moonsmt-solve_smt2">
-<div class="api-entry-head"><span class="kind">fn</span><h3>solve_smt2</h3></div>
-<pre class="sig">pub fn solve_smt2(StringView) -&gt; Array[String] raise @ir.SmtError</pre>
-<div class="doc"><p>Execute an SMT-LIB v2.6 script and return command results (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div>
-</article>
-</div>
 <div class="api-group"><div class="api-group-title">Types</div>
 <article class="api-entry" id="moonsmt-termid">
 <div class="api-entry-head"><span class="kind">type</span><h3>TermId</h3></div>
@@ -298,6 +360,56 @@
 <pre class="sig">pub fn parse_dimacs(StringView) -&gt; (Int32, Array[Array[Int32]]) raise @ir.SmtError</pre>
 <p class="reexport">Re-exported from <a href="#smtlib-parse_dimacs">@smtlib</a>.</p>
 <div class="doc"><p>Parse a DIMACS CNF problem (<code>p cnf &lt;nvars&gt; &lt;nclauses&gt;</code>) using <code>@moonpsec</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-parse_wcnf">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_wcnf</h3></div>
+<pre class="sig">pub fn parse_wcnf(StringView) -&gt; (Array[Array[Int32]], Array[(Int64, Array[Int32])]) raise @ir.SmtError</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-parse_wcnf">@smtlib</a>.</p>
+<div class="doc"><p>Parse a weighted partial MaxSAT WCNF file (<code>h</code>/<code>&lt;weight&gt; lits... 0</code> or <code>p wcnf ...</code>).
+Returns <code>(hard_clauses, soft_clauses)</code> where each soft clause is <code>(weight, lits)</code>.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-print_model">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_model</h3></div>
+<pre class="sig">pub fn print_model(@ir.Model) -&gt; String</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-print_model">@smtlib</a>.</p>
+<div class="doc"><p>Format a <code>@ir.Model</code> as an SMT-LIB v2.6 <code>get-model</code> response string.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-print_sort">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_sort</h3></div>
+<pre class="sig">pub fn print_sort(@ir.Sort) -&gt; String</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-print_sort">@smtlib</a>.</p>
+<div class="doc"><p>Format an <code>@ir.Sort</code> in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-print_term">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_term</h3></div>
+<pre class="sig">pub fn print_term(@ir.TermPool, Int32) -&gt; String</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-print_term">@smtlib</a>.</p>
+<div class="doc"><p>Format a pooled term DAG node in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-print_value">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_value</h3></div>
+<pre class="sig">pub fn print_value(@ir.Value) -&gt; String</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-print_value">@smtlib</a>.</p>
+<div class="doc"><p>Format a concrete <code>@ir.Value</code> in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solve_smt2">
+<div class="api-entry-head"><span class="kind">fn</span><h3>solve_smt2</h3></div>
+<pre class="sig">pub fn solve_smt2(StringView) -&gt; Array[String] raise @ir.SmtError</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-solve_smt2">@smtlib</a>.</p>
+<div class="doc"><p>Execute an SMT-LIB v2.6 script and return command outputs (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div>
+</article>
+<article class="api-entry" id="moonsmt-combinationbus">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>CombinationBus</h3></div>
+<pre class="sig">pub using @smtlib {type CombinationBus}</pre>
+<p class="reexport">Re-exported from <a href="#smtlib-combinationbus">@smtlib</a>.</p>
+<div class="doc"><p>Nelson-Oppen / Delayed Theory Combination (DTC) bus coordinating interface
+equality propagation across registered <code>@ir.TheorySolver</code> instances.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-errorkind">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>ErrorKind</h3></div>
+<pre class="sig">pub using @ir {type ErrorKind}</pre>
+<p class="reexport">Re-exported from <a href="#ir-errorkind">@ir</a>.</p>
+<div class="doc"><p>Tri-state error classification aligned with resilience boundaries.</p></div>
 </article>
 <article class="api-entry" id="moonsmt-model">
 <div class="api-entry-head"><span class="kind">re-export</span><h3>Model</h3></div>
@@ -335,6 +447,18 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <pre class="sig">pub using @ir {type SolverConfigPatch}</pre>
 <p class="reexport">Re-exported from <a href="#ir-solverconfigpatch">@ir</a>.</p>
 <div class="doc"><p>Optional overrides for <code>SolverConfig</code>, merged with <code>@moonknob</code> conflict rules.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solverlimits">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SolverLimits</h3></div>
+<pre class="sig">pub using @ir {type SolverLimits}</pre>
+<p class="reexport">Re-exported from <a href="#ir-solverlimits">@ir</a>.</p>
+<div class="doc"><p>Resource quotas governing CDCL, cutting-plane, and bit-blasting effort.</p></div>
+</article>
+<article class="api-entry" id="moonsmt-solverlimitspatch">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>SolverLimitsPatch</h3></div>
+<pre class="sig">pub using @ir {type SolverLimitsPatch}</pre>
+<p class="reexport">Re-exported from <a href="#ir-solverlimitspatch">@ir</a>.</p>
+<div class="doc"><p>Optional overrides for <code>SolverLimits</code>, merged via <code>@moonknob</code>.</p></div>
 </article>
 <article class="api-entry" id="moonsmt-solverresult">
 <div class="api-entry-head"><span class="kind">re-export</span><h3>SolverResult</h3></div>
@@ -378,6 +502,12 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <p class="reexport">Re-exported from <a href="#ir-theorypropagator">@ir</a>.</p>
 <div class="doc"><p>IPASIR-UP style external theory propagator hook for CDCL SAT and CP-SAT integration.</p></div>
 </article>
+<article class="api-entry" id="moonsmt-theorysolver">
+<div class="api-entry-head"><span class="kind">re-export</span><h3>TheorySolver</h3></div>
+<pre class="sig">pub using @ir {trait TheorySolver}</pre>
+<p class="reexport">Re-exported from <a href="#ir-theorysolver">@ir</a>.</p>
+<div class="doc"><p>Nelson-Oppen / DTC interface-equality theory solver hook for multi-theory combination.</p></div>
+</article>
 </div>
 </section>
 <section class="pkg-section" id="pkg-ir">
@@ -387,9 +517,19 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <article class="api-entry" id="ir-smterror">
 <div class="api-entry-head"><span class="kind">suberror</span><h3>SmtError</h3></div>
 <pre class="sig">pub(all) suberror SmtError {</pre>
-<ul class="variants"><li><code>InvalidSort(msg~ : String)</code></li><li><code>ParseError(msg~ : String)</code></li><li><code>ValidationFailed(msg~ : String)</code></li></ul>
+<ul class="variants"><li><code>InvalidSort(msg~ : String)</code></li><li><code>ParseError(msg~ : String)</code></li><li><code>BudgetExceeded(msg~ : String)</code></li><li><code>ValidationFailed(msg~ : String)</code></li></ul>
 <p class="traits">The type derives <code>Debug</code>; implements <code>Show</code>.</p>
 <div class="doc"><p>Error raised while parsing, sorting, or validating SMT formulas.</p></div>
+<div class="member" id="ir-smterror-kind">
+<pre class="sig">pub fn SmtError::kind(Self) -&gt; ErrorKind</pre>
+<div class="doc"><p>Classify an <code>SmtError</code> into <code>Refused</code>, <code>Exceeded</code>, or <code>Broken</code>.</p></div></div>
+</article>
+<article class="api-entry" id="ir-errorkind">
+<div class="api-entry-head"><span class="kind">enum</span><h3>ErrorKind</h3></div>
+<pre class="sig">pub(all) enum ErrorKind {</pre>
+<ul class="variants"><li><code>Refused</code></li><li><code>Exceeded</code></li><li><code>Broken</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Tri-state error classification aligned with resilience boundaries.</p></div>
 </article>
 <article class="api-entry" id="ir-model">
 <div class="api-entry-head"><span class="kind">struct</span><h3>Model</h3></div>
@@ -444,6 +584,38 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <pre class="sig">pub fn SolverConfigPatch::empty() -&gt; Self</pre>
 <div class="doc"><p>Create a patch that overrides no field.</p></div></div>
 </article>
+<article class="api-entry" id="ir-solverlimits">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SolverLimits</h3></div>
+<pre class="sig">pub(all) struct SolverLimits {
+  max_steps : Int32
+  max_conflicts : Int32
+  max_learnt : Int32
+  max_cuts : Int32
+  max_blast_clauses : Int32
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Resource quotas governing CDCL, cutting-plane, and bit-blasting effort.</p></div>
+<div class="member" id="ir-solverlimits-default">
+<pre class="sig">pub fn SolverLimits::default() -&gt; Self</pre>
+<div class="doc"><p>Default deterministic resource quotas.</p></div></div>
+<div class="member" id="ir-solverlimits-merge">
+<pre class="sig">pub fn SolverLimits::merge(Self, SolverLimitsPatch, wins? : @moonknob.Wins, on_clash? : @moonknob.OnClash[Self]) -&gt; Self</pre>
+<div class="doc"><p>Merge a <code>SolverLimitsPatch</code> into these limits using <code>@moonknob</code> rules.</p></div></div>
+</article>
+<article class="api-entry" id="ir-solverlimitspatch">
+<div class="api-entry-head"><span class="kind">struct</span><h3>SolverLimitsPatch</h3></div>
+<pre class="sig">pub(all) struct SolverLimitsPatch {
+  max_steps : Int32?
+  max_conflicts : Int32?
+  max_learnt : Int32?
+  max_cuts : Int32?
+  max_blast_clauses : Int32?
+}</pre>
+<div class="doc"><p>Optional overrides for <code>SolverLimits</code>, merged via <code>@moonknob</code>.</p></div>
+<div class="member" id="ir-solverlimitspatch-empty">
+<pre class="sig">pub fn SolverLimitsPatch::empty() -&gt; Self</pre>
+<div class="doc"><p>Create a limits patch overriding no field.</p></div></div>
+</article>
 <article class="api-entry" id="ir-solverresult">
 <div class="api-entry-head"><span class="kind">enum</span><h3>SolverResult</h3></div>
 <pre class="sig">pub(all) enum SolverResult {</pre>
@@ -453,7 +625,7 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <article class="api-entry" id="ir-sort">
 <div class="api-entry-head"><span class="kind">enum</span><h3>Sort</h3></div>
 <pre class="sig">pub(all) enum Sort {</pre>
-<ul class="variants"><li><code>Bool</code></li><li><code>Int</code></li><li><code>Real</code></li><li><code>BitVec(Int32)</code></li><li><code>Str</code></li><li><code>Uninterpreted(String)</code></li></ul>
+<ul class="variants"><li><code>Bool</code></li><li><code>Int</code></li><li><code>Real</code></li><li><code>BitVec(Int32)</code></li><li><code>FloatingPoint(Int32, Int32)</code></li><li><code>RoundingMode</code></li><li><code>Str</code></li><li><code>RegLan</code></li><li><code>Array(Sort, Sort)</code></li><li><code>Datatype(String)</code></li><li><code>Uninterpreted(String)</code></li></ul>
 <p class="traits">The type derives <code>Compare</code>, <code>Eq</code>, <code>Hash</code>, <code>Debug</code>; implements <code>Show</code>.</p>
 <div class="doc"><p>Sort of a first-order term.</p></div>
 </article>
@@ -528,6 +700,9 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="member" id="ir-workbudget-new">
 <pre class="sig">pub fn WorkBudget::new(max_steps? : Int32) -&gt; Self</pre>
 <div class="doc"><p>Create a fresh step budget with <code>max_steps</code> units.</p></div></div>
+<div class="member" id="ir-workbudget-remaining">
+<pre class="sig">pub fn WorkBudget::remaining(Self) -&gt; Int32</pre>
+<div class="doc"><p>Return the number of unspent steps remaining (clamped to zero).</p></div></div>
 </article>
 <article class="api-entry" id="ir-termid">
 <div class="api-entry-head"><span class="kind">type</span><h3>TermId</h3></div>
@@ -554,6 +729,32 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <pre class="sig">fn check_final(Self) -&gt; Array[Array[Int32]]?</pre>
 <div class="doc"><p>Return a final conflict clause when the assignment is inconsistent, or <code>None</code>.</p></div></div>
 </article>
+<article class="api-entry" id="ir-theorysolver">
+<div class="api-entry-head"><span class="kind">trait</span><h3>TheorySolver</h3></div>
+<pre class="sig">pub(open) trait TheorySolver {</pre>
+<div class="doc"><p>Nelson-Oppen / DTC interface-equality theory solver hook for multi-theory combination.</p></div>
+<div class="member" id="ir-theorysolver-name">
+<pre class="sig">fn name(Self) -&gt; String</pre>
+<div class="doc"><p>Short identifier of the theory solver.</p></div></div>
+<div class="member" id="ir-theorysolver-push">
+<pre class="sig">fn push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Save theory state for a new incremental scope.</p></div></div>
+<div class="member" id="ir-theorysolver-pop">
+<pre class="sig">fn pop(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Restore theory state <code>count</code> scopes back.</p></div></div>
+<div class="member" id="ir-theorysolver-assert_eq">
+<pre class="sig">fn assert_eq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Assert equality between two shared interface term IDs.</p></div></div>
+<div class="member" id="ir-theorysolver-assert_neq">
+<pre class="sig">fn assert_neq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Assert disequality between two shared interface term IDs.</p></div></div>
+<div class="member" id="ir-theorysolver-check">
+<pre class="sig">fn check(Self) -&gt; Bool</pre>
+<div class="doc"><p>Check theory consistency; return <code>false</code> on conflict.</p></div></div>
+<div class="member" id="ir-theorysolver-deduced_equalities">
+<pre class="sig">fn deduced_equalities(Self) -&gt; Array[(Int32, Int32)]</pre>
+<div class="doc"><p>Return newly deduced equalities among shared interface terms.</p></div></div>
+</article>
 </div>
 </section>
 <section class="pkg-section" id="pkg-smtlib">
@@ -565,8 +766,67 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <pre class="sig">pub fn parse_dimacs(StringView) -&gt; (Int32, Array[Array[Int32]]) raise @ir.SmtError</pre>
 <div class="doc"><p>Parse a DIMACS CNF problem (<code>p cnf &lt;nvars&gt; &lt;nclauses&gt;</code>) using <code>@moonpsec</code>.</p></div>
 </article>
+<article class="api-entry" id="smtlib-parse_wcnf">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_wcnf</h3></div>
+<pre class="sig">pub fn parse_wcnf(StringView) -&gt; (Array[Array[Int32]], Array[(Int64, Array[Int32])]) raise @ir.SmtError</pre>
+<div class="doc"><p>Parse a weighted partial MaxSAT WCNF file (<code>h</code>/<code>&lt;weight&gt; lits... 0</code> or <code>p wcnf ...</code>).
+Returns <code>(hard_clauses, soft_clauses)</code> where each soft clause is <code>(weight, lits)</code>.</p></div>
+</article>
+<article class="api-entry" id="smtlib-print_model">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_model</h3></div>
+<pre class="sig">pub fn print_model(@ir.Model) -&gt; String</pre>
+<div class="doc"><p>Format a <code>@ir.Model</code> as an SMT-LIB v2.6 <code>get-model</code> response string.</p></div>
+</article>
+<article class="api-entry" id="smtlib-print_sort">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_sort</h3></div>
+<pre class="sig">pub fn print_sort(@ir.Sort) -&gt; String</pre>
+<div class="doc"><p>Format an <code>@ir.Sort</code> in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="smtlib-print_term">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_term</h3></div>
+<pre class="sig">pub fn print_term(@ir.TermPool, Int32) -&gt; String</pre>
+<div class="doc"><p>Format a pooled term DAG node in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="smtlib-print_value">
+<div class="api-entry-head"><span class="kind">fn</span><h3>print_value</h3></div>
+<pre class="sig">pub fn print_value(@ir.Value) -&gt; String</pre>
+<div class="doc"><p>Format a concrete <code>@ir.Value</code> in canonical SMT-LIB v2.6 syntax.</p></div>
+</article>
+<article class="api-entry" id="smtlib-solve_smt2">
+<div class="api-entry-head"><span class="kind">fn</span><h3>solve_smt2</h3></div>
+<pre class="sig">pub fn solve_smt2(StringView) -&gt; Array[String] raise @ir.SmtError</pre>
+<div class="doc"><p>Execute an SMT-LIB v2.6 script and return command outputs (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div>
+</article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="smtlib-combinationbus">
+<div class="api-entry-head"><span class="kind">type</span><h3>CombinationBus</h3></div>
+<pre class="sig">type CombinationBus</pre>
+<div class="doc"><p>Nelson-Oppen / Delayed Theory Combination (DTC) bus coordinating interface
+equality propagation across registered <code>@ir.TheorySolver</code> instances.</p></div>
+<div class="member" id="smtlib-combinationbus-broadcast_eq">
+<pre class="sig">pub fn CombinationBus::broadcast_eq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Broadcast a shared interface equality to all registered theory solvers.</p></div></div>
+<div class="member" id="smtlib-combinationbus-broadcast_neq">
+<pre class="sig">pub fn CombinationBus::broadcast_neq(Self, Int32, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Broadcast a shared interface disequality to all registered theory solvers.</p></div></div>
+<div class="member" id="smtlib-combinationbus-check">
+<pre class="sig">pub fn CombinationBus::check(Self, max_rounds? : Int32) -&gt; Bool</pre>
+<div class="doc"><p>Run Nelson-Oppen fixpoint propagation across all registered theories.
+Returns <code>false</code> if any theory detects a conflict.</p></div></div>
+<div class="member" id="smtlib-combinationbus-new">
+<pre class="sig">pub fn CombinationBus::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty multi-theory combination bus.</p></div></div>
+<div class="member" id="smtlib-combinationbus-pop">
+<pre class="sig">pub fn CombinationBus::pop(Self, levels? : Int32) -&gt; Unit</pre>
+<div class="doc"><p>Restore <code>levels</code> scopes across all registered theory solvers.</p></div></div>
+<div class="member" id="smtlib-combinationbus-push">
+<pre class="sig">pub fn CombinationBus::push(Self) -&gt; Unit</pre>
+<div class="doc"><p>Save scope state across all registered theory solvers.</p></div></div>
+<div class="member" id="smtlib-combinationbus-register">
+<pre class="sig">pub fn CombinationBus::register(Self, &amp;@ir.TheorySolver) -&gt; Unit</pre>
+<div class="doc"><p>Register a theory solver on the shared-equality bus.</p></div></div>
+</article>
 <article class="api-entry" id="smtlib-smtcontext">
 <div class="api-entry-head"><span class="kind">struct</span><h3>SmtContext</h3></div>
 <pre class="sig">pub struct SmtContext {
@@ -580,6 +840,9 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="member" id="smtlib-smtcontext-check_sat">
 <pre class="sig">pub fn SmtContext::check_sat(Self, budget? : @ir.WorkBudget) -&gt; @ir.SolverResult</pre>
 <div class="doc"><p>Check satisfiability of all currently asserted formulas using DPLL(T) + mandatory <code>ModelValidator</code>.</p></div></div>
+<div class="member" id="smtlib-smtcontext-check_sat_assuming">
+<pre class="sig">pub fn SmtContext::check_sat_assuming(Self, Array[Int32], budget? : @ir.WorkBudget) -&gt; @ir.SolverResult</pre>
+<div class="doc"><p>Check satisfiability under temporary assumption terms without mutating the assertion stack.</p></div></div>
 <div class="member" id="smtlib-smtcontext-check_sat_with">
 <pre class="sig">pub fn SmtContext::check_sat_with(Self, @ir.SolverConfig) -&gt; @ir.SolverResult</pre>
 <div class="doc"><p>Check satisfiability using a <code>@moonknob</code>-merged <code>SolverConfig</code>.</p></div></div>
@@ -588,7 +851,7 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="doc"><p>Declare a constant of the given sort and return its pooled term.</p></div></div>
 <div class="member" id="smtlib-smtcontext-eval_script">
 <pre class="sig">pub fn SmtContext::eval_script(Self, StringView) -&gt; Array[String] raise @ir.SmtError</pre>
-<div class="doc"><p>Execute an SMT-LIB v2.6 script and return the list of command outputs (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div></div>
+<div class="doc"><p>Execute an SMT-LIB v2.6 script and return command outputs (<code>sat</code>/<code>unsat</code>/<code>unknown</code>).</p></div></div>
 <div class="member" id="smtlib-smtcontext-logic">
 <pre class="sig">pub fn SmtContext::logic(Self) -&gt; String</pre>
 <div class="doc"><p>Return the active SMT-LIB logic name.</p></div></div>
@@ -607,6 +870,9 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="member" id="smtlib-smtcontext-reset">
 <pre class="sig">pub fn SmtContext::reset(Self) -&gt; Unit</pre>
 <div class="doc"><p>Clear declarations, assertions, scopes, and the cached model.</p></div></div>
+<div class="member" id="smtlib-smtcontext-unsat_assumptions">
+<pre class="sig">pub fn SmtContext::unsat_assumptions(Self) -&gt; Array[String]</pre>
+<div class="doc"><p>Return the assumptions involved in the most recent unsatisfiable <code>check-sat-assuming</code>.</p></div></div>
 <div class="member" id="smtlib-smtcontext-unsat_core">
 <pre class="sig">pub fn SmtContext::unsat_core(Self) -&gt; Array[String]</pre>
 <div class="doc"><p>Return the names of assertions participating in the most recent unsatisfiable core.</p></div></div>
@@ -617,6 +883,11 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="pkg-head"><h2>sat</h2><span class="route">moonbitstack/moonsmt/sat</span></div>
 <p class="pkg-intro lang-en">Deterministic CDCL SAT with assumptions, scopes, DRAT tracing and IPASIR-UP theory propagation.</p><p class="pkg-intro lang-zh" lang="zh-CN">确定性 CDCL SAT：假设、作用域、DRAT 痕迹与 IPASIR-UP 理论传播。</p>
 <div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="sat-compute_lbd">
+<div class="api-entry-head"><span class="kind">fn</span><h3>compute_lbd</h3></div>
+<pre class="sig">pub fn compute_lbd(Array[Int32], Array[Int32]) -&gt; Int32</pre>
+<div class="doc"><p>Compute the Literal Block Distance (LBD / glue) of <code>lits</code> given decision levels.</p></div>
+</article>
 <article class="api-entry" id="sat-lit_from_dimacs">
 <div class="api-entry-head"><span class="kind">fn</span><h3>lit_from_dimacs</h3></div>
 <pre class="sig">pub fn lit_from_dimacs(Int32) -&gt; Int32</pre>
@@ -642,6 +913,11 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <pre class="sig">pub fn lit_var(Int32) -&gt; Int32</pre>
 <div class="doc"><p>Return the variable index encoded by <code>l</code>.</p></div>
 </article>
+<article class="api-entry" id="sat-luby">
+<div class="api-entry-head"><span class="kind">fn</span><h3>luby</h3></div>
+<pre class="sig">pub fn luby(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Compute the <code>i</code>-th term (1-indexed) of the Luby restart sequence (1, 1, 2, 1, 1, 2, 4, ...).</p></div>
+</article>
 <article class="api-entry" id="sat-neg_lit">
 <div class="api-entry-head"><span class="kind">fn</span><h3>neg_lit</h3></div>
 <pre class="sig">pub fn neg_lit(Int32) -&gt; Int32</pre>
@@ -658,34 +934,56 @@ named assertions (<code>get-unsat-core</code>), proof trace (<code>get-proof</co
 <div class="api-entry-head"><span class="kind">type</span><h3>CdclSolver</h3></div>
 <pre class="sig">type CdclSolver</pre>
 <div class="doc"><p>Modern CDCL SAT solver with two-watched literals, 1-UIP conflict learning,
-incremental assumptions/push-pop, DRAT trace emission, and IPASIR-UP propagator hook.</p></div>
+LBD clause management, Luby restarts, vivification, incremental push/pop,
+DRAT/LRAT trace emission, and IPASIR-UP propagator hook.</p></div>
 <div class="member" id="sat-cdclsolver-add_clause_dimacs">
 <pre class="sig">pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -&gt; Bool</pre>
 <div class="doc"><p>Add a DIMACS clause (<code>[+1, -2]</code> means <code>x1 \/ ~x2</code>). Returns false if trivially unsat at level 0.</p></div></div>
 <div class="member" id="sat-cdclsolver-drat_clauses">
 <pre class="sig">pub fn CdclSolver::drat_clauses(Self) -&gt; Array[Array[Int32]]</pre>
 <div class="doc"><p>Return the recorded DRAT trace, one clause per step.</p></div></div>
+<div class="member" id="sat-cdclsolver-emit_lrat">
+<pre class="sig">pub fn CdclSolver::emit_lrat(Self) -&gt; String</pre>
+<div class="doc"><p>Format the recorded LRAT trace as standard LRAT text lines.</p></div></div>
 <div class="member" id="sat-cdclsolver-ensure_vars">
 <pre class="sig">pub fn CdclSolver::ensure_vars(Self, Int32) -&gt; Unit</pre>
 <div class="doc"><p>Grow the solver until variables <code>1..=n</code> exist.</p></div></div>
 <div class="member" id="sat-cdclsolver-from_config">
 <pre class="sig">pub fn CdclSolver::from_config(@ir.SolverConfig, record_drat? : Bool) -&gt; Self</pre>
-<div class="doc"><p>Create a solver from a <code>SolverConfig</code>, optionally recording DRAT clauses.</p></div></div>
+<div class="doc"><p>Create a solver from a <code>SolverConfig</code>, optionally recording DRAT/LRAT clauses.</p></div></div>
+<div class="member" id="sat-cdclsolver-lrat_entries">
+<pre class="sig">pub fn CdclSolver::lrat_entries(Self) -&gt; Array[LratEntry]</pre>
+<div class="doc"><p>Return the recorded LRAT proof steps produced during conflict learning.</p></div></div>
 <div class="member" id="sat-cdclsolver-new">
 <pre class="sig">pub fn CdclSolver::new(record_drat? : Bool, seed? : UInt64, random_branch_prob? : Double, phase_saving? : Bool) -&gt; Self</pre>
-<div class="doc"><p>Create a solver; optional flags select DRAT recording, deterministic seed, random branching probability, and phase saving.</p></div></div>
+<div class="doc"><p>Create a solver; optional flags select DRAT/LRAT recording, deterministic seed,
+random branching probability, and phase saving.</p></div></div>
 <div class="member" id="sat-cdclsolver-new_var">
 <pre class="sig">pub fn CdclSolver::new_var(Self) -&gt; Int32</pre>
 <div class="doc"><p>Allocate a fresh variable and return its DIMACS index.</p></div></div>
 <div class="member" id="sat-cdclsolver-pop">
 <pre class="sig">pub fn CdclSolver::pop(Self) -&gt; Unit</pre>
-<div class="doc"><p>Leave the most recent incremental scope and drop its clauses and variables.</p></div></div>
+<div class="doc"><p>Leave the most recent incremental scope and drop its clauses.</p></div></div>
 <div class="member" id="sat-cdclsolver-push">
 <pre class="sig">pub fn CdclSolver::push(Self) -&gt; Unit</pre>
 <div class="doc"><p>Enter an incremental scope.</p></div></div>
 <div class="member" id="sat-cdclsolver-solve">
 <pre class="sig">pub fn CdclSolver::solve(Self, assumptions? : Array[Int32], budget? : @ir.WorkBudget, propagator? : &amp;@ir.TheoryPropagator) -&gt; SatResult</pre>
 <div class="doc"><p>Solve with optional assumptions, deterministic step budget, and optional IPASIR-UP propagator.</p></div></div>
+<div class="member" id="sat-cdclsolver-vivify">
+<pre class="sig">pub fn CdclSolver::vivify(Self) -&gt; Int32</pre>
+<div class="doc"><p>Perform inprocessing clause vivification at decision level 0, removing
+redundant literals falsified by unit propagation of their complements.</p></div></div>
+</article>
+<article class="api-entry" id="sat-lratentry">
+<div class="api-entry-head"><span class="kind">struct</span><h3>LratEntry</h3></div>
+<pre class="sig">pub(all) struct LratEntry {
+  id : Int32
+  clause : Array[Int32]
+  hints : Array[Int32]
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Recorded LRAT proof addition step produced by the CDCL solver.</p></div>
 </article>
 <article class="api-entry" id="sat-satresult">
 <div class="api-entry-head"><span class="kind">enum</span><h3>SatResult</h3></div>
@@ -726,6 +1024,9 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="member" id="euf-eufsolver-ematch_instances">
 <pre class="sig">pub fn EufSolver::ematch_instances(Self, Trigger) -&gt; Array[Map[String, Int32]]</pre>
 <div class="doc"><p>Instantiate ground variable bindings matching <code>trigger</code> against registered UF terms.</p></div></div>
+<div class="member" id="euf-eufsolver-ematch_multi">
+<pre class="sig">pub fn EufSolver::ematch_multi(Self, Array[Trigger]) -&gt; Array[Map[String, Int32]]</pre>
+<div class="doc"><p>Instantiate multi-trigger conjunctive patterns against registered UF applications.</p></div></div>
 <div class="member" id="euf-eufsolver-explain_eq">
 <pre class="sig">pub fn EufSolver::explain_eq(Self, Int32, Int32) -&gt; Array[(Int32, Int32)]</pre>
 <div class="doc"><p>Return the shortest equality explanation path between <code>a</code> and <code>b</code> in the proof forest.</p></div></div>
@@ -824,10 +1125,16 @@ and basic E-matching trigger instantiation.</p></div>
 }</pre>
 <div class="doc"><p>Linear constraint <code>sum(coeffs[i] * x[vars[i]]) &lt;= rhs</code> (or <code>&lt;</code> when <code>strict = true</code>).</p></div>
 </article>
+<article class="api-entry" id="lra-lraresult">
+<div class="api-entry-head"><span class="kind">enum</span><h3>LraResult</h3></div>
+<pre class="sig">pub(all) enum LraResult {</pre>
+<ul class="variants"><li><code>Sat(Map[String, @moonnum.Fraction])</code></li><li><code>Unsat(multipliers~ : Array[@moonnum.Fraction])</code></li></ul>
+<div class="doc"><p>Result of checking linear feasibility with optional automatic Farkas witness.</p></div>
+</article>
 <article class="api-entry" id="lra-lrasolver">
 <div class="api-entry-head"><span class="kind">type</span><h3>LraSolver</h3></div>
 <pre class="sig">type LraSolver</pre>
-<div class="doc"><p>Exact Simplex solver over <code>@moonnum.DeltaRational</code> for <code>QF_LRA</code>.</p></div>
+<div class="doc"><p>Exact Dutertre &amp; de Moura Dual Simplex solver over <code>@moonnum.DeltaRational</code> for <code>QF_LRA</code>.</p></div>
 <div class="member" id="lra-lrasolver-add_eq">
 <pre class="sig">pub fn LraSolver::add_eq(Self, Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -&gt; Unit</pre>
 <div class="doc"><p>Add equality <code>sum(a_i * x_i) == rhs</code>.</p></div></div>
@@ -836,7 +1143,13 @@ and basic E-matching trigger instantiation.</p></div>
 <div class="doc"><p>Add <code>sum(a_i * x_i) &lt;= rhs</code> (or <code>&lt; rhs</code> when <code>strict = true</code>).</p></div></div>
 <div class="member" id="lra-lrasolver-check">
 <pre class="sig">pub fn LraSolver::check(Self, max_iters? : Int32) -&gt; Map[String, @moonnum.Fraction]?</pre>
-<div class="doc"><p>Check linear feasibility and return concrete rational assignment on <code>Sat</code>.</p></div></div>
+<div class="doc"><p>Check linear feasibility using Dual Simplex with Bland's rule and return concrete rationals on <code>Sat</code>.</p></div></div>
+<div class="member" id="lra-lrasolver-check_with_farkas">
+<pre class="sig">pub fn LraSolver::check_with_farkas(Self, max_iters? : Int32) -&gt; LraResult</pre>
+<div class="doc"><p>Check linear feasibility and automatically return a Farkas certificate on <code>Unsat</code>.</p></div></div>
+<div class="member" id="lra-lrasolver-farkas_certificate">
+<pre class="sig">pub fn LraSolver::farkas_certificate(Self) -&gt; Array[@moonnum.Fraction]</pre>
+<div class="doc"><p>Return the Farkas multiplier vector from the most recent unsatisfiable check.</p></div></div>
 <div class="member" id="lra-lrasolver-new">
 <pre class="sig">pub fn LraSolver::new() -&gt; Self</pre>
 <div class="doc"><p>Create an empty rational linear-arithmetic solver.</p></div></div>
@@ -862,6 +1175,12 @@ Returns <code>false</code> when <code>gcd(a_1, ..., a_n)</code> does not divide 
 <div class="api-entry-head"><span class="kind">fn</span><h3>hnf</h3></div>
 <pre class="sig">pub fn hnf(Array[Array[@bigint.BigInt]]) -&gt; Array[Array[@bigint.BigInt]]</pre>
 <div class="doc"><p>Compute a column-reduced Hermite Normal Form (HNF) copy of an integer matrix.</p></div>
+</article>
+<article class="api-entry" id="lia-mir_cut">
+<div class="api-entry-head"><span class="kind">fn</span><h3>mir_cut</h3></div>
+<pre class="sig">pub fn mir_cut(Array[(String, @moonnum.Fraction)], @moonnum.Fraction) -&gt; IntConstraint</pre>
+<div class="doc"><p>Generate a Mixed-Integer Rounding (MIR) cut from a rational inequality row
+<code>sum(a_i * x_i) &lt;= rhs</code> with integer variables <code>x_i</code>.</p></div>
 </article>
 <article class="api-entry" id="lia-tighten_gcd">
 <div class="api-entry-head"><span class="kind">fn</span><h3>tighten_gcd</h3></div>
@@ -892,8 +1211,8 @@ Returns <code>false</code> when <code>gcd(a_1, ..., a_n)</code> does not divide 
 <article class="api-entry" id="lia-liasolver">
 <div class="api-entry-head"><span class="kind">type</span><h3>LiaSolver</h3></div>
 <pre class="sig">type LiaSolver</pre>
-<div class="doc"><p>Branch-and-bound solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>, with GCD/HNF
-Diophantine feasibility screening and Gomory fractional cut generation.</p></div>
+<div class="doc"><p>Branch-and-cut solver over <code>@lra.LraSolver</code> for <code>QF_LIA</code>, with GCD/HNF
+Diophantine feasibility screening, Gomory fractional cuts, and MIR cuts.</p></div>
 <div class="member" id="lia-liasolver-add_eq">
 <pre class="sig">pub fn LiaSolver::add_eq(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
 <div class="doc"><p>Add equality <code>sum(a_i * x_i) == rhs</code>.</p></div></div>
@@ -904,8 +1223,8 @@ Diophantine feasibility screening and Gomory fractional cut generation.</p></div
 <pre class="sig">pub fn LiaSolver::add_lt(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) -&gt; Unit</pre>
 <div class="doc"><p>Add <code>sum(a_i * x_i) &lt; rhs</code> by tightening the integer right-hand side.</p></div></div>
 <div class="member" id="lia-liasolver-check">
-<pre class="sig">pub fn LiaSolver::check(Self) -&gt; Map[String, @bigint.BigInt]?</pre>
-<div class="doc"><p>Search for an integer solution, returning assignments or <code>None</code> when infeasible or bounds are exceeded.</p></div></div>
+<pre class="sig">pub fn LiaSolver::check(Self, max_nodes? : Int32) -&gt; Map[String, @bigint.BigInt]?</pre>
+<div class="doc"><p>Search for an integer solution using Diophantine screening and branch-and-cut.</p></div></div>
 <div class="member" id="lia-liasolver-new">
 <pre class="sig">pub fn LiaSolver::new() -&gt; Self</pre>
 <div class="doc"><p>Create an empty integer linear-arithmetic solver.</p></div></div>
@@ -928,12 +1247,25 @@ Diophantine feasibility screening and Gomory fractional cut generation.</p></div
 </article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="bv-bvdomainpropagator">
+<div class="api-entry-head"><span class="kind">type</span><h3>BvDomainPropagator</h3></div>
+<pre class="sig">type BvDomainPropagator</pre>
+<div class="doc"><p>Word-level known-bits domain propagator implementing <code>@ir.TheoryPropagator</code>
+to prune contradictory bit-vector literal assignments before bit-blasting.</p></div>
+<div class="member" id="bv-bvdomainpropagator-bind_known">
+<pre class="sig">pub fn BvDomainPropagator::bind_known(Self, Int32, String, KnownBits) -&gt; Unit</pre>
+<div class="doc"><p>Bind DIMACS literal <code>lit</code> to a known-bits constraint on variable <code>name</code>.</p></div></div>
+<div class="member" id="bv-bvdomainpropagator-new">
+<pre class="sig">pub fn BvDomainPropagator::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty word-level bit-vector domain propagator.</p></div></div>
+</article>
 <article class="api-entry" id="bv-bvencoder">
 <div class="api-entry-head"><span class="kind">struct</span><h3>BvEncoder</h3></div>
 <pre class="sig">pub struct BvEncoder {
   sat : @sat.CdclSolver
 }</pre>
-<div class="doc"><p>Bit-blasting encoder lowering <code>QF_BV</code> expressions into a <code>@sat.CdclSolver</code>.</p></div>
+<div class="doc"><p>Bit-blasting encoder lowering <code>QF_BV</code> expressions into a <code>@sat.CdclSolver</code>
+with AIG-style structural hash caching of Boolean gates.</p></div>
 <div class="member" id="bv-bvencoder-decode_bv">
 <pre class="sig">pub fn BvEncoder::decode_bv(Self, Int32, Array[Bool]) -&gt; (Int32, UInt64)?</pre>
 <div class="doc"><p>Decode bitvector variable value from a SAT model.</p></div></div>
@@ -946,6 +1278,47 @@ Diophantine feasibility screening and Gomory fractional cut generation.</p></div
 <div class="member" id="bv-bvencoder-new">
 <pre class="sig">pub fn BvEncoder::new(@sat.CdclSolver) -&gt; Self</pre>
 <div class="doc"><p>Create an encoder bound to a CDCL solver, initializing its constant literals.</p></div></div>
+</article>
+<article class="api-entry" id="bv-knownbits">
+<div class="api-entry-head"><span class="kind">struct</span><h3>KnownBits</h3></div>
+<pre class="sig">pub(all) struct KnownBits {
+  width : Int32
+  zeros : UInt64
+  ones : UInt64
+}</pre>
+<p class="traits">The type derives <code>Eq</code>.</p>
+<div class="doc"><p>Three-valued known-bits abstract domain for a bit-vector of width <code>width</code>.
+Bit <code>i</code> is known-0 when <code>zeros</code> has bit <code>i</code> set, known-1 when <code>ones</code> has bit <code>i</code> set.</p></div>
+<div class="member" id="bv-knownbits-bit_and">
+<pre class="sig">pub fn KnownBits::bit_and(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Abstract bitwise AND on known-bits domains.</p></div></div>
+<div class="member" id="bv-knownbits-bit_not">
+<pre class="sig">pub fn KnownBits::bit_not(Self) -&gt; Self</pre>
+<div class="doc"><p>Abstract bitwise NOT on a known-bits domain.</p></div></div>
+<div class="member" id="bv-knownbits-bit_or">
+<pre class="sig">pub fn KnownBits::bit_or(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Abstract bitwise OR on known-bits domains.</p></div></div>
+<div class="member" id="bv-knownbits-bit_xor">
+<pre class="sig">pub fn KnownBits::bit_xor(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Abstract bitwise XOR on known-bits domains.</p></div></div>
+<div class="member" id="bv-knownbits-constant">
+<pre class="sig">pub fn KnownBits::constant(Int32, UInt64) -&gt; Self</pre>
+<div class="doc"><p>Exact constant known-bits domain.</p></div></div>
+<div class="member" id="bv-knownbits-is_conflict">
+<pre class="sig">pub fn KnownBits::is_conflict(Self) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when known-0 and known-1 masks conflict on any bit.</p></div></div>
+<div class="member" id="bv-knownbits-meet">
+<pre class="sig">pub fn KnownBits::meet(Self, Self) -&gt; Self</pre>
+<div class="doc"><p>Intersect (meet) two known-bits domains.</p></div></div>
+<div class="member" id="bv-knownbits-top">
+<pre class="sig">pub fn KnownBits::top(Int32) -&gt; Self</pre>
+<div class="doc"><p>Unconstrained known-bits domain of the given bit width.</p></div></div>
+<div class="member" id="bv-knownbits-umax">
+<pre class="sig">pub fn KnownBits::umax(Self) -&gt; UInt64</pre>
+<div class="doc"><p>Return the maximum unsigned value consistent with these known bits.</p></div></div>
+<div class="member" id="bv-knownbits-umin">
+<pre class="sig">pub fn KnownBits::umin(Self) -&gt; UInt64</pre>
+<div class="doc"><p>Return the minimum unsigned value consistent with these known bits.</p></div></div>
 </article>
 <article class="api-entry" id="bv-spaceestimate">
 <div class="api-entry-head"><span class="kind">struct</span><h3>SpaceEstimate</h3></div>
@@ -1012,10 +1385,40 @@ using bounded Nielsen prefix-splitting branch search.</p></div>
 <pre class="sig">pub fn str_from_code(Int32) -&gt; String</pre>
 <div class="doc"><p>Exact SMT-LIB v2.6 <code>str.from_code</code>: single-char string for valid scalar in <code>0..=0x2FFFF</code> (non-surrogate), else <code>""</code>.</p></div>
 </article>
+<article class="api-entry" id="str-str_from_int">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_from_int</h3></div>
+<pre class="sig">pub fn str_from_int(Int64) -&gt; String</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.from_int</code> (returns <code>""</code> for negative integers).</p></div>
+</article>
+<article class="api-entry" id="str-str_indexof">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_indexof</h3></div>
+<pre class="sig">pub fn str_indexof(String, String, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.indexof</code> starting at <code>offset</code>, returning <code>-1</code> if not found.</p></div>
+</article>
+<article class="api-entry" id="str-str_replace">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_replace</h3></div>
+<pre class="sig">pub fn str_replace(String, String, String) -&gt; String</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.replace(s, src, dst)</code> replacing the first occurrence.</p></div>
+</article>
+<article class="api-entry" id="str-str_replace_all">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_replace_all</h3></div>
+<pre class="sig">pub fn str_replace_all(String, String, String) -&gt; String</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.replace_all(s, src, dst)</code>.</p></div>
+</article>
+<article class="api-entry" id="str-str_substr">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_substr</h3></div>
+<pre class="sig">pub fn str_substr(String, Int32, Int32) -&gt; String</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.substr(s, start, len)</code>.</p></div>
+</article>
 <article class="api-entry" id="str-str_to_code">
 <div class="api-entry-head"><span class="kind">fn</span><h3>str_to_code</h3></div>
 <pre class="sig">pub fn str_to_code(String) -&gt; Int32</pre>
 <div class="doc"><p>Exact SMT-LIB v2.6 <code>str.to_code</code>: code point of single-char string, or <code>-1</code>.</p></div>
+</article>
+<article class="api-entry" id="str-str_to_int">
+<div class="api-entry-head"><span class="kind">fn</span><h3>str_to_int</h3></div>
+<pre class="sig">pub fn str_to_int(String) -&gt; Int64</pre>
+<div class="doc"><p>Exact SMT-LIB v2.6 <code>str.to_int</code> (returns <code>-1</code> for non-decimal strings).</p></div>
 </article>
 <article class="api-entry" id="str-unicode_case_fold">
 <div class="api-entry-head"><span class="kind">fn</span><h3>unicode_case_fold</h3></div>
@@ -1092,11 +1495,38 @@ using bounded Nielsen prefix-splitting branch search.</p></div>
 <div class="pkg-head"><h2>proof</h2><span class="route">moonbitstack/moonsmt/proof</span></div>
 <p class="pkg-intro lang-en">Independent term evaluation, model validation and DRAT/LRAT/Alethe/SOS proof checking.</p><p class="pkg-intro lang-zh" lang="zh-CN">独立项求值、模型核验与 DRAT/LRAT/Alethe/SOS 证书检查。</p>
 <div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="proof-compute_interpolant">
+<div class="api-entry-head"><span class="kind">fn</span><h3>compute_interpolant</h3></div>
+<pre class="sig">pub fn compute_interpolant(Array[ResStep], Array[Array[Int32]], Array[Array[Int32]]) -&gt; InterpFormula?</pre>
+<div class="doc"><p>Compute a McMillan Craig interpolant <code>I</code> from a resolution refutation of <code>A /\ B</code>.
+Guarantees <code>vars(I) subseteq vars(A) cap vars(B)</code>, <code>A =&gt; I</code>, and <code>I /\ B =&gt; false</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-eval_interp">
+<div class="api-entry-head"><span class="kind">fn</span><h3>eval_interp</h3></div>
+<pre class="sig">pub fn eval_interp(InterpFormula, Map[Int32, Bool]) -&gt; Bool</pre>
+<div class="doc"><p>Evaluate an <code>InterpFormula</code> under a variable assignment map.</p></div>
+</article>
 <article class="api-entry" id="proof-eval_term">
 <div class="api-entry-head"><span class="kind">fn</span><h3>eval_term</h3></div>
 <pre class="sig">pub fn eval_term(@ir.TermPool, @ir.Model, Int32) -&gt; @ir.Value raise @ir.SmtError</pre>
 <div class="doc"><p>Evaluate an unsimplified term node against a candidate <code>Model</code>.
 Used by <code>ModelValidator</code> as the zero-false-answer gate before returning <code>Sat</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-extract_mus">
+<div class="api-entry-head"><span class="kind">fn</span><h3>extract_mus</h3></div>
+<pre class="sig">pub fn extract_mus(Array[Array[Int32]]) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Deletion-based minimal unsatisfiable subset (MUS) extractor.
+Returns 0-based indices into <code>clauses</code>, or <code>[]</code> if <code>clauses</code> is satisfiable.</p></div>
+</article>
+<article class="api-entry" id="proof-interp_vars">
+<div class="api-entry-head"><span class="kind">fn</span><h3>interp_vars</h3></div>
+<pre class="sig">pub fn interp_vars(InterpFormula) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Collect variable indices occurring in an <code>InterpFormula</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-marco_enumerate">
+<div class="api-entry-head"><span class="kind">fn</span><h3>marco_enumerate</h3></div>
+<pre class="sig">pub fn marco_enumerate(Array[Array[Int32]], max_results? : Int32) -&gt; MarcoResult</pre>
+<div class="doc"><p>Enumerate MUSes and MCSes of <code>clauses</code> using the MARCO seed-map algorithm.</p></div>
 </article>
 <article class="api-entry" id="proof-validate_model">
 <div class="api-entry-head"><span class="kind">fn</span><h3>validate_model</h3></div>
@@ -1112,6 +1542,12 @@ Used by <code>ModelValidator</code> as the zero-false-answer gate before returni
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_drat_empty_clause</h3></div>
 <pre class="sig">pub fn verify_drat_empty_clause(Array[Array[Int32]]) -&gt; Bool</pre>
 <div class="doc"><p>Verify that a DRAT proof trace ends with an empty conflict clause <code>[]</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-verify_interpolant">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_interpolant</h3></div>
+<pre class="sig">pub fn verify_interpolant(InterpFormula, Array[Array[Int32]], Array[Array[Int32]]) -&gt; Bool</pre>
+<div class="doc"><p>Independently verify all three Craig interpolation obligations via truth-table check
+for small shared/local variable counts: <code>vars(I) subseteq shared</code>, <code>A =&gt; I</code>, <code>I /\ B =&gt; false</code>.</p></div>
 </article>
 <article class="api-entry" id="proof-verify_lrat">
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_lrat</h3></div>
@@ -1139,11 +1575,27 @@ Used by <code>ModelValidator</code> as the zero-false-answer gate before returni
 }</pre>
 <div class="doc"><p>One numbered step of an Alethe proof.</p></div>
 </article>
+<article class="api-entry" id="proof-interpformula">
+<div class="api-entry-head"><span class="kind">enum</span><h3>InterpFormula</h3></div>
+<pre class="sig">pub(all) enum InterpFormula {</pre>
+<ul class="variants"><li><code>ITrue</code></li><li><code>IFalse</code></li><li><code>IVar(Int32)</code></li><li><code>INot(InterpFormula)</code></li><li><code>IAnd(InterpFormula, InterpFormula)</code></li><li><code>IOr(InterpFormula, InterpFormula)</code></li></ul>
+<p class="traits">The type derives <code>Eq</code>.</p>
+<div class="doc"><p>A propositional formula AST returned by Craig interpolation.</p></div>
+</article>
 <article class="api-entry" id="proof-lratstep">
 <div class="api-entry-head"><span class="kind">enum</span><h3>LratStep</h3></div>
 <pre class="sig">pub(all) enum LratStep {</pre>
 <ul class="variants"><li><code>Add(id~ : Int32, clause~ : Array[Int32], hints~ : Array[Int32])</code></li><li><code>Delete(ids~ : Array[Int32])</code></li></ul>
 <div class="doc"><p>A single step in an LRAT unsatisfiability proof.</p></div>
+</article>
+<article class="api-entry" id="proof-marcoresult">
+<div class="api-entry-head"><span class="kind">struct</span><h3>MarcoResult</h3></div>
+<pre class="sig">pub(all) struct MarcoResult {
+  mus_list : Array[Array[Int32]]
+  mcs_list : Array[Array[Int32]]
+}</pre>
+<div class="doc"><p>Result of MARCO enumeration containing minimal unsatisfiable subsets (MUS)
+and minimal correction subsets (MCS).</p></div>
 </article>
 <article class="api-entry" id="proof-polyterms">
 <div class="api-entry-head"><span class="kind">struct</span><h3>PolyTerms</h3></div>
@@ -1160,6 +1612,12 @@ Used by <code>ModelValidator</code> as the zero-false-answer gate before returni
   residual : PolyTerms
 }</pre>
 <div class="doc"><p>Sum-of-squares Positivstellensatz certificate proving <code>sum(w_i * p_i^2) + const == -1</code>.</p></div>
+</article>
+<article class="api-entry" id="proof-resstep">
+<div class="api-entry-head"><span class="kind">enum</span><h3>ResStep</h3></div>
+<pre class="sig">pub(all) enum ResStep {</pre>
+<ul class="variants"><li><code>LeafA(id~ : Int32, clause~ : Array[Int32])</code></li><li><code>LeafB(id~ : Int32, clause~ : Array[Int32])</code></li><li><code>Resolve(id~ : Int32, pivot~ : Int32, left~ : Int32, right~ : Int32)</code></li></ul>
+<div class="doc"><p>A single step in a propositional resolution refutation for McMillan interpolation.</p></div>
 </article>
 </div>
 </section>
@@ -1214,17 +1672,42 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <section class="pkg-section" id="pkg-maxsat">
 <div class="pkg-head"><h2>maxsat</h2><span class="route">moonbitstack/moonsmt/maxsat</span></div>
 <p class="pkg-intro lang-en">Weighted partial MaxSAT solver over CDCL with relaxation counters.</p><p class="pkg-intro lang-zh" lang="zh-CN">基于 CDCL 的加权部分 MaxSAT 求解器。</p>
+<div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="maxsat-encode_at_most_k">
+<div class="api-entry-head"><span class="kind">fn</span><h3>encode_at_most_k</h3></div>
+<pre class="sig">pub fn encode_at_most_k(@sat.CdclSolver, Array[Int32], Int32) -&gt; Bool</pre>
+<div class="doc"><p>Encode <code>sum(lits) &lt;= bound</code> using an Iterative Totalizer tree into <code>solver</code>.
+Returns <code>false</code> if a level-0 contradiction is immediately detected.</p></div>
+</article>
+</div>
 <div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="maxsat-fumaliksolver">
+<div class="api-entry-head"><span class="kind">type</span><h3>FuMalikSolver</h3></div>
+<pre class="sig">type FuMalikSolver</pre>
+<div class="doc"><p>Core-guided Fu-Malik unweighted MaxSAT solver over <code>@sat.CdclSolver</code>.</p></div>
+<div class="member" id="maxsat-fumaliksolver-add_hard">
+<pre class="sig">pub fn FuMalikSolver::add_hard(Self, Array[Int32]) -&gt; Unit</pre>
+<div class="doc"><p>Add a hard clause.</p></div></div>
+<div class="member" id="maxsat-fumaliksolver-add_soft">
+<pre class="sig">pub fn FuMalikSolver::add_soft(Self, Array[Int32]) -&gt; Unit</pre>
+<div class="doc"><p>Add an unweighted soft clause (weight = 1).</p></div></div>
+<div class="member" id="maxsat-fumaliksolver-new">
+<pre class="sig">pub fn FuMalikSolver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty Fu-Malik MaxSAT solver.</p></div></div>
+<div class="member" id="maxsat-fumaliksolver-solve">
+<pre class="sig">pub fn FuMalikSolver::solve(Self) -&gt; MaxSatResult</pre>
+<div class="doc"><p>Solve the unweighted partial MaxSAT instance via Iterative Totalizer bound search.</p></div></div>
+</article>
 <article class="api-entry" id="maxsat-maxsatresult">
 <div class="api-entry-head"><span class="kind">enum</span><h3>MaxSatResult</h3></div>
 <pre class="sig">pub(all) enum MaxSatResult {</pre>
 <ul class="variants"><li><code>Optimal(cost~ : Int64, model~ : Array[Bool])</code></li><li><code>Unsat</code></li></ul>
-<div class="doc"><p>Outcome of <code>MaxSatSolver::solve</code>.</p></div>
+<div class="doc"><p>Outcome of <code>MaxSatSolver::solve</code>, <code>Rc2Solver::solve</code>, or <code>FuMalikSolver::solve</code>.</p></div>
 </article>
 <article class="api-entry" id="maxsat-maxsatsolver">
 <div class="api-entry-head"><span class="kind">type</span><h3>MaxSatSolver</h3></div>
 <pre class="sig">type MaxSatSolver</pre>
-<div class="doc"><p>Weighted partial MaxSAT solver using core-guided relaxation over <code>@sat.CdclSolver</code>.</p></div>
+<div class="doc"><p>Weighted partial MaxSAT solver façade backed by <code>Rc2Solver</code>.</p></div>
 <div class="member" id="maxsat-maxsatsolver-add_hard">
 <pre class="sig">pub fn MaxSatSolver::add_hard(Self, Array[Int32]) -&gt; Unit</pre>
 <div class="doc"><p>Add a hard clause that must be satisfied.</p></div></div>
@@ -1239,7 +1722,28 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <div class="doc"><p>Create an empty MaxSAT solver.</p></div></div>
 <div class="member" id="maxsat-maxsatsolver-solve">
 <pre class="sig">pub fn MaxSatSolver::solve(Self) -&gt; MaxSatResult</pre>
-<div class="doc"><p>Solve the weighted partial MaxSAT instance and return the minimum falsified soft weight and model.</p></div></div>
+<div class="doc"><p>Solve the weighted partial MaxSAT instance and return the optimal cost and model.</p></div></div>
+</article>
+<article class="api-entry" id="maxsat-rc2solver">
+<div class="api-entry-head"><span class="kind">type</span><h3>Rc2Solver</h3></div>
+<pre class="sig">type Rc2Solver</pre>
+<div class="doc"><p>Stratified RC2 weighted partial MaxSAT solver using Iterative Totalizer
+cardinality relaxation over <code>@sat.CdclSolver</code>.</p></div>
+<div class="member" id="maxsat-rc2solver-add_hard">
+<pre class="sig">pub fn Rc2Solver::add_hard(Self, Array[Int32]) -&gt; Unit</pre>
+<div class="doc"><p>Add a hard clause that must be satisfied.</p></div></div>
+<div class="member" id="maxsat-rc2solver-add_soft">
+<pre class="sig">pub fn Rc2Solver::add_soft(Self, Array[Int32], weight? : Int64) -&gt; Unit</pre>
+<div class="doc"><p>Add a soft clause with non-negative <code>weight</code> incurred when falsified.</p></div></div>
+<div class="member" id="maxsat-rc2solver-ensure_vars">
+<pre class="sig">pub fn Rc2Solver::ensure_vars(Self, Int32) -&gt; Unit</pre>
+<div class="doc"><p>Ensure at least <code>n</code> Boolean variables exist.</p></div></div>
+<div class="member" id="maxsat-rc2solver-new">
+<pre class="sig">pub fn Rc2Solver::new() -&gt; Self</pre>
+<div class="doc"><p>Create an empty <code>Rc2Solver</code>.</p></div></div>
+<div class="member" id="maxsat-rc2solver-solve">
+<pre class="sig">pub fn Rc2Solver::solve(Self) -&gt; MaxSatResult</pre>
+<div class="doc"><p>Solve the weighted partial MaxSAT instance and return optimal falsified weight and model.</p></div></div>
 </article>
 <article class="api-entry" id="maxsat-softclause">
 <div class="api-entry-head"><span class="kind">struct</span><h3>SoftClause</h3></div>
@@ -1298,23 +1802,79 @@ and constant folding, returning reduced assertions and a <code>ModelConverter</c
 <article class="api-entry" id="fp-fp_add_f64">
 <div class="api-entry-head"><span class="kind">fn</span><h3>fp_add_f64</h3></div>
 <pre class="sig">pub fn fp_add_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
-<div class="doc"><p>Round a <code>Double</code> to binary32 precision under the specified IEEE-754 rounding mode.</p></div>
+<div class="doc"><p>Exact-rounded IEEE-754 binary64 addition honoring the specified rounding mode.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_div_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_div_f64</h3></div>
+<pre class="sig">pub fn fp_div_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Exact-rounded binary64 division under rounding mode <code>rm</code>.</p></div>
 </article>
 <article class="api-entry" id="fp-fp_eq">
 <div class="api-entry-head"><span class="kind">fn</span><h3>fp_eq</h3></div>
 <pre class="sig">pub fn fp_eq(FpVal, FpVal) -&gt; Bool</pre>
 <div class="doc"><p>Bit-exact IEEE-754 equality (treating <code>+0.0 == -0.0</code> and <code>NaN != NaN</code> per SMT-LIB <code>fp.eq</code>).</p></div>
 </article>
+<article class="api-entry" id="fp-fp_fma_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_fma_f64</h3></div>
+<pre class="sig">pub fn fp_fma_f64(Double, Double, Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Single-rounding fused multiply-add <code>a * b + c</code> under rounding mode <code>rm</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_is_inf">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_is_inf</h3></div>
+<pre class="sig">pub fn fp_is_inf(FpVal) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when <code>v</code> is positive or negative infinity.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_is_nan">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_is_nan</h3></div>
+<pre class="sig">pub fn fp_is_nan(FpVal) -&gt; Bool</pre>
+<div class="doc"><p>Classification predicates aligned with SMT-LIB <code>QF_FP</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_is_subnormal">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_is_subnormal</h3></div>
+<pre class="sig">pub fn fp_is_subnormal(FpVal) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when <code>v</code> is a finite IEEE-754 binary64 subnormal value.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_is_zero">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_is_zero</h3></div>
+<pre class="sig">pub fn fp_is_zero(FpVal) -&gt; Bool</pre>
+<div class="doc"><p>Return <code>true</code> when <code>v</code> is positive or negative zero.</p></div>
+</article>
 <article class="api-entry" id="fp-fp_lt">
 <div class="api-entry-head"><span class="kind">fn</span><h3>fp_lt</h3></div>
 <pre class="sig">pub fn fp_lt(FpVal, FpVal) -&gt; Bool?</pre>
 <div class="doc"><p>IEEE-754 total ordering comparison on exact <code>FpVal</code> values, or <code>None</code> when either operand is <code>NaN</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_max">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_max</h3></div>
+<pre class="sig">pub fn fp_max(FpVal, FpVal) -&gt; FpVal</pre>
+<div class="doc"><p>IEEE-754 maximum returning the non-NaN operand when one input is <code>NaN</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_min">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_min</h3></div>
+<pre class="sig">pub fn fp_min(FpVal, FpVal) -&gt; FpVal</pre>
+<div class="doc"><p>IEEE-754 minimum returning the non-NaN operand when one input is <code>NaN</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_mul_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_mul_f64</h3></div>
+<pre class="sig">pub fn fp_mul_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Exact-rounded binary64 multiplication under rounding mode <code>rm</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-fp_sub_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>fp_sub_f64</h3></div>
+<pre class="sig">pub fn fp_sub_f64(Double, Double, rm? : RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Exact-rounded binary64 subtraction under rounding mode <code>rm</code>.</p></div>
 </article>
 <article class="api-entry" id="fp-is_non_assoc_witness">
 <div class="api-entry-head"><span class="kind">fn</span><h3>is_non_assoc_witness</h3></div>
 <pre class="sig">pub fn is_non_assoc_witness(Double, Double, Double) -&gt; Bool</pre>
 <div class="doc"><p>Check whether three concrete binary64 values witness floating-point addition non-associativity:
 <code>(a + b) + c != a + (b + c)</code>.</p></div>
+</article>
+<article class="api-entry" id="fp-round_exact_to_f64">
+<div class="api-entry-head"><span class="kind">fn</span><h3>round_exact_to_f64</h3></div>
+<pre class="sig">pub fn round_exact_to_f64(@moonnum.Fraction, RoundingMode) -&gt; Double</pre>
+<div class="doc"><p>Round an exact rational value to the nearest IEEE-754 binary64 <code>Double</code>
+honoring all five SMT-LIB rounding modes (<code>Rne</code>, <code>Rna</code>, <code>Rtp</code>, <code>Rtn</code>, <code>Rtz</code>).</p></div>
 </article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
@@ -1564,6 +2124,19 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 </article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="nra-algroot">
+<div class="api-entry-head"><span class="kind">struct</span><h3>AlgRoot</h3></div>
+<pre class="sig">pub(all) struct AlgRoot {
+  poly : UniPoly
+  lo : @moonnum.Fraction
+  hi : @moonnum.Fraction
+}</pre>
+<div class="doc"><p>Exact real algebraic root represented by its defining square-free polynomial
+and a strictly isolating rational interval <code>(lo, hi]</code>.</p></div>
+<div class="member" id="nra-algroot-refine">
+<pre class="sig">pub fn AlgRoot::refine(Self, steps? : Int32) -&gt; Self</pre>
+<div class="doc"><p>Refine an isolating interval around a single real root by <code>steps</code> bisection rounds.</p></div></div>
+</article>
 <article class="api-entry" id="nra-nracmp">
 <div class="api-entry-head"><span class="kind">enum</span><h3>NraCmp</h3></div>
 <pre class="sig">pub(all) enum NraCmp {</pre>
@@ -1581,6 +2154,9 @@ constructor disjointness, and acyclicity (occurs-check).</p></div>
 <div class="member" id="nra-nrasolver-check">
 <pre class="sig">pub fn NraSolver::check(Self) -&gt; @moonnum.Fraction?</pre>
 <div class="doc"><p>Search for a rational sample point satisfying all constraints using Sturm cell isolation.</p></div></div>
+<div class="member" id="nra-nrasolver-isolate_roots">
+<pre class="sig">pub fn NraSolver::isolate_roots(Self, @moonnum.Fraction, @moonnum.Fraction) -&gt; Array[AlgRoot]</pre>
+<div class="doc"><p>Isolate real roots of all constraint polynomials inside <code>(lo, hi]</code> using Sturm bisection.</p></div></div>
 <div class="member" id="nra-nrasolver-new">
 <pre class="sig">pub fn NraSolver::new() -&gt; Self</pre>
 <div class="doc"><p>Create an empty <code>NraSolver</code>.</p></div></div>
@@ -1661,7 +2237,7 @@ and bounded integer local search with exact validation.</p></div>
 <div class="api-entry-head"><span class="kind">fn</span><h3>qe_presburger_exists</h3></div>
 <pre class="sig">pub fn qe_presburger_exists(Array[IntAtom]) -&gt; Bool</pre>
 <div class="doc"><p>Eliminate an existentially quantified integer variable from a conjunction of bounds
-<code>L &lt;= coeff * x &lt;= U</code> using Cooper-style Presburger projection.</p></div>
+<code>L &lt;= coeff * x &lt;= U</code> using exact Cooper Presburger projection.</p></div>
 </article>
 <article class="api-entry" id="qe-qe_qbf">
 <div class="api-entry-head"><span class="kind">fn</span><h3>qe_qbf</h3></div>
@@ -1672,7 +2248,7 @@ and bounded integer local search with exact validation.</p></div>
 <div class="api-entry-head"><span class="kind">fn</span><h3>qe_real_quadratic_exists</h3></div>
 <pre class="sig">pub fn qe_real_quadratic_exists(Double, Double, Double) -&gt; Bool</pre>
 <div class="doc"><p>Quantifier-free equivalent check for real quadratic <code>exists x. a*x^2 + b*x + c == 0</code>
-via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code>a != 0</code>).</p></div>
+via exact discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code>a != 0</code>).</p></div>
 </article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
@@ -1683,7 +2259,8 @@ via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code
   bound : @bigint.BigInt
   coeff : @bigint.BigInt
 }</pre>
-<div class="doc"><p>Linear integer bound <code>coeff * x + rest &lt;= rhs</code> (with <code>coeff != 0</code>).</p></div>
+<div class="doc"><p>Linear integer bound <code>coeff * x &gt;= bound</code> (<code>is_lower = true</code>) or <code>coeff * x &lt;= bound</code> (<code>is_lower = false</code>),
+with <code>coeff &gt; 0</code>.</p></div>
 </article>
 <article class="api-entry" id="qe-qbfprefix">
 <div class="api-entry-head"><span class="kind">struct</span><h3>QbfPrefix</h3></div>
@@ -1742,7 +2319,13 @@ via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code
 <div class="doc"><p>Create an empty <code>OmtSolver</code>.</p></div></div>
 <div class="member" id="omt-omtsolver-solve">
 <pre class="sig">pub fn OmtSolver::solve(Self, mode? : OmtMode, max_iters? : Int32) -&gt; OmtResult</pre>
-<div class="doc"><p>Optimize the first registered objective using iterative bound tightening over <code>LiaSolver</code>.</p></div></div>
+<div class="doc"><p>Optimize registered objectives using the selected <code>OmtMode</code> strategy.</p></div></div>
+<div class="member" id="omt-omtsolver-solve_box">
+<pre class="sig">pub fn OmtSolver::solve_box(Self, max_iters? : Int32) -&gt; Array[(@bigint.BigInt, Map[String, @bigint.BigInt])]</pre>
+<div class="doc"><p>Independently optimize each objective (Box multi-objective mode).</p></div></div>
+<div class="member" id="omt-omtsolver-solve_pareto">
+<pre class="sig">pub fn OmtSolver::solve_pareto(Self, max_iters? : Int32, max_points? : Int32) -&gt; Array[(Array[@bigint.BigInt], Map[String, @bigint.BigInt])]</pre>
+<div class="doc"><p>Compute non-dominated Pareto-optimal points across registered objectives.</p></div></div>
 </article>
 <article class="api-entry" id="omt-optdir">
 <div class="api-entry-head"><span class="kind">enum</span><h3>OptDir</h3></div>
@@ -1766,12 +2349,24 @@ via discriminant virtual substitution (<code>b^2 - 4ac &gt;= 0</code> when <code
 <div class="api-entry-head"><span class="kind">fn</span><h3>ic3_pdr</h3></div>
 <pre class="sig">pub fn ic3_pdr(TransSystem, max_frames? : Int32) -&gt; VerifyResult</pre>
 <div class="doc"><p>IC3 / PDR property-directed reachability invariant synthesizer.
-Candidate inductive invariants are independently checked via <code>verify_inductive_invariant</code>.</p></div>
+Maintains monotone frames <code>F_0 ... F_k</code>, blocks bad-state predecessor cubes
+with inductive generalization, and checks frame convergence (<code>F_i == F_{i+1}</code>).
+Every returned <code>Safe(invariant)</code> is independently verified via <code>verify_inductive_invariant</code>.</p></div>
 </article>
 <article class="api-entry" id="verify-k_induction">
 <div class="api-entry-head"><span class="kind">fn</span><h3>k_induction</h3></div>
 <pre class="sig">pub fn k_induction(TransSystem, Int32) -&gt; VerifyResult</pre>
 <div class="doc"><p>Check safety using k-induction (base check up to <code>k - 1</code> + inductive step).</p></div>
+</article>
+<article class="api-entry" id="verify-parse_btor2">
+<div class="api-entry-head"><span class="kind">fn</span><h3>parse_btor2</h3></div>
+<pre class="sig">pub fn parse_btor2(StringView) -&gt; Btor2System</pre>
+<div class="doc"><p>Parse a Btor2 hardware model text into a structured <code>Btor2System</code>.</p></div>
+</article>
+<article class="api-entry" id="verify-verify_btor2">
+<div class="api-entry-head"><span class="kind">fn</span><h3>verify_btor2</h3></div>
+<pre class="sig">pub fn verify_btor2(Btor2System, bound? : Int32) -&gt; VerifyResult</pre>
+<div class="doc"><p>Lower a Boolean-state <code>Btor2System</code> to a <code>TransSystem</code> and verify it via BMC + IC3/PDR.</p></div>
 </article>
 <article class="api-entry" id="verify-verify_inductive_invariant">
 <div class="api-entry-head"><span class="kind">fn</span><h3>verify_inductive_invariant</h3></div>
@@ -1781,6 +2376,30 @@ Candidate inductive invariants are independently checked via <code>verify_induct
 </article>
 </div>
 <div class="api-group"><div class="api-group-title">Types</div>
+<article class="api-entry" id="verify-btor2node">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Btor2Node</h3></div>
+<pre class="sig">pub(all) struct Btor2Node {
+  id : Int32
+  op : String
+  args : Array[Int32]
+  raw : String
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>A single parsed node line in a Btor2 hardware verification model.</p></div>
+</article>
+<article class="api-entry" id="verify-btor2system">
+<div class="api-entry-head"><span class="kind">struct</span><h3>Btor2System</h3></div>
+<pre class="sig">pub(all) struct Btor2System {
+  nodes : Array[Btor2Node]
+  states : Array[Int32]
+  inits : Array[(Int32, Int32)]
+  nexts : Array[(Int32, Int32)]
+  bads : Array[Int32]
+  constraints : Array[Int32]
+}</pre>
+<p class="traits">The type derives <code>Eq</code>, <code>Debug</code>.</p>
+<div class="doc"><p>Parsed Btor2 word-level transition system specification.</p></div>
+</article>
 <article class="api-entry" id="verify-transsystem">
 <div class="api-entry-head"><span class="kind">struct</span><h3>TransSystem</h3></div>
 <pre class="sig">pub(all) struct TransSystem {
@@ -1849,10 +2468,65 @@ Rejects <code>nil |-&gt; v</code>, <code>x |-&gt; v * y |-&gt; w</code> when <co
 <div class="pkg-head"><h2>laws</h2><span class="route">moonbitstack/moonsmt/laws</span></div>
 <p class="pkg-intro lang-en">Formally proved status-code, scope-depth and budget-remaining laws.</p><p class="pkg-intro lang-zh" lang="zh-CN">形式化证明的状态码、作用域深度与预算剩余律。</p>
 <div class="api-group"><div class="api-group-title">Functions</div>
+<article class="api-entry" id="laws-backtrack_level_safe">
+<div class="api-entry-head"><span class="kind">fn</span><h3>backtrack_level_safe</h3></div>
+<pre class="sig">pub fn backtrack_level_safe(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Backtrack level must stay strictly below the current decision level when non-zero.</p></div>
+</article>
 <article class="api-entry" id="laws-budget_remaining">
 <div class="api-entry-head"><span class="kind">fn</span><h3>budget_remaining</h3></div>
 <pre class="sig">pub fn budget_remaining(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Return the unspent part of <code>limit</code> after <code>used</code> steps, clamped to zero.</p></div>
+</article>
+<article class="api-entry" id="laws-converter_stack_step">
+<div class="api-entry-head"><span class="kind">fn</span><h3>converter_stack_step</h3></div>
+<pre class="sig">pub fn converter_stack_step(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Reversible <code>ModelConverter</code> stack length decreases by 1 per <code>restore</code> step.</p></div>
+</article>
+<article class="api-entry" id="laws-dimacs_neg_roundtrip">
+<div class="api-entry-head"><span class="kind">fn</span><h3>dimacs_neg_roundtrip</h3></div>
+<pre class="sig">pub fn dimacs_neg_roundtrip(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Negative DIMACS literal encodes cleanly and round-trips back to its variable with sign=1.</p></div>
+</article>
+<article class="api-entry" id="laws-dimacs_pos_roundtrip">
+<div class="api-entry-head"><span class="kind">fn</span><h3>dimacs_pos_roundtrip</h3></div>
+<pre class="sig">pub fn dimacs_pos_roundtrip(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Positive DIMACS literal encodes cleanly and round-trips back to itself.</p></div>
+</article>
+<article class="api-entry" id="laws-farkas_rhs_contradiction">
+<div class="api-entry-head"><span class="kind">fn</span><h3>farkas_rhs_contradiction</h3></div>
+<pre class="sig">pub fn farkas_rhs_contradiction(Int32, Int32, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Positive Farkas combination yielding negative RHS certifies infeasibility.</p></div>
+</article>
+<article class="api-entry" id="laws-flip_lit">
+<div class="api-entry-head"><span class="kind">fn</span><h3>flip_lit</h3></div>
+<pre class="sig">pub fn flip_lit(Int32) -&gt; Int32</pre>
+<div class="doc"><p>Literal negation helper (equivalent to <code>l ^ 1</code> for non-negative <code>l</code>).</p></div>
+</article>
+<article class="api-entry" id="laws-lbd_bounded">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lbd_bounded</h3></div>
+<pre class="sig">pub fn lbd_bounded(Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>LBD score of any non-empty clause lies in <code>[1, clause_len]</code>.</p></div>
+</article>
+<article class="api-entry" id="laws-lit_neg_involutive">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_neg_involutive</h3></div>
+<pre class="sig">pub fn lit_neg_involutive(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Literal negation is an involution: <code>neg(neg(l)) == l</code>.</p></div>
+</article>
+<article class="api-entry" id="laws-lit_sign_flipped">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_sign_flipped</h3></div>
+<pre class="sig">pub fn lit_sign_flipped(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Literal negation flips parity/sign bit.</p></div>
+</article>
+<article class="api-entry" id="laws-lit_var_preserved">
+<div class="api-entry-head"><span class="kind">fn</span><h3>lit_var_preserved</h3></div>
+<pre class="sig">pub fn lit_var_preserved(Int32) -&gt; Bool</pre>
+<div class="doc"><p>Literal negation preserves the underlying variable index <code>l / 2</code>.</p></div>
+</article>
+<article class="api-entry" id="laws-maxsat_cost_monotone">
+<div class="api-entry-head"><span class="kind">fn</span><h3>maxsat_cost_monotone</h3></div>
+<pre class="sig">pub fn maxsat_cost_monotone(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Non-negative soft weights yield non-negative total MaxSAT cost.</p></div>
 </article>
 <article class="api-entry" id="laws-push_pop_depth">
 <div class="api-entry-head"><span class="kind">fn</span><h3>push_pop_depth</h3></div>
@@ -1863,6 +2537,11 @@ Rejects <code>nil |-&gt; v</code>, <code>x |-&gt; v * y |-&gt; w</code> when <co
 <div class="api-entry-head"><span class="kind">fn</span><h3>status_code</h3></div>
 <pre class="sig">pub fn status_code(Bool, Bool) -&gt; Int32</pre>
 <div class="doc"><p>Map solver status flags to the SMT-LIB status code: <code>1</code> sat, <code>0</code> unsat, <code>2</code> unknown.</p></div>
+</article>
+<article class="api-entry" id="laws-watch_indices_distinct">
+<div class="api-entry-head"><span class="kind">fn</span><h3>watch_indices_distinct</h3></div>
+<pre class="sig">pub fn watch_indices_distinct(Int32, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Two distinct watch positions in a clause of length &gt;= 2 never collide.</p></div>
 </article>
 </div>
 </section>

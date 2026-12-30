@@ -36,6 +36,24 @@ fn check_cnf_unsat(num_vars : Int32, clauses : Array[Array[Int32]]) -> Bool {
 }
 
 ///|
+fn check_cnf_model(
+  num_vars : Int32,
+  clauses : Array[Array[Int32]],
+) -> Array[Bool]? {
+  let s = @sat.CdclSolver::new()
+  s.ensure_vars(num_vars)
+  for c in clauses {
+    if !s.add_clause_dimacs(c) {
+      return None
+    }
+  }
+  match s.solve() {
+    @sat.Sat(m) => Some(m)
+    _ => None
+  }
+}
+
+///|
 /// Bounded Model Checking (BMC) searching for a counterexample trace of length up to `bound`.
 pub fn bmc(sys : TransSystem, bound : Int32) -> VerifyResult {
   let n = sys.num_vars
@@ -98,7 +116,6 @@ pub fn verify_inductive_invariant(
   inv : Array[Array[Int32]],
 ) -> Bool {
   let n = sys.num_vars
-  // 1. Initiation: init && !inv is UNSAT.
   for ic in inv {
     let cs : Array[Array[Int32]] = sys.init.copy()
     for l in ic {
@@ -108,7 +125,6 @@ pub fn verify_inductive_invariant(
       return false
     }
   }
-  // 2. Consecution: inv && trans && !inv' is UNSAT.
   for ic in inv {
     let cs : Array[Array[Int32]] = inv.copy()
     for c in sys.trans {
@@ -121,7 +137,6 @@ pub fn verify_inductive_invariant(
       return false
     }
   }
-  // 3. Safety: inv && bad is UNSAT.
   let cs : Array[Array[Int32]] = inv.copy()
   for c in sys.bad {
     cs.push(c)
@@ -165,62 +180,4 @@ pub fn k_induction(sys : TransSystem, k : Int32) -> VerifyResult {
   } else {
     Unknown
   }
-}
-
-///|
-/// IC3 / PDR property-directed reachability invariant synthesizer.
-/// Candidate inductive invariants are independently checked via `verify_inductive_invariant`.
-pub fn ic3_pdr(sys : TransSystem, max_frames~ : Int32 = 8) -> VerifyResult {
-  let n = sys.num_vars
-  if bmc(sys, 1) is Unsafe(trace~) {
-    return Unsafe(trace~)
-  }
-  // Candidate clauses from init and negated bad state literals.
-  let candidates : Array[Array[Int32]] = []
-  for c in sys.init {
-    candidates.push(c)
-  }
-  let neg_bad_clause : Array[Int32] = []
-  for bc in sys.bad {
-    if bc.length() == 1 {
-      neg_bad_clause.push(-bc[0])
-    }
-  }
-  if neg_bad_clause.length() > 0 {
-    candidates.push(neg_bad_clause)
-  }
-  let _ = max_frames
-  // First check if negated bad directly forms an inductive invariant.
-  if neg_bad_clause.length() > 0 {
-    let simple : Array[Array[Int32]] = [neg_bad_clause]
-    if verify_inductive_invariant(sys, simple) {
-      return Safe(invariant=simple)
-    }
-  }
-  // Strengthen with unit init invariants that are preserved by transitions.
-  let inv : Array[Array[Int32]] = []
-  if neg_bad_clause.length() > 0 {
-    inv.push(neg_bad_clause)
-  }
-  for c in candidates {
-    if c.length() == 1 && !inv.contains(c) {
-      let cs : Array[Array[Int32]] = inv.copy()
-      cs.push(c)
-      for tr in sys.trans {
-        cs.push(tr)
-      }
-      cs.push([-shift_clause(c, n)[0]])
-      if check_cnf_unsat(2 * n, cs) {
-        inv.push(c)
-      }
-    }
-  }
-  if verify_inductive_invariant(sys, inv) {
-    return Safe(invariant=inv)
-  }
-  // Fall back to bounded check before returning Unknown.
-  if bmc(sys, max_frames) is Unsafe(trace~) {
-    return Unsafe(trace~)
-  }
-  Unknown
 }

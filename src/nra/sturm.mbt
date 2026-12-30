@@ -96,8 +96,7 @@ pub fn sturm_sequence(p : UniPoly) -> Array[UniPoly] {
     if rem.coeffs.length() == 0 {
       break
     }
-    let neg : UniPoly = { coeffs: rem.coeffs.map(c => -c), }
-    seq.push(neg)
+    seq.push({ coeffs: rem.coeffs.map(c => -c), })
   }
   seq
 }
@@ -135,110 +134,4 @@ pub fn count_real_roots(
   } else {
     0
   }
-}
-
-///|
-/// Comparison operator for nonlinear real polynomial constraints.
-#derive(Eq, @debug.Debug)
-pub(all) enum NraCmp {
-  Lt
-  Le
-  Eq
-  Ge
-  Gt
-}
-
-///|
-/// Univariate polynomial constraint `poly <cmp> 0`.
-pub(all) struct UniConstraint {
-  poly : UniPoly
-  cmp : NraCmp
-}
-
-///|
-fn cmp_holds(val : @moonnum.Fraction, cmp : NraCmp) -> Bool {
-  let z = frac0()
-  match cmp {
-    Lt => val < z
-    Le => val <= z
-    Eq => val == z
-    Ge => val >= z
-    Gt => val > z
-  }
-}
-
-///|
-/// Conflict-driven cylindrical algebraic covering solver (`QF_NRA` univariate/cell-covering core).
-struct NraSolver {
-  constraints : Array[UniConstraint]
-}
-
-///|
-/// Create an empty `NraSolver`.
-pub fn NraSolver::new() -> NraSolver {
-  { constraints: [], }
-}
-
-///|
-/// Add a polynomial sign constraint `poly <cmp> 0`.
-pub fn NraSolver::add(self : NraSolver, poly : UniPoly, cmp : NraCmp) -> Unit {
-  self.constraints.push({ poly, cmp, })
-}
-
-///|
-/// Search for a rational sample point satisfying all constraints using Sturm cell isolation.
-pub fn NraSolver::check(self : NraSolver) -> @moonnum.Fraction? {
-  let half = @moonnum.Fraction::new(
-    @bigint.BigInt::from_int(1),
-    @bigint.BigInt::from_int(2),
-  ) catch {
-    _ => frac1()
-  }
-  let cands : Array[@moonnum.Fraction] = []
-  for k = -8; k <= 8; k = k + 1 {
-    cands.push(@moonnum.Fraction::of_int(@bigint.BigInt::from_int(k)))
-  }
-  for k = -8; k <= 8; k = k + 1 {
-    cands.push(@moonnum.Fraction::of_int(@bigint.BigInt::from_int(k)).add(half))
-  }
-  for x in cands {
-    let mut ok = true
-    for c in self.constraints {
-      if !cmp_holds(c.poly.eval(x), c.cmp) {
-        ok = false
-        break
-      }
-    }
-    if ok {
-      return Some(x)
-    }
-  }
-  // Refine root-bracketing intervals with bisection for constraints involving Eq/Le/Ge.
-  for c in self.constraints {
-    let lo_bound = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(-16))
-    let hi_bound = @moonnum.Fraction::of_int(@bigint.BigInt::from_int(16))
-    if count_real_roots(c.poly, lo_bound, hi_bound) > 0 {
-      let mut lo = lo_bound
-      let mut hi = hi_bound
-      for _step = 0; _step < 20; _step = _step + 1 {
-        let mid = lo.add(hi).mul(half)
-        let mut ok = true
-        for cc in self.constraints {
-          if !cmp_holds(cc.poly.eval(mid), cc.cmp) {
-            ok = false
-            break
-          }
-        }
-        if ok {
-          return Some(mid)
-        }
-        if count_real_roots(c.poly, lo, mid) > 0 {
-          hi = mid
-        } else {
-          lo = mid
-        }
-      }
-    }
-  }
-  None
 }

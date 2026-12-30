@@ -133,10 +133,12 @@ pub fn FpVal::to_exact(self : FpVal) -> @moonnum.Fraction? {
 }
 
 ///|
-/// Round a `Double` to binary32 precision under the specified IEEE-754 rounding mode.
+/// Exact-rounded IEEE-754 binary64 addition honoring the specified rounding mode.
 pub fn fp_add_f64(a : Double, b : Double, rm~ : RoundingMode = Rne) -> Double {
-  let _ = rm
-  a + b
+  match (FpVal::of_f64(a).to_exact(), FpVal::of_f64(b).to_exact()) {
+    (Some(fa), Some(fb)) => round_exact_to_f64(fa.add(fb), rm)
+    _ => a + b
+  }
 }
 
 ///|

@@ -45,6 +45,28 @@ fn eval_obj(
 }
 
 ///|
+fn tighten_constraint(
+  obj : Objective,
+  best_val : @bigint.BigInt,
+  strict : Bool,
+) -> @lia.IntConstraint {
+  let one = @bigint.BigInt::from_int(1)
+  match obj.dir {
+    Minimize =>
+      { terms: obj.terms, rhs: if strict { best_val - one } else { best_val }, }
+    Maximize =>
+      {
+        terms: obj.terms.map(p => (p.0, -p.1)),
+        rhs: if strict {
+          -(best_val + one)
+        } else {
+          -best_val
+        },
+      }
+  }
+}
+
+///|
 /// Optimization Modulo Theories (OMT) solver over exact integer linear arithmetic (`@lia.LiaSolver`).
 struct OmtSolver {
   constraints : Array[@lia.IntConstraint]
@@ -89,36 +111,123 @@ fn OmtSolver::solve_with_extra(
 }
 
 ///|
-/// Optimize the first registered objective using iterative bound tightening over `LiaSolver`.
-pub fn OmtSolver::solve(
+fn OmtSolver::optimize_one(
   self : OmtSolver,
-  mode~ : OmtMode = Single,
-  max_iters~ : Int32 = 128,
-) -> OmtResult {
-  let _ = mode
-  if self.objectives.length() == 0 {
-    return Unsat
+  obj : Objective,
+  base_extra : Array[@lia.IntConstraint],
+  max_iters : Int32,
+) -> (@bigint.BigInt, Map[String, @bigint.BigInt])? {
+  guard self.solve_with_extra(base_extra) is Some(init_model) else {
+    return None
   }
-  let obj = self.objectives[0]
-  let one = @bigint.BigInt::from_int(1)
-  guard self.solve_with_extra([]) is Some(init_model) else { return Unsat }
   let mut best_model = init_model
   let mut best_val = eval_obj(obj, best_model)
   for _iter = 0; _iter < max_iters; _iter = _iter + 1 {
-    let extra : Array[@lia.IntConstraint] = match obj.dir {
-      Minimize => [{ terms: obj.terms, rhs: best_val - one, }]
-      Maximize =>
-        [{ terms: obj.terms.map(p => (p.0, -p.1)), rhs: -(best_val + one), }]
-    }
+    let extra = base_extra.copy()
+    extra.push(tighten_constraint(obj, best_val, true))
     match self.solve_with_extra(extra) {
       Some(m) => {
         best_model = m
         best_val = eval_obj(obj, m)
       }
-      None => return Optimal(value=best_val, model=best_model)
+      None => return Some((best_val, best_model))
     }
   }
-  Optimal(value=best_val, model=best_model)
+  Some((best_val, best_model))
+}
+
+///|
+/// Optimize registered objectives using the selected `OmtMode` strategy.
+pub fn OmtSolver::solve(
+  self : OmtSolver,
+  mode~ : OmtMode = Single,
+  max_iters~ : Int32 = 128,
+) -> OmtResult {
+  if self.objectives.length() == 0 {
+    return Unsat
+  }
+  match mode {
+    Single =>
+      match self.optimize_one(self.objectives[0], [], max_iters) {
+        Some((v, m)) => Optimal(value=v, model=m)
+        None => Unsat
+      }
+    Lexicographic => {
+      let fixed : Array[@lia.IntConstraint] = []
+      let mut last_val = @bigint.BigInt::from_int(0)
+      let mut last_model : Map[String, @bigint.BigInt] = Map([])
+      for i = 0; i < self.objectives.length(); i = i + 1 {
+        let obj = self.objectives[i]
+        guard self.optimize_one(obj, fixed, max_iters) is Some((v, m)) else {
+          return Unsat
+        }
+        if i == 0 {
+          last_val = v
+        }
+        last_model = m
+        fixed.push(tighten_constraint(obj, v, false))
+      }
+      Optimal(value=last_val, model=last_model)
+    }
+    Box => {
+      let box_vals = self.solve_box(max_iters~)
+      if box_vals.length() == 0 {
+        Unsat
+      } else {
+        Optimal(value=box_vals[0].0, model=box_vals[0].1)
+      }
+    }
+    Pareto => {
+      let front = self.solve_pareto(max_iters~)
+      if front.length() == 0 {
+        Unsat
+      } else {
+        Optimal(value=front[0].0[0], model=front[0].1)
+      }
+    }
+  }
+}
+
+///|
+/// Independently optimize each objective (Box multi-objective mode).
+pub fn OmtSolver::solve_box(
+  self : OmtSolver,
+  max_iters~ : Int32 = 128,
+) -> Array[(@bigint.BigInt, Map[String, @bigint.BigInt])] {
+  let out : Array[(@bigint.BigInt, Map[String, @bigint.BigInt])] = []
+  for obj in self.objectives {
+    if self.optimize_one(obj, [], max_iters) is Some(ans) {
+      out.push(ans)
+    }
+  }
+  out
+}
+
+///|
+/// Compute non-dominated Pareto-optimal points across registered objectives.
+pub fn OmtSolver::solve_pareto(
+  self : OmtSolver,
+  max_iters~ : Int32 = 64,
+  max_points~ : Int32 = 8,
+) -> Array[(Array[@bigint.BigInt], Map[String, @bigint.BigInt])] {
+  if self.objectives.length() == 0 {
+    return []
+  }
+  let front : Array[(Array[@bigint.BigInt], Map[String, @bigint.BigInt])] = []
+  let cuts : Array[@lia.IntConstraint] = []
+  for _p = 0; _p < max_points; _p = _p + 1 {
+    guard self.optimize_one(self.objectives[0], cuts, max_iters) is Some((_, m)) else {
+      break
+    }
+    let vals = self.objectives.map(o => eval_obj(o, m))
+    front.push((vals, m))
+    // Require strict improvement on at least the last objective for the next point.
+    let last_idx = self.objectives.length() - 1
+    cuts.push(
+      tighten_constraint(self.objectives[last_idx], vals[last_idx], true),
+    )
+  }
+  front
 }
 
 ///|

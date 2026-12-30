@@ -9,6 +9,16 @@ import {
 // Values
 pub fn parse_dimacs(StringView) -> (Int32, Array[Array[Int32]]) raise @ir.SmtError
 
+pub fn parse_wcnf(StringView) -> (Array[Array[Int32]], Array[(Int64, Array[Int32])]) raise @ir.SmtError
+
+pub fn print_model(@ir.Model) -> String
+
+pub fn print_sort(@ir.Sort) -> String
+
+pub fn print_term(@ir.TermPool, Int32) -> String
+
+pub fn print_value(@ir.Value) -> String
+
 pub fn solve_smt2(StringView) -> Array[String] raise @ir.SmtError
 
 // Errors
@@ -16,6 +26,10 @@ pub fn solve_smt2(StringView) -> Array[String] raise @ir.SmtError
 // Types and methods
 
 // Type aliases
+pub using @smtlib {type CombinationBus}
+
+pub using @ir {type ErrorKind}
+
 pub using @ir {type Model}
 
 pub using @ir {type Op}
@@ -27,6 +41,10 @@ pub using @ir {type SmtError}
 pub using @ir {type SolverConfig}
 
 pub using @ir {type SolverConfigPatch}
+
+pub using @ir {type SolverLimits}
+
+pub using @ir {type SolverLimitsPatch}
 
 pub using @ir {type SolverResult}
 
@@ -43,5 +61,7 @@ pub using @ir {type Value}
 pub using @ir {type WorkBudget}
 
 pub using @ir {trait TheoryPropagator}
+
+pub using @ir {trait TheorySolver}
 
 // Traits

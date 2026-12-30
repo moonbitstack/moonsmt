@@ -16,11 +16,20 @@ import {
 pub(all) suberror SmtError {
   InvalidSort(msg~ : String)
   ParseError(msg~ : String)
+  BudgetExceeded(msg~ : String)
   ValidationFailed(msg~ : String)
 }
+pub fn SmtError::kind(Self) -> ErrorKind
 pub impl Show for SmtError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorKind {
+  Refused
+  Exceeded
+  Broken
+}
+
 pub(all) struct Model {
   values : Map[String, Value]
 }
@@ -96,6 +105,26 @@ pub(all) struct SolverConfigPatch {
 }
 pub fn SolverConfigPatch::empty() -> Self
 
+#derive(Eq, @debug.Debug)
+pub(all) struct SolverLimits {
+  max_steps : Int32
+  max_conflicts : Int32
+  max_learnt : Int32
+  max_cuts : Int32
+  max_blast_clauses : Int32
+}
+pub fn SolverLimits::default() -> Self
+pub fn SolverLimits::merge(Self, SolverLimitsPatch, wins? : @moonknob.Wins, on_clash? : @moonknob.OnClash[Self]) -> Self
+
+pub(all) struct SolverLimitsPatch {
+  max_steps : Int32?
+  max_conflicts : Int32?
+  max_learnt : Int32?
+  max_cuts : Int32?
+  max_blast_clauses : Int32?
+}
+pub fn SolverLimitsPatch::empty() -> Self
+
 #non_exhaustive
 pub(all) enum SolverResult {
   Sat(Model)
@@ -109,7 +138,12 @@ pub(all) enum Sort {
   Int
   Real
   BitVec(Int32)
+  FloatingPoint(Int32, Int32)
+  RoundingMode
   Str
+  RegLan
+  Array(Sort, Sort)
+  Datatype(String)
   Uninterpreted(String)
 }
 pub impl Show for Sort
@@ -136,6 +170,7 @@ pub fn TermPool::int_lit(Self, @bigint.BigInt) -> Int32
 pub fn TermPool::ite(Self, Int32, Int32, Int32) -> Int32
 pub fn TermPool::length(Self) -> Int32
 pub fn TermPool::new() -> Self
+#alias("_[_]")
 pub fn TermPool::node(Self, Int32) -> TermNode
 pub fn TermPool::real_lit(Self, @moonnum.Fraction) -> Int32
 pub fn TermPool::sort_of(Self, Int32) -> Sort
@@ -159,6 +194,7 @@ pub(all) struct WorkBudget {
 }
 pub fn WorkBudget::consume(Self, steps? : Int32) -> Bool
 pub fn WorkBudget::new(max_steps? : Int32) -> Self
+pub fn WorkBudget::remaining(Self) -> Int32
 
 // Type aliases
 pub type TermId = Int32
@@ -170,4 +206,14 @@ pub(open) trait TheoryPropagator {
   fn pop(Self, Int32) -> Unit
   fn on_assign(Self, Int32) -> Array[Array[Int32]]
   fn check_final(Self) -> Array[Array[Int32]]?
+}
+
+pub(open) trait TheorySolver {
+  fn name(Self) -> String
+  fn push(Self) -> Unit
+  fn pop(Self, Int32) -> Unit
+  fn assert_eq(Self, Int32, Int32) -> Unit
+  fn assert_neq(Self, Int32, Int32) -> Unit
+  fn check(Self) -> Bool
+  fn deduced_equalities(Self) -> Array[(Int32, Int32)]
 }

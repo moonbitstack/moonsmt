@@ -30,6 +30,7 @@ fn smt_error_text(err : @ir.SmtError) -> String {
   match err {
     @ir.InvalidSort(msg~) => "InvalidSort: " + msg
     @ir.ParseError(msg~) => "ParseError: " + msg
+    @ir.BudgetExceeded(msg~) => "BudgetExceeded: " + msg
     @ir.ValidationFailed(msg~) => "ValidationFailed: " + msg
     @ir.SmtError::.. => "SmtError"
   }

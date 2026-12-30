@@ -37,6 +37,8 @@ pub fn OmtSolver::add_le(Self, Array[(String, @bigint.BigInt)], @bigint.BigInt) 
 pub fn OmtSolver::add_objective(Self, Objective) -> Unit
 pub fn OmtSolver::new() -> Self
 pub fn OmtSolver::solve(Self, mode? : OmtMode, max_iters? : Int32) -> OmtResult
+pub fn OmtSolver::solve_box(Self, max_iters? : Int32) -> Array[(@bigint.BigInt, Map[String, @bigint.BigInt])]
+pub fn OmtSolver::solve_pareto(Self, max_iters? : Int32, max_points? : Int32) -> Array[(Array[@bigint.BigInt], Map[String, @bigint.BigInt])]
 
 #derive(Eq, @debug.Debug)
 pub(all) enum OptDir {

@@ -12,11 +12,33 @@ pub fn ic3_pdr(TransSystem, max_frames? : Int32) -> VerifyResult
 
 pub fn k_induction(TransSystem, Int32) -> VerifyResult
 
+pub fn parse_btor2(StringView) -> Btor2System
+
+pub fn verify_btor2(Btor2System, bound? : Int32) -> VerifyResult
+
 pub fn verify_inductive_invariant(TransSystem, Array[Array[Int32]]) -> Bool
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Btor2Node {
+  id : Int32
+  op : String
+  args : Array[Int32]
+  raw : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Btor2System {
+  nodes : Array[Btor2Node]
+  states : Array[Int32]
+  inits : Array[(Int32, Int32)]
+  nexts : Array[(Int32, Int32)]
+  bads : Array[Int32]
+  constraints : Array[Int32]
+}
+
 pub(all) struct TransSystem {
   num_vars : Int32
   init : Array[Array[Int32]]

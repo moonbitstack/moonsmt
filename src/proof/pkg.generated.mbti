@@ -7,13 +7,25 @@ import {
 }
 
 // Values
+pub fn compute_interpolant(Array[ResStep], Array[Array[Int32]], Array[Array[Int32]]) -> InterpFormula?
+
+pub fn eval_interp(InterpFormula, Map[Int32, Bool]) -> Bool
+
 pub fn eval_term(@ir.TermPool, @ir.Model, Int32) -> @ir.Value raise @ir.SmtError
+
+pub fn extract_mus(Array[Array[Int32]]) -> Array[Int32]
+
+pub fn interp_vars(InterpFormula) -> Array[Int32]
+
+pub fn marco_enumerate(Array[Array[Int32]], max_results? : Int32) -> MarcoResult
 
 pub fn validate_model(@ir.TermPool, Array[Int32], @ir.Model) -> Bool
 
 pub fn verify_alethe(Array[AletheStep]) -> Bool
 
 pub fn verify_drat_empty_clause(Array[Array[Int32]]) -> Bool
+
+pub fn verify_interpolant(InterpFormula, Array[Array[Int32]], Array[Array[Int32]]) -> Bool
 
 pub fn verify_lrat(Array[Array[Int32]], Array[LratStep]) -> Bool
 
@@ -35,9 +47,24 @@ pub(all) struct AletheStep {
   rule : AletheRule
 }
 
+#derive(Eq)
+pub(all) enum InterpFormula {
+  ITrue
+  IFalse
+  IVar(Int32)
+  INot(InterpFormula)
+  IAnd(InterpFormula, InterpFormula)
+  IOr(InterpFormula, InterpFormula)
+}
+
 pub(all) enum LratStep {
   Add(id~ : Int32, clause~ : Array[Int32], hints~ : Array[Int32])
   Delete(ids~ : Array[Int32])
+}
+
+pub(all) struct MarcoResult {
+  mus_list : Array[Array[Int32]]
+  mcs_list : Array[Array[Int32]]
 }
 
 pub(all) struct PolyTerms {
@@ -48,6 +75,12 @@ pub(all) struct PositivstellensatzCert {
   weights : Array[@moonnum.Fraction]
   squares : Array[PolyTerms]
   residual : PolyTerms
+}
+
+pub(all) enum ResStep {
+  LeafA(id~ : Int32, clause~ : Array[Int32])
+  LeafB(id~ : Int32, clause~ : Array[Int32])
+  Resolve(id~ : Int32, pivot~ : Int32, left~ : Int32, right~ : Int32)
 }
 
 // Type aliases

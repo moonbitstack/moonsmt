@@ -1,11 +1,22 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/moonsmt/maxsat"
 
+import {
+  "moonbitstack/moonsmt/sat",
+}
+
 // Values
+pub fn encode_at_most_k(@sat.CdclSolver, Array[Int32], Int32) -> Bool
 
 // Errors
 
 // Types and methods
+type FuMalikSolver
+pub fn FuMalikSolver::add_hard(Self, Array[Int32]) -> Unit
+pub fn FuMalikSolver::add_soft(Self, Array[Int32]) -> Unit
+pub fn FuMalikSolver::new() -> Self
+pub fn FuMalikSolver::solve(Self) -> MaxSatResult
+
 pub(all) enum MaxSatResult {
   Optimal(cost~ : Int64, model~ : Array[Bool])
   Unsat
@@ -17,6 +28,13 @@ pub fn MaxSatSolver::add_soft(Self, Array[Int32], weight? : Int64) -> Unit
 pub fn MaxSatSolver::ensure_vars(Self, Int32) -> Unit
 pub fn MaxSatSolver::new() -> Self
 pub fn MaxSatSolver::solve(Self) -> MaxSatResult
+
+type Rc2Solver
+pub fn Rc2Solver::add_hard(Self, Array[Int32]) -> Unit
+pub fn Rc2Solver::add_soft(Self, Array[Int32], weight? : Int64) -> Unit
+pub fn Rc2Solver::ensure_vars(Self, Int32) -> Unit
+pub fn Rc2Solver::new() -> Self
+pub fn Rc2Solver::solve(Self) -> MaxSatResult
 
 pub(all) struct SoftClause {
   lits : Array[Int32]

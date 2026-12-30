@@ -14,6 +14,11 @@ pub fn simplify_bv(@ir.TermPool, Int32) -> Int32
 // Errors
 
 // Types and methods
+type BvDomainPropagator
+pub fn BvDomainPropagator::bind_known(Self, Int32, String, KnownBits) -> Unit
+pub fn BvDomainPropagator::new() -> Self
+pub impl @ir.TheoryPropagator for BvDomainPropagator
+
 pub struct BvEncoder {
   sat : @sat.CdclSolver
   // private fields
@@ -22,6 +27,23 @@ pub fn BvEncoder::decode_bv(Self, Int32, Array[Bool]) -> (Int32, UInt64)?
 pub fn BvEncoder::encode_bool(Self, @ir.TermPool, Int32) -> Int32
 pub fn BvEncoder::encode_bv(Self, @ir.TermPool, Int32) -> Array[Int32]
 pub fn BvEncoder::new(@sat.CdclSolver) -> Self
+
+#derive(Eq)
+pub(all) struct KnownBits {
+  width : Int32
+  zeros : UInt64
+  ones : UInt64
+}
+pub fn KnownBits::bit_and(Self, Self) -> Self
+pub fn KnownBits::bit_not(Self) -> Self
+pub fn KnownBits::bit_or(Self, Self) -> Self
+pub fn KnownBits::bit_xor(Self, Self) -> Self
+pub fn KnownBits::constant(Int32, UInt64) -> Self
+pub fn KnownBits::is_conflict(Self) -> Bool
+pub fn KnownBits::meet(Self, Self) -> Self
+pub fn KnownBits::top(Int32) -> Self
+pub fn KnownBits::umax(Self) -> UInt64
+pub fn KnownBits::umin(Self) -> UInt64
 
 pub(all) struct SpaceEstimate {
   clauses : Int32

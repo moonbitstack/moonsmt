@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn compute_lbd(Array[Int32], Array[Int32]) -> Int32
+
 pub fn lit_from_dimacs(Int32) -> Int32
 
 pub fn lit_neg(Int32) -> Int32
@@ -16,6 +18,8 @@ pub fn lit_sign(Int32) -> Bool
 pub fn lit_to_dimacs(Int32) -> Int32
 
 pub fn lit_var(Int32) -> Int32
+
+pub fn luby(Int32) -> Int32
 
 pub fn neg_lit(Int32) -> Int32
 
@@ -27,13 +31,23 @@ pub fn pos_lit(Int32) -> Int32
 type CdclSolver
 pub fn CdclSolver::add_clause_dimacs(Self, Array[Int32]) -> Bool
 pub fn CdclSolver::drat_clauses(Self) -> Array[Array[Int32]]
+pub fn CdclSolver::emit_lrat(Self) -> String
 pub fn CdclSolver::ensure_vars(Self, Int32) -> Unit
 pub fn CdclSolver::from_config(@ir.SolverConfig, record_drat? : Bool) -> Self
+pub fn CdclSolver::lrat_entries(Self) -> Array[LratEntry]
 pub fn CdclSolver::new(record_drat? : Bool, seed? : UInt64, random_branch_prob? : Double, phase_saving? : Bool) -> Self
 pub fn CdclSolver::new_var(Self) -> Int32
 pub fn CdclSolver::pop(Self) -> Unit
 pub fn CdclSolver::push(Self) -> Unit
 pub fn CdclSolver::solve(Self, assumptions? : Array[Int32], budget? : @ir.WorkBudget, propagator? : &@ir.TheoryPropagator) -> SatResult
+pub fn CdclSolver::vivify(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LratEntry {
+  id : Int32
+  clause : Array[Int32]
+  hints : Array[Int32]
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum SatResult {

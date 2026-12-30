@@ -6,8 +6,8 @@ pub(all) struct IntConstraint {
 }
 
 ///|
-/// Branch-and-bound solver over `@lra.LraSolver` for `QF_LIA`, with GCD/HNF
-/// Diophantine feasibility screening and Gomory fractional cut generation.
+/// Branch-and-cut solver over `@lra.LraSolver` for `QF_LIA`, with GCD/HNF
+/// Diophantine feasibility screening, Gomory fractional cuts, and MIR cuts.
 struct LiaSolver {
   constraints : Array[IntConstraint]
   equalities : Array[IntConstraint]
@@ -60,150 +60,14 @@ pub fn LiaSolver::add_eq(
 }
 
 ///|
-fn frac_from_bigint(b : @bigint.BigInt) -> @moonnum.Fraction {
-  @moonnum.Fraction::of_int(b)
-}
-
-///|
-fn is_integer_frac(f : @moonnum.Fraction) -> @bigint.BigInt? {
-  if f.is_integer() {
-    Some(f.floor_big())
-  } else {
-    None
-  }
-}
-
-///|
-fn abs_big(x : @bigint.BigInt) -> @bigint.BigInt {
-  if x < @bigint.BigInt::from_int(0) {
-    -x
-  } else {
-    x
-  }
-}
-
-///|
-/// Compute integer GCD screening on a single linear Diophantine equality `sum(a_i * x_i) = rhs`.
-/// Returns `false` when `gcd(a_1, ..., a_n)` does not divide `rhs`.
-pub fn diophantine_feasible(
-  terms : Array[(String, @bigint.BigInt)],
-  rhs : @bigint.BigInt,
-) -> Bool {
-  let zero = @bigint.BigInt::from_int(0)
-  let mut g = zero
-  for pair in terms {
-    let a = abs_big(pair.1)
-    if a != zero {
-      g = if g == zero { a } else { @moonnum.gcd(g, a) }
-    }
-  }
-  if g == zero {
-    rhs == zero
-  } else {
-    rhs % g == zero
-  }
-}
-
-///|
-/// Compute a column-reduced Hermite Normal Form (HNF) copy of an integer matrix.
-pub fn hnf(mat : Array[Array[@bigint.BigInt]]) -> Array[Array[@bigint.BigInt]] {
-  let rows = mat.length()
-  if rows == 0 {
-    return []
-  }
-  let cols = mat[0].length()
-  let h : Array[Array[@bigint.BigInt]] = mat.map(r => r.copy())
-  let zero = @bigint.BigInt::from_int(0)
-  let mut pivot_row = 0
-  for col = 0; col < cols && pivot_row < rows; col = col + 1 {
-    let mut best = -1
-    for r = pivot_row; r < rows; r = r + 1 {
-      if h[r][col] != zero {
-        best = r
-        break
-      }
-    }
-    if best < 0 {
-      continue
-    }
-    if best != pivot_row {
-      let tmp = h[pivot_row]
-      h[pivot_row] = h[best]
-      h[best] = tmp
-    }
-    for r = pivot_row + 1; r < rows; r = r + 1 {
-      while h[r][col] != zero {
-        if abs_big(h[r][col]) < abs_big(h[pivot_row][col]) {
-          let tmp = h[pivot_row]
-          h[pivot_row] = h[r]
-          h[r] = tmp
-        }
-        let q = h[r][col] / h[pivot_row][col]
-        for c = col; c < cols; c = c + 1 {
-          h[r][c] = h[r][c] - q * h[pivot_row][c]
-        }
-      }
-    }
-    if h[pivot_row][col] < zero {
-      for c = col; c < cols; c = c + 1 {
-        h[pivot_row][c] = -h[pivot_row][c]
-      }
-    }
-    for r = 0; r < pivot_row; r = r + 1 {
-      if h[pivot_row][col] != zero {
-        let mut q = h[r][col] / h[pivot_row][col]
-        if h[r][col] - q * h[pivot_row][col] < zero {
-          q = q - @bigint.BigInt::from_int(1)
-        }
-        for c = col; c < cols; c = c + 1 {
-          h[r][c] = h[r][c] - q * h[pivot_row][c]
-        }
-      }
-    }
-    pivot_row = pivot_row + 1
-  }
-  h
-}
-
-///|
-/// Generate a Gomory fractional cut `sum(floor(a_i) * x_i) <= floor(rhs)` from a rational row.
-pub fn gomory_cut(
-  row : Array[(String, @moonnum.Fraction)],
-  rhs : @moonnum.Fraction,
-) -> IntConstraint {
-  { terms: row.map(p => (p.0, p.1.floor_big())), rhs: rhs.floor_big(), }
-}
-
-///|
-/// Tighten an integer inequality by dividing all coefficients by their GCD and flooring the RHS.
-pub fn tighten_gcd(c : IntConstraint) -> IntConstraint {
-  let zero = @bigint.BigInt::from_int(0)
-  let mut g = zero
-  for pair in c.terms {
-    let a = abs_big(pair.1)
-    if a != zero {
-      g = if g == zero { a } else { @moonnum.gcd(g, a) }
-    }
-  }
-  if g <= @bigint.BigInt::from_int(1) {
-    return c
-  }
-  let new_terms = c.terms.map(p => (p.0, p.1 / g))
-  let mut new_rhs = c.rhs / g
-  if c.rhs < zero && c.rhs % g != zero {
-    new_rhs = new_rhs - @bigint.BigInt::from_int(1)
-  }
-  { terms: new_terms, rhs: new_rhs, }
-}
-
-///|
 fn LiaSolver::solve_bnb(
   self : LiaSolver,
   extra : Array[IntConstraint],
   depth : Int32,
   nodes : Ref[Int32],
+  max_nodes : Int32,
 ) -> Map[String, @bigint.BigInt]? {
-  if depth > 24 || nodes.val >= 512 {
+  if depth > 48 || nodes.val >= max_nodes {
     return None
   }
   nodes.val = nodes.val + 1
@@ -216,9 +80,10 @@ fn LiaSolver::solve_bnb(
     )
   }
   for c in extra {
+    let tc = tighten_gcd(c)
     lra.add_le(
-      c.terms.map(p => (p.0, frac_from_bigint(p.1))),
-      frac_from_bigint(c.rhs),
+      tc.terms.map(p => (p.0, frac_from_bigint(p.1))),
+      frac_from_bigint(tc.rhs),
     )
   }
   guard lra.check() is Some(sol) else { return None }
@@ -245,25 +110,28 @@ fn LiaSolver::solve_bnb(
       let cl = fl + @bigint.BigInt::from_int(1)
       let left = extra.copy()
       left.push({ terms: [(bv, @bigint.BigInt::from_int(1))], rhs: fl, })
-      if self.solve_bnb(left, depth + 1, nodes) is Some(ans) {
+      if self.solve_bnb(left, depth + 1, nodes, max_nodes) is Some(ans) {
         return Some(ans)
       }
       let right = extra.copy()
       right.push({ terms: [(bv, @bigint.BigInt::from_int(-1))], rhs: -cl, })
-      self.solve_bnb(right, depth + 1, nodes)
+      self.solve_bnb(right, depth + 1, nodes, max_nodes)
     }
   }
 }
 
 ///|
-/// Search for an integer solution, returning assignments or `None` when infeasible or bounds are exceeded.
-pub fn LiaSolver::check(self : LiaSolver) -> Map[String, @bigint.BigInt]? {
+/// Search for an integer solution using Diophantine screening and branch-and-cut.
+pub fn LiaSolver::check(
+  self : LiaSolver,
+  max_nodes~ : Int32 = 2048,
+) -> Map[String, @bigint.BigInt]? {
   for eq in self.equalities {
     if !diophantine_feasible(eq.terms, eq.rhs) {
       return None
     }
   }
-  self.solve_bnb([], 0, { val: 0, })
+  self.solve_bnb([], 0, { val: 0, }, max_nodes)
 }
 
 ///|
